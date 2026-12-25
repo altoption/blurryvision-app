@@ -1,3 +1,19 @@
 {
-  "releases": []
+  "releases": [
+    {
+      "version": "0.4.0-beta.1",
+      "tag": "v0.4.0-beta.1",
+      "prerelease": true,
+      "releasedAt": "2026-12-25T19:34:18.295Z",
+      "expiresAt": "2027-01-24T19:34:18.295Z",
+      "notes": "### Added\n- [Desktop] [Windows] [macOS] [Fire TV] [Android TV] Launch the public 30-day development preview across Windows x64, macOS, Amazon Fire TV (GMS-free), and Android TV with native in-app MKV/MP4/HLS playback, live Speech/Audio Sync, Chromecast/AirPlay 2/Fire TV Beam casting, QR phone pairing, built-in Demo Sandbox, and 1-click in-app TV preview updates.",
+      "assets": {
+        "macArm64": null,
+        "winX64Setup": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.1/BlurryVision-0.4.0-beta.1-win-x64-Setup.exe",
+        "winX64Portable": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.1/BlurryVision-0.4.0-beta.1-win-x64-Portable.exe",
+        "fireTvApk": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.1/BlurryVision-0.4.0-beta.1-fireTv-release.apk",
+        "androidTvApk": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.1/BlurryVision-0.4.0-beta.1-androidTv-release.apk"
+      }
+    }
+  ]
 }
