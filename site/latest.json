@@ -1,0 +1,15 @@
+{
+  "version": "",
+  "releasedAt": null,
+  "expiresAt": null,
+  "minSupportedVersion": null,
+  "revokedVersions": [],
+  "downloadPageUrl": "https://altoption.github.io/blurryvision-app/",
+  "assets": {
+    "macArm64": null,
+    "winX64Setup": null,
+    "winX64Portable": null,
+    "fireTvApk": null,
+    "androidTvApk": null
+  }
+}

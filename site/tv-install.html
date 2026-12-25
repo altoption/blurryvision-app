@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fire TV &amp; Android TV Install Guide — BlurryVision</title>
+  <meta name="description" content="How to install and update BlurryVision on Amazon Fire TV Stick, Fire TV Cube, Sony Bravia, and Android TV / Google TV." />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="./index.html">
+        <img src="./assets/icon.png" alt="BlurryVision icon" />
+        <span>BlurryVision</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html#downloads">Downloads</a>
+        <a href="./changelog.html">Changelog</a>
+        <a href="./tv-install.html" class="active">TV Install Guide</a>
+        <a href="https://github.com/altoption/blurryvision-app/issues/new/choose" class="nav-cta">Report Issue</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h1>Fire TV &amp; Android TV Install Guide</h1>
+          <p>Install BlurryVision once, then use built-in 1-click in-app updates every 30 days with zero data loss.</p>
+        </div>
+      </div>
+
+      <section class="steps-list" id="firetv">
+        <div class="step-card">
+          <h3>Option 1: Amazon Fire TV (using Downloader app — no computer required)</h3>
+          <ol>
+            <li>On your Fire TV, open <strong>Settings → My Fire TV → About</strong> and click your device name 7 times to enable Developer Options.</li>
+            <li>Go back to <strong>Developer Options → Install unknown apps</strong> and enable it for the <strong>Downloader</strong> app (available free in the Amazon Appstore).</li>
+            <li>Open <strong>Downloader</strong> and enter our permanent Fire TV link:
+              <pre>https://altoption.github.io/blurryvision-app/firetv/</pre>
+            </li>
+            <li>Click <strong>Go</strong>. Downloader automatically redirects to the newest signed Fire TV APK and prompts you to install it.</li>
+            <li>Open <strong>BlurryVision</strong> from your App Library and scan the QR code from your phone to add your playlist—no remote typing needed.</li>
+          </ol>
+        </div>
+
+        <div class="step-card" id="androidtv">
+          <h3>Option 2: Sony Bravia, Nvidia Shield, &amp; Android TV / Google TV</h3>
+          <ol>
+            <li>Enable installing unknown apps for your browser or Downloader app in <strong>Settings → Apps → Security &amp; restrictions</strong>.</li>
+            <li>Navigate to our permanent Android TV link:
+              <pre>https://altoption.github.io/blurryvision-app/androidtv/</pre>
+            </li>
+            <li>Install the APK. Both 32-bit (<code>armeabi-v7a</code>) and 64-bit (<code>arm64-v8a</code>) devices are supported in the same build.</li>
+          </ol>
+        </div>
+
+        <div class="step-card">
+          <h3>Option 3: Install from macOS or Windows over Wi-Fi via ADB</h3>
+          <p>Enable <strong>ADB Debugging</strong> in your TV’s Developer Options, download the matching APK from the <a href="./index.html#downloads">Downloads page</a>, and run:</p>
+          <pre>adb connect &lt;YOUR-TV-IP&gt;:5555
+adb install -r BlurryVision-*-fireTv-release.apk</pre>
+          <p class="card-meta">Use <code>-r</code> to upgrade in place while preserving your synced catalog, favorites, and resume points.</p>
+        </div>
+
+        <div class="step-card">
+          <h3>Updating Preview Builds in 1 Click (No Downloader Needed Next Time)</h3>
+          <p>
+            When a newer preview release is available—or within 7 days of your 30-day preview window ending—open <strong>Settings → About</strong> (or click the banner) and select <strong>Download &amp; Install Update</strong>.
+          </p>
+          <p>
+            The first time you update in-app, Fire OS / Android TV asks you to allow BlurryVision to install app updates. Approve it once, and all future preview updates install cleanly over the existing app using the same persistent release signature.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>BlurryVision · Media player only — bring your own legal playlist.</div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./changelog.html">Changelog</a>
+        <a href="https://github.com/altoption/blurryvision-app/issues">Issues</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

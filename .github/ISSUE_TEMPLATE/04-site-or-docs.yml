@@ -1,0 +1,19 @@
+name: Website, Download Link, or Docs Issue
+description: Report a broken download link, changelog issue, or install guide fix
+title: "[Site/Docs]: "
+labels: ["type:docs", "platform:site", "status:needs-triage"]
+body:
+  - type: input
+    id: page_url
+    attributes:
+      label: Affected page or download URL
+      placeholder: "https://altoption.github.io/blurryvision-app/tv-install.html"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What needs fixing?
+      placeholder: Describe the broken link, typo, or unclear step.
+    validations:
+      required: true

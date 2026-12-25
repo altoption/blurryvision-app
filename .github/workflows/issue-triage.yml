@@ -1,0 +1,156 @@
+name: Automated Issue Triage & Credential Guard
+
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created, edited]
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
+    steps:
+      - name: Checkout manifest
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            site/latest.json
+          sparse-checkout-cone-mode: false
+
+      - name: Run credential guard, outdated-build check, and auto-labeling
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+
+            const isComment = context.eventName === 'issue_comment';
+            const issue = context.payload.issue;
+            const textToScan = isComment ? (context.payload.comment?.body || '') : `${issue.title || ''}\n${issue.body || ''}`;
+
+            // 1. Credential-leak guard (never echoes matched text!)
+            const leakPatterns = [
+              /player_api\.php\?[^\s"'<>]*username=(?!REDACTED|YOUR_USER|demo|test\b)[^\s&"'<>]{2,}/i,
+              /get\.php\?[^\s"'<>]*username=(?!REDACTED|YOUR_USER|demo|test\b)[^\s&"'<>]{2,}/i,
+              /[?&]password=(?!REDACTED|YOUR_PASS|demo|test\b)[^\s&"'<>]{3,}/i,
+              /https?:\/\/(?!127\.0\.0\.1|localhost|altoption\.github\.io|github\.com)[^\s"'<>]+\/(?:movie|series|live)\/(?!REDACTED|user|demo)[^/\s"'<>]{2,}\/(?!REDACTED|pass|demo)[^/\s"'<>]{2,}\/\d+/i,
+            ];
+
+            const hasSuspectedCreds = leakPatterns.some((rx) => rx.test(textToScan));
+            if (hasSuspectedCreds) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                labels: ['security:leaked-creds'],
+              });
+
+              const comments = await github.rest.issues.listComments({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+              });
+              const alreadyWarned = comments.data.some((c) =>
+                c.body?.includes('<!-- bv-cred-guard -->')
+              );
+              if (!alreadyWarned) {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issue.number,
+                  body: [
+                    '<!-- bv-cred-guard -->',
+                    '⚠️ **Possible IPTV credentials or playlist URL detected.**',
+                    '',
+                    'Please edit your post immediately to replace hostnames, usernames, and passwords with `<REDACTED>`, and **rotate your password** with your provider (GitHub preserves edit history until cleared).',
+                  ].join('\n'),
+                });
+              }
+            }
+
+            if (isComment) return;
+
+            // 2. Deterministic platform auto-labeling from YAML issue form answers
+            const body = issue.body || '';
+            const labelsToAdd = new Set();
+
+            const sectionValue = (heading) => {
+              const rx = new RegExp(`###\\s+${heading}\\s*\\n+([^#]+)`, 'i');
+              const m = body.match(rx);
+              return m ? m[1].trim() : '';
+            };
+
+            const osAnswer = sectionValue('Operating System');
+            if (/macOS/i.test(osAnswer)) labelsToAdd.add('platform:macos');
+            if (/Windows/i.test(osAnswer)) labelsToAdd.add('platform:windows');
+
+            const tvAnswer = sectionValue('TV Platform');
+            if (/Fire TV/i.test(tvAnswer)) labelsToAdd.add('platform:firetv');
+            if (/Sony|Google TV|Shield|Android TV/i.test(tvAnswer)) labelsToAdd.add('platform:androidtv');
+
+            const targetPlatforms = sectionValue('Target platforms');
+            if (/\[x\]\s*macOS/i.test(targetPlatforms)) labelsToAdd.add('platform:macos');
+            if (/\[x\]\s*Windows/i.test(targetPlatforms)) labelsToAdd.add('platform:windows');
+            if (/\[x\]\s*Amazon Fire TV/i.test(targetPlatforms)) labelsToAdd.add('platform:firetv');
+            if (/\[x\]\s*Android TV/i.test(targetPlatforms)) labelsToAdd.add('platform:androidtv');
+
+            // 3. Outdated build check against site/latest.json
+            const parseSemver = (raw) => {
+              const m = String(raw || '').trim().replace(/^v/i, '').match(/^(\d+)\.(\d+)\.(\d+)(?:-(alpha|beta|rc)\.?(\d+))?$/i);
+              if (!m) return null;
+              const order = { alpha: 0, beta: 1, rc: 2 };
+              return [
+                Number(m[1]),
+                Number(m[2]),
+                Number(m[3]),
+                m[4] ? order[m[4].toLowerCase()] : 3,
+                m[5] ? Number(m[5]) : 0,
+              ];
+            };
+            const compareSemver = (a, b) => {
+              const pa = parseSemver(a);
+              const pb = parseSemver(b);
+              if (!pa || !pb) return 0;
+              for (let i = 0; i < pa.length; i++) {
+                if (pa[i] !== pb[i]) return pa[i] - pb[i];
+              }
+              return 0;
+            };
+
+            if (context.payload.action === 'opened' && fs.existsSync('site/latest.json')) {
+              try {
+                const manifest = JSON.parse(fs.readFileSync('site/latest.json', 'utf8'));
+                const latest = (manifest.version || '').trim();
+                const reportedRaw = sectionValue('BlurryVision version');
+                const reportedMatch = reportedRaw.match(/v?\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.?\d+)?/i);
+                if (latest && reportedMatch && compareSemver(reportedMatch[0], latest) < 0) {
+                  labelsToAdd.add('status:needs-info');
+                  await github.rest.issues.createComment({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: issue.number,
+                    body: [
+                      '<!-- bv-outdated-build -->',
+                      `Thanks for reporting this! You listed **${reportedMatch[0]}**, while the newest preview build is **v${latest}**.`,
+                      '',
+                      `Please update from [the BlurryVision download page](${manifest.downloadPageUrl || 'https://altoption.github.io/blurryvision-app/'}) and let us know if the issue still reproduces on **v${latest}**.`,
+                    ].join('\n'),
+                  });
+                }
+              } catch (err) {
+                core.warning(`Manifest check skipped: ${err.message}`);
+              }
+            }
+
+            if (labelsToAdd.size > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                labels: Array.from(labelsToAdd),
+              });
+            }

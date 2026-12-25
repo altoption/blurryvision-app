@@ -1,0 +1,77 @@
+name: TV Bug Report (Fire TV / Android TV)
+description: Report a bug in BlurryVision for Amazon Fire TV or Android TV
+title: "[TV Bug]: "
+labels: ["type:bug", "status:needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy warning:** Never paste IPTV server URLs, Xtream usernames/passwords, or M3U links here. Replace them with `<REDACTED>`.
+  - type: dropdown
+    id: device_platform
+    attributes:
+      label: TV Platform
+      options:
+        - Amazon Fire TV Stick (4K / 4K Max / Lite / HD)
+        - Amazon Fire TV Cube / Omni TV
+        - Sony Bravia / Google TV
+        - Nvidia Shield / Other Android TV
+    validations:
+      required: true
+  - type: input
+    id: os_version
+    attributes:
+      label: Device model & OS version
+      description: Example — Fire TV Stick 4K Max (Fire OS 7.6), Sony X900F (Android 8.0)
+      placeholder: "Fire TV Stick 4K (Fire OS 7)"
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: BlurryVision version
+      description: Found in Settings → About (e.g. 0.4.0-beta.1)
+      placeholder: "0.4.0-beta.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: stream_area
+    attributes:
+      label: Feature area
+      options:
+        - Live TV (HLS / TS / EPG)
+        - Movies / VOD (MP4 / MKV / 4K HEVC / Resume)
+        - Series & Episode Resume
+        - Speech / Audio Sync or AC3/EAC3/DTS Audio
+        - QR Pairing / Source Sync
+        - D-Pad Navigation / Focus / UI Layout
+        - In-App Update / 30-Day Preview Screen
+        - BlurryVision Beam (Receive cast from Desktop)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open BlurryVision on TV...
+        2. Navigate with D-pad to...
+        3. Press Select...
+    validations:
+      required: true
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Expected vs. actual behavior
+      placeholder: Describe what appeared on screen or any player error code shown.
+    validations:
+      required: true
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Pre-flight checklist
+      options:
+        - label: I removed all IPTV URLs, usernames, passwords, and provider hostnames from this report.
+          required: true
+        - label: I understand BlurryVision is a media player only and does not provide streams or channels.
+          required: true

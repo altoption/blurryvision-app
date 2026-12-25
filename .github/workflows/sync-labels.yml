@@ -1,0 +1,39 @@
+name: Sync Repository Labels
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/labels.yml"
+      - ".github/workflows/sync-labels.yml"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Apply canonical labels
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const { execFileSync } = require("child_process");
+            const raw = fs.readFileSync(".github/labels.yml", "utf8");
+            const entries = raw.split(/^- name:\s*/m).slice(1).map((block) => {
+              const lines = block.trim().split(/\r?\n/);
+              const name = lines[0].trim();
+              const color = (lines.find((l) => l.trim().startsWith("color:")) || "").replace(/.*color:\s*/, "").trim();
+              const description = (lines.find((l) => l.trim().startsWith("description:")) || "").replace(/.*description:\s*/, "").trim();
+              return { name, color, description };
+            });
+            for (const item of entries) {
+              execFileSync("gh", ["label", "create", item.name, "--color", item.color, "--description", item.description, "--force"], { stdio: "inherit" });
+            }
+          '

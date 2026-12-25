@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlurryVision — Cross-Platform IPTV Player for Desktop &amp; TV</title>
+  <meta name="description" content="A fast, dark-glass IPTV player for macOS, Windows, Amazon Fire TV, and Android TV. Bring your own Xtream or M3U playlist." />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="./index.html">
+        <img src="./assets/icon.png" alt="BlurryVision icon" />
+        <span>BlurryVision</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#downloads" class="active">Downloads</a>
+        <a href="#showcase" class="hide-mobile">Screenshots</a>
+        <a href="./changelog.html">Changelog</a>
+        <a href="./tv-install.html">TV Install Guide</a>
+        <a href="https://github.com/altoption/blurryvision-app/issues/new/choose" class="nav-cta">Report Issue</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill-row">
+          <span class="pill pill-live" id="latest-version-pill">Loading latest release…</span>
+          <span class="pill pill-amber" id="expiry-window-pill">30-Day Development Preview</span>
+        </div>
+
+        <h1>Your IPTV library, <span class="gradient-text">fast on every screen</span>.</h1>
+        <p class="hero-sub">
+          BlurryVision brings native Live TV, Movies, and Series playback to macOS, Windows, Amazon Fire TV, and Android TV—backed by instant offline search, live Speech/Audio Sync, and zero bloat.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#downloads">Download Preview</a>
+          <a class="btn btn-secondary" href="./tv-install.html">Fire TV &amp; Android TV Guide</a>
+          <a class="btn btn-secondary" href="./changelog.html">View Changelog</a>
+        </div>
+
+        <div class="notice-strip" role="note">
+          <div>
+            <strong>Bring Your Own Playlist:</strong> BlurryVision is a media player only. It does not bundle, host, sell, or provide any TV channels, movies, or subscriptions. Add your own legal Xtream Codes or M3U source—or explore the built-in <strong>Demo Sandbox</strong> offline.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="downloads">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Download Development Preview</h2>
+            <p>
+              Public preview builds expire 30 days after release while active development continues. Upgrading to a newer build keeps all saved sources, favorites, reminders, and resume points intact.
+            </p>
+          </div>
+        </div>
+
+        <div class="download-grid">
+          <article class="card">
+            <span class="card-kicker">Windows 10 / 11 (x64)</span>
+            <h3>Windows Desktop</h3>
+            <p>Full Electron player with bundled FFmpeg MKV remux, Chromecast &amp; Fire TV Beam casting, and local DPAPI credential encryption.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-disabled" id="dl-win-setup" href="https://github.com/altoption/blurryvision-app/releases">Checking latest…</a>
+              <a class="btn btn-secondary btn-disabled" id="dl-win-portable" href="https://github.com/altoption/blurryvision-app/releases">Portable (.exe)</a>
+            </div>
+            <span class="card-meta">Unsigned preview: click “More info → Run anyway” on SmartScreen.</span>
+          </article>
+
+          <article class="card">
+            <span class="card-kicker">Amazon Fire OS (GMS-Free)</span>
+            <h3>Amazon Fire TV</h3>
+            <p>Native 10-foot Jetpack Compose TV app with bundled FFmpeg AC3/EAC3/DTS audio decoding, QR phone pairing, and 1-click updates.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-disabled" id="dl-firetv" href="https://github.com/altoption/blurryvision-app/releases">Checking latest…</a>
+              <a class="btn btn-secondary" href="./tv-install.html#firetv">Sideload via Downloader</a>
+            </div>
+            <span class="card-meta">Permanent Fire TV link: <code>altoption.github.io/blurryvision-app/firetv/</code></span>
+          </article>
+
+          <article class="card">
+            <span class="card-kicker">Android TV &amp; Google TV</span>
+            <h3>Android TV</h3>
+            <p>Leanback TV launcher app built for Sony Bravia, Nvidia Shield, and Google TV devices (32-bit ARMv7 and 64-bit ARM64 included).</p>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-disabled" id="dl-androidtv" href="https://github.com/altoption/blurryvision-app/releases">Checking latest…</a>
+              <a class="btn btn-secondary" href="./tv-install.html#androidtv">Install Guide</a>
+            </div>
+            <span class="card-meta">Permanent Android TV link: <code>altoption.github.io/blurryvision-app/androidtv/</code></span>
+          </article>
+
+          <article class="card">
+            <span class="card-kicker">macOS (Apple Silicon)</span>
+            <h3>macOS Desktop</h3>
+            <p>Signed Apple Silicon app with native AirPlay 2 helper, Keychain credential storage, inline &amp; mini-player modes, and keyboard control.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-disabled" id="dl-mac" href="https://github.com/altoption/blurryvision-app/releases">Checking latest…</a>
+              <a class="btn btn-secondary" href="https://github.com/altoption/blurryvision-app/releases">All Release Assets</a>
+            </div>
+            <span class="card-meta">Published alongside each tag via local Apple-signed DMG upload.</span>
+          </article>
+        </div>
+
+        <div class="release-meta-bar" id="release-meta-bar">
+          <span>Loading release metadata…</span>
+          <span><a href="https://github.com/altoption/blurryvision-app/releases">GitHub Releases</a></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="showcase">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Built for Desktop and the Couch</h2>
+            <p>All screenshots captured live from BlurryVision’s built-in Demo Sandbox—click any screen to inspect full size.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Platform screenshots">
+            <button class="tab-btn active" type="button" data-gallery-tab="desktop">Desktop (macOS &amp; Windows)</button>
+            <button class="tab-btn" type="button" data-gallery-tab="tv">Living Room (Fire TV &amp; Android TV)</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" data-gallery-panel="desktop">
+          <figure class="shot-card">
+            <img src="./assets/desktop-home.jpg" alt="BlurryVision Desktop Home Dashboard" loading="lazy" />
+            <figcaption><strong>Home Dashboard</strong>Live TV, Movies, and Series jump cards with Continue Watching and instant catalog counts.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="./assets/desktop-live-epg.jpg" alt="BlurryVision Desktop Live TV EPG and Preview Panel" loading="lazy" />
+            <figcaption><strong>Live TV &amp; EPG Preview</strong>Now/Next program bars, one-click reminders, and instant FTS5 filtering across thousands of channels.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="./assets/desktop-movies.jpg" alt="BlurryVision Desktop Movies Grid" loading="lazy" />
+            <figcaption><strong>Movies Catalog &amp; Genre Chips</strong>Clean 2:3 poster grid with normalized ratings, genre pills, and smart resume points.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="./assets/desktop-player.jpg" alt="BlurryVision Desktop Inline Player" loading="lazy" />
+            <figcaption><strong>In-App Player &amp; Casting</strong>Native MP4/MKV remux playback, Speech/Audio Sync, PiP mini-bar, and Chromecast/AirPlay/Beam casting.</figcaption>
+          </figure>
+        </div>
+
+        <div class="gallery-grid" data-gallery-panel="tv" hidden>
+          <figure class="shot-card">
+            <img src="./assets/tv-home.jpg" alt="BlurryVision Fire TV Home Screen" loading="lazy" />
+            <figcaption><strong>10-Foot TV Home</strong>D-pad focused rails, 5% overscan safe margins, and Continue Watching across devices.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="./assets/tv-live-epg.jpg" alt="BlurryVision Fire TV Live TV and EPG" loading="lazy" />
+            <figcaption><strong>Live TV &amp; Fast Channel Zap</strong>Instant local SQLite category browsing with live EPG details.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="./assets/tv-movies.jpg" alt="BlurryVision Fire TV Movies Grid" loading="lazy" />
+            <figcaption><strong>Movies &amp; Series Rails</strong>Crisp poster focus rings, smart next-episode resume, and fast incremental sync.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="./assets/tv-player.jpg" alt="BlurryVision Fire TV MKV Player" loading="lazy" />
+            <figcaption><strong>Native MKV &amp; Surround Audio</strong>Media3 ExoPlayer with bundled FFmpeg software decoding for AC3, EAC3, and DTS tracks.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="./assets/tv-quick-menu.jpg" alt="BlurryVision Fire TV Quick Menu" loading="lazy" />
+            <figcaption><strong>In-Player Quick Menu</strong>Adjust Speech/Audio Sync (-2000ms to +2000ms), audio tracks, subtitles, or favorite external fallback on the fly.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Engineered for Real-World Streams</h2>
+            <p>Everything built to survive messy IPTV feeds without crashing, double-connecting, or forcing external players.</p>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <div class="card">
+            <span class="card-kicker">Playback</span>
+            <h3>In-App MKV, MP4 &amp; Live HLS</h3>
+            <p>Desktop remuxes MKV and non-web codecs on the fly with bundled FFmpeg. TV ships Media3 + bundled FFmpeg audio decoders for AC3, EAC3, and DTS.</p>
+          </div>
+          <div class="card">
+            <span class="card-kicker">Sync</span>
+            <h3>Live Speech / Audio Sync</h3>
+            <p>Nudge audio timing from -2000ms to +2000ms in 50ms steps right inside the Desktop or TV player—saved per source automatically.</p>
+          </div>
+          <div class="card">
+            <span class="card-kicker">Living Room</span>
+            <h3>QR Phone Pairing &amp; 1-Click Updates</h3>
+            <p>Skip typing long Xtream URLs with a TV remote: scan the QR code from your phone over Wi-Fi. Update expired previews with one remote click.</p>
+          </div>
+          <div class="card">
+            <span class="card-kicker">Casting</span>
+            <h3>Chromecast, AirPlay 2 &amp; Beam</h3>
+            <p>Cast from macOS or Windows straight to Chromecast, AirPlay 2 devices, or BlurryVision running on Fire TV / Android TV over your LAN.</p>
+          </div>
+          <div class="card">
+            <span class="card-kicker">Performance</span>
+            <h3>Local SQLite + Non-Destructive Sync</h3>
+            <p>50,000+ channels and VOD titles search instantly offline. Re-syncing refreshes your catalog without wiping favorites, reminders, or watch progress.</p>
+          </div>
+          <div class="card">
+            <span class="card-kicker">Privacy</span>
+            <h3>Local-Only Encrypted Storage</h3>
+            <p>Credentials stay encrypted on your own device (Keychain, Windows DPAPI, Android Keystore). Zero telemetry, zero cloud relay, zero tracking.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>BlurryVision · Media player only — bring your own legal playlist.</div>
+      <div class="footer-links">
+        <a href="./changelog.html">Changelog</a>
+        <a href="./tv-install.html">TV Install Guide</a>
+        <a href="https://github.com/altoption/blurryvision-app/releases">GitHub Releases</a>
+        <a href="https://github.com/altoption/blurryvision-app/issues">Issues</a>
+        <a href="https://github.com/altoption/blurryvision-app/blob/main/SECURITY.md">Security</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

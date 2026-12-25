@@ -1,0 +1,25 @@
+name: Close Stale Needs-Info Issues
+
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v9
+        with:
+          only-issue-labels: "status:needs-info"
+          exempt-issue-labels: "status:accepted,status:in-progress,security:leaked-creds,priority:high"
+          days-before-issue-stale: 14
+          days-before-issue-close: 7
+          days-before-pr-stale: -1
+          days-before-pr-close: -1
+          stale-issue-label: "stale"
+          stale-issue-message: "This issue has been waiting for additional details or confirmation on the latest preview build for 14 days. Reply with an update to keep it open, or it will close automatically in 7 days."
+          close-issue-message: "Closing due to inactivity while waiting for follow-up details. Feel free to reopen with updated info on the latest preview build."

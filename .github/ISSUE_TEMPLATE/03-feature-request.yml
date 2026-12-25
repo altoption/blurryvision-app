@@ -1,0 +1,33 @@
+name: Feature Request
+description: Suggest an improvement for BlurryVision Desktop or TV
+title: "[Feature]: "
+labels: ["type:feature", "status:needs-triage"]
+body:
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Target platforms
+      options:
+        - label: macOS Desktop
+        - label: Windows Desktop
+        - label: Amazon Fire TV
+        - label: Android TV / Google TV
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      placeholder: Describe the friction or missing capability you hit while watching or browsing.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      placeholder: Describe how you would expect BlurryVision to behave.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Workarounds or notes (optional)
+      placeholder: Any current workarounds or remote/keyboard shortcuts you have in mind.

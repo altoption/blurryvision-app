@@ -1,0 +1,85 @@
+name: Desktop Bug Report (macOS / Windows)
+description: Report a bug in BlurryVision for macOS or Windows
+title: "[Desktop Bug]: "
+labels: ["type:bug", "status:needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy warning:** Never paste IPTV server URLs, Xtream usernames/passwords, or personal M3U playlist links here. Replace them with `<REDACTED>`.
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - macOS (Apple Silicon)
+        - Windows x64 (Installer)
+        - Windows x64 (Portable)
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: BlurryVision version
+      description: Found in Settings → About (e.g. 0.4.0-beta.1)
+      placeholder: "0.4.0-beta.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: playback_area
+    attributes:
+      label: Feature area
+      options:
+        - Live TV (HLS / TS)
+        - Movies / VOD (MP4 / MKV / Remux)
+        - Series & Smart Resume
+        - Casting (Chromecast / Fire TV Beam / AirPlay 2)
+        - Speech / Audio Sync
+        - Catalog Sync / Search / Sources
+        - UI / Navigation / Keyboard Shortcuts
+        - Preview Expiry / Update Check
+    validations:
+      required: true
+  - type: dropdown
+    id: demo_repro
+    attributes:
+      label: Does it reproduce in Demo Sandbox?
+      description: Use Sources → Try Demo Source to test without a third-party provider.
+      options:
+        - Yes — reproduces in Demo Sandbox
+        - No — happens only on my Xtream/M3U source
+        - Not tested in Demo Sandbox yet
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open BlurryVision and navigate to...
+        2. Click...
+        3. Observe...
+    validations:
+      required: true
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Expected vs. actual behavior
+      placeholder: What you expected to happen, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted error message or logs (optional)
+      description: Remove all provider hostnames, usernames, and passwords before pasting.
+      render: text
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Pre-flight checklist
+      options:
+        - label: I removed all IPTV URLs, usernames, passwords, and provider hostnames from this report.
+          required: true
+        - label: I understand BlurryVision is a media player only and does not provide streams or channels.
+          required: true

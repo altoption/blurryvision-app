@@ -1,0 +1,45 @@
+- name: type:bug
+  color: d73a4a
+  description: Something is not working as expected
+- name: type:feature
+  color: 6366f1
+  description: New feature or enhancement request
+- name: type:docs
+  color: 0075ca
+  description: Website, changelog, or documentation update
+- name: platform:macos
+  color: 1d76db
+  description: macOS Desktop application
+- name: platform:windows
+  color: 0e8a16
+  description: Windows x64 Desktop application
+- name: platform:firetv
+  color: fbca04
+  description: Amazon Fire TV (Fire OS, GMS-free)
+- name: platform:androidtv
+  color: 5319e7
+  description: Android TV / Google TV
+- name: platform:site
+  color: 006b75
+  description: Public download website or GitHub Pages
+- name: status:needs-triage
+  color: e4e669
+  description: Waiting for initial review
+- name: status:needs-info
+  color: d876e3
+  description: Waiting on reporter details or re-test on latest build
+- name: status:accepted
+  color: 0e8a16
+  description: Confirmed and queued for development
+- name: status:in-progress
+  color: 1d76db
+  description: Actively being worked on
+- name: priority:high
+  color: b60205
+  description: High-impact playback, crash, or release issue
+- name: security:leaked-creds
+  color: b60205
+  description: Automated guard detected suspected playlist credentials in text
+- name: stale
+  color: cfd3d7
+  description: Inactive waiting for reporter follow-up
