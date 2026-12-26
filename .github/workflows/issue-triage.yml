@@ -74,6 +74,36 @@ jobs:
 
             if (isComment) return;
 
+            // 1b. Enforce Backlog status for all non-owner issue submissions (defense in depth)
+            if (context.payload.action === 'opened' && issue.author_association !== 'OWNER') {
+              try {
+                const statusQuery = await github.graphql(
+                  `query($owner: String!, $repo: String!, $num: Int!) {
+                    repository(owner: $owner, name: $repo) {
+                      planningStatuses(first: 20) { nodes { id name } }
+                      issue(number: $num) { id status { id name } }
+                    }
+                  }`,
+                  { owner: context.repo.owner, repo: context.repo.repo, num: issue.number }
+                );
+                const repoNode = statusQuery?.repository;
+                const backlog = (repoNode?.planningStatuses?.nodes || []).find((s) => s.name === 'Backlog');
+                const current = repoNode?.issue?.status;
+                if (backlog && repoNode?.issue?.id && current?.id !== backlog.id) {
+                  await github.graphql(
+                    `mutation($issueId: ID!, $statusId: ID!) {
+                      setIssueStatus(input: { issueId: $issueId, statusId: $statusId }) {
+                        issue { number }
+                      }
+                    }`,
+                    { issueId: repoNode.issue.id, statusId: backlog.id }
+                  );
+                }
+              } catch (err) {
+                core.warning(`Backlog status enforcement skipped: ${err.message}`);
+              }
+            }
+
             // 2. Deterministic platform auto-labeling from YAML issue form answers
             const body = issue.body || '';
             const labelsToAdd = new Set();
