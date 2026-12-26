@@ -67,6 +67,19 @@ adb install -r BlurryVision-*-fireTv-release.apk</pre>
         </div>
 
         <div class="step-card">
+          <h3>Manage TV Categories &amp; Search from Any Browser (<code>http://&lt;tv-ip&gt;:8090</code>)</h3>
+          <p>
+            Every BlurryVision TV build includes a local, zero-dependency <strong>Web TV Studio</strong> on port <code>8090</code> over your home Wi-Fi (no cloud account required, and credentials are never exposed on GET routes).
+          </p>
+          <ul>
+            <li><strong>Category Manager (<code>/#categories</code>):</strong> Group hundreds of categories by prefix (<code>US</code>, <code>UK</code>, <code>EN</code>, <code>24/7</code>), check the regions you want, click <strong>Keep Only Selected Prefixes</strong> with instant Undo, Shift-click batch Pin/Hide, or import a JSON curation profile exported from BlurryVision Desktop.</li>
+            <li><strong>Search &amp; Play on TV (<code>/#search</code>):</strong> Scan the QR code inside TV Search to type with your phone or laptop keyboard across 50,000+ titles and click <strong>Play on TV</strong>.</li>
+            <li><strong>Sources (<code>/#sources</code>):</strong> Paste Xtream Codes or M3U links without typing on a remote and trigger 1-click re-syncs.</li>
+          </ul>
+          <p class="card-meta">Tip: BlurryVision Desktop automatically discovers your TV over mDNS and displays a 1-click <strong>Manage on TV ↗</strong> button in Categories and Sources.</p>
+        </div>
+
+        <div class="step-card">
           <h3>Updating Preview Builds in 1 Click (No Downloader Needed Next Time)</h3>
           <p>
             When a newer preview release is available—or within 7 days of your 30-day preview window ending—open <strong>Settings → About</strong> (or click the banner) and select <strong>Download &amp; Install Update</strong>.

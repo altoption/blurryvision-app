@@ -35,7 +35,7 @@
 
         <h1>Your IPTV library, <span class="gradient-text">fast on every screen</span>.</h1>
         <p class="hero-sub">
-          BlurryVision brings native Live TV, Movies, and Series playback to macOS, Windows, Amazon Fire TV, and Android TV—backed by instant offline search, live Speech/Audio Sync, and zero bloat.
+          BlurryVision brings native Live TV, Movies, and Series playback to macOS, Windows, Amazon Fire TV, and Android TV—with sub-20ms Spotlight Search, one-click category curation, a built-in TV Web Studio, and live Speech/Audio Sync.
         </p>
 
         <div class="hero-actions">
@@ -78,7 +78,7 @@
           <article class="card">
             <span class="card-kicker">Amazon Fire OS (GMS-Free)</span>
             <h3>Amazon Fire TV</h3>
-            <p>Native 10-foot Jetpack Compose TV app with bundled FFmpeg AC3/EAC3/DTS audio decoding, QR phone pairing, and 1-click updates.</p>
+            <p>Native 10-foot Jetpack Compose TV app with bundled FFmpeg AC3/EAC3/DTS audio, Prefix Category Picker, built-in <code>:8090</code> Web Category Manager, and 1-click updates.</p>
             <div class="card-actions">
               <a class="btn btn-primary btn-disabled" id="dl-firetv" href="https://github.com/altoption/blurryvision-app/releases">Checking latest…</a>
               <a class="btn btn-secondary" href="./tv-install.html#firetv">Sideload via Downloader</a>
@@ -120,16 +120,25 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Built for Desktop and the Couch</h2>
+            <h2>Built for Desktop, Browser Studio &amp; the Couch</h2>
             <p>All screenshots captured live from BlurryVision’s built-in Demo Sandbox—click any screen to inspect full size.</p>
           </div>
           <div class="tabs" role="tablist" aria-label="Platform screenshots">
             <button class="tab-btn active" type="button" data-gallery-tab="desktop">Desktop (macOS &amp; Windows)</button>
+            <button class="tab-btn" type="button" data-gallery-tab="web">Web TV Studio (:8090)</button>
             <button class="tab-btn" type="button" data-gallery-tab="tv">Living Room (Fire TV &amp; Android TV)</button>
           </div>
         </div>
 
         <div class="gallery-grid" data-gallery-panel="desktop">
+          <figure class="shot-card">
+            <img src="./assets/desktop-spotlight-search.jpg" alt="BlurryVision Desktop Cmd+K Spotlight Search Modal with Live Preview" loading="lazy" />
+            <figcaption><strong>Spotlight Search (⌘K) &amp; Live Preview</strong>Search across all sources in milliseconds without losing your place—arrow through matches for instant metadata, EPG, and synopsis with zero stream auto-play.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="./assets/desktop-category-curation.jpg" alt="BlurryVision Desktop Category Curation with Prefix Chips and JSON Profiles" loading="lazy" />
+            <figcaption><strong>Category Curation &amp; Prefix Chips</strong>Filter categories locally (⌘F), auto-group prefixes (US, UK, 24/7), Pin favorites, “Keep only selected” with Undo, and export/import JSON profiles.</figcaption>
+          </figure>
           <figure class="shot-card">
             <img src="./assets/desktop-home.jpg" alt="BlurryVision Desktop Home Dashboard" loading="lazy" />
             <figcaption><strong>Home Dashboard</strong>Live TV, Movies, and Series jump cards with Continue Watching and instant catalog counts.</figcaption>
@@ -148,18 +157,29 @@
           </figure>
         </div>
 
+        <div class="gallery-grid" data-gallery-panel="web" hidden>
+          <figure class="shot-card">
+            <img src="./assets/web-category-manager.jpg" alt="BlurryVision TV Studio Web Category Manager served on port 8090" loading="lazy" />
+            <figcaption><strong>Web Category Manager (http://&lt;tv-ip&gt;:8090)</strong>Curate hundreds of TV categories from any laptop or phone browser on your Wi-Fi—prefix sidebar, Shift-click multi-select, “Keep Only Selected Prefixes”, Pin/Hide with Undo, and portable JSON profiles synced live to the TV.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="./assets/web-search-play.jpg" alt="BlurryVision TV Studio Web Search and Play on TV" loading="lazy" />
+            <figcaption><strong>Keyboard Search &amp; Play on TV</strong>Skip typing with a TV remote: search 50,000+ titles across multiple sources from your phone or laptop keyboard and click <em>Play on TV</em> to launch directly on the living room screen.</figcaption>
+          </figure>
+        </div>
+
         <div class="gallery-grid" data-gallery-panel="tv" hidden>
           <figure class="shot-card">
             <img src="./assets/tv-home.jpg" alt="BlurryVision Fire TV Home Screen" loading="lazy" />
-            <figcaption><strong>10-Foot TV Home</strong>D-pad focused rails, 5% overscan safe margins, and Continue Watching across devices.</figcaption>
+            <figcaption><strong>10-Foot TV Home</strong>D-pad focused rails, 5% overscan safe margins, and Continue Watching that stays visible even when noisy categories are hidden.</figcaption>
           </figure>
           <figure class="shot-card">
             <img src="./assets/tv-live-epg.jpg" alt="BlurryVision Fire TV Live TV and EPG" loading="lazy" />
-            <figcaption><strong>Live TV &amp; Fast Channel Zap</strong>Instant local SQLite category browsing with live EPG details.</figcaption>
+            <figcaption><strong>Live TV, Curated Bar &amp; Prefix Picker</strong>Pinned categories stay front and center, with a 10-foot Prefix Jump Rail and live EPG details.</figcaption>
           </figure>
           <figure class="shot-card">
             <img src="./assets/tv-movies.jpg" alt="BlurryVision Fire TV Movies Grid" loading="lazy" />
-            <figcaption><strong>Movies &amp; Series Rails</strong>Crisp poster focus rings, smart next-episode resume, and fast incremental sync.</figcaption>
+            <figcaption><strong>Movies &amp; Series with Focus Preview</strong>Crisp poster focus rings, instant local metadata preview strip, smart next-episode resume, and fast incremental sync.</figcaption>
           </figure>
           <figure class="shot-card">
             <img src="./assets/tv-player.jpg" alt="BlurryVision Fire TV MKV Player" loading="lazy" />
@@ -184,34 +204,34 @@
 
         <div class="feature-grid">
           <div class="card">
+            <span class="card-kicker">Search</span>
+            <h3>Spotlight Search (⌘K) &amp; Live Preview</h3>
+            <p>Search 50,000+ titles and genres across multiple sources in under 20ms without losing your scroll position. Arrow through matches for instant metadata and settled EPG—never auto-playing video.</p>
+          </div>
+          <div class="card">
+            <span class="card-kicker">Curation</span>
+            <h3>Web TV Studio (:8090) &amp; Prefix Profiles</h3>
+            <p>Manage hundreds of TV categories from your laptop or phone browser—or right on Desktop—with auto-detected prefixes, “Keep Only Selected”, Shift-click batch Pin/Hide, and portable JSON profiles.</p>
+          </div>
+          <div class="card">
             <span class="card-kicker">Playback</span>
             <h3>In-App MKV, MP4 &amp; Live HLS</h3>
-            <p>Desktop remuxes MKV and non-web codecs on the fly with bundled FFmpeg. TV ships Media3 + bundled FFmpeg audio decoders for AC3, EAC3, and DTS.</p>
-          </div>
-          <div class="card">
-            <span class="card-kicker">Sync</span>
-            <h3>Live Speech / Audio Sync</h3>
-            <p>Nudge audio timing from -2000ms to +2000ms in 50ms steps right inside the Desktop or TV player—saved per source automatically.</p>
-          </div>
-          <div class="card">
-            <span class="card-kicker">Living Room</span>
-            <h3>QR Phone Pairing &amp; 1-Click Updates</h3>
-            <p>Skip typing long Xtream URLs with a TV remote: scan the QR code from your phone over Wi-Fi. Update expired previews with one remote click.</p>
+            <p>Desktop remuxes MKV and non-web codecs on the fly with bundled FFmpeg. TV ships Media3 + bundled FFmpeg audio decoders for AC3, EAC3, and DTS with live Speech/Audio Sync.</p>
           </div>
           <div class="card">
             <span class="card-kicker">Casting</span>
             <h3>Chromecast, AirPlay 2 &amp; Beam</h3>
-            <p>Cast from macOS or Windows straight to Chromecast, AirPlay 2 devices, or BlurryVision running on Fire TV / Android TV over your LAN.</p>
+            <p>Cast from macOS or Windows straight to Chromecast, AirPlay 2 devices, or BlurryVision running on Fire TV / Android TV—and jump straight to your TV’s Web Manager over LAN mDNS.</p>
           </div>
           <div class="card">
-            <span class="card-kicker">Performance</span>
-            <h3>Local SQLite + Non-Destructive Sync</h3>
-            <p>50,000+ channels and VOD titles search instantly offline. Re-syncing refreshes your catalog without wiping favorites, reminders, or watch progress.</p>
+            <span class="card-kicker">Sync Hygiene</span>
+            <h3>Non-Destructive Local SQLite</h3>
+            <p>Re-syncing Xtream or M3U sources refreshes your catalog while preserving pinned/hidden categories, favorites, reminders, and resume points. Favorites and Continue Watching stay visible even if a category is hidden.</p>
           </div>
           <div class="card">
             <span class="card-kicker">Privacy</span>
             <h3>Local-Only Encrypted Storage</h3>
-            <p>Credentials stay encrypted on your own device (Keychain, Windows DPAPI, Android Keystore). Zero telemetry, zero cloud relay, zero tracking.</p>
+            <p>Credentials stay encrypted on your own device (Keychain, Windows DPAPI, Android Keystore) and are never exposed on the LAN Web Studio API. Zero telemetry, zero cloud relay.</p>
           </div>
         </div>
       </div>
