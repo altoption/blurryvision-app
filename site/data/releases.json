@@ -1,6 +1,21 @@
 {
   "releases": [
     {
+      "version": "0.4.0-beta.3",
+      "tag": "v0.4.0-beta.3",
+      "prerelease": true,
+      "releasedAt": "2026-12-26T13:34:29.949Z",
+      "expiresAt": "2027-01-25T13:34:29.949Z",
+      "notes": "### Added\n- [Desktop] [TV] Added instant Spotlight Search (`Cmd/Ctrl+K`) with multi-source filtering and live metadata/EPG preview on Desktop, per-category Pin/Hide curation with auto-detected prefix chips, \"Keep only selected\", and JSON curation profiles across Desktop and TV, plus a responsive Web Category Manager & Search Studio on the TV companion server (`:8090`).",
+      "assets": {
+        "macArm64": null,
+        "winX64Setup": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.3/BlurryVision-0.4.0-beta.3-win-x64-Setup.exe",
+        "winX64Portable": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.3/BlurryVision-0.4.0-beta.3-win-x64-Portable.exe",
+        "fireTvApk": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.3/BlurryVision-0.4.0-beta.3-fireTv-release.apk",
+        "androidTvApk": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.3/BlurryVision-0.4.0-beta.3-androidTv-release.apk"
+      }
+    },
+    {
       "version": "0.4.0-beta.2",
       "tag": "v0.4.0-beta.2",
       "prerelease": true,
