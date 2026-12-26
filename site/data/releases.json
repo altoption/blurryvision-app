@@ -1,6 +1,21 @@
 {
   "releases": [
     {
+      "version": "0.4.0-beta.2",
+      "tag": "v0.4.0-beta.2",
+      "prerelease": true,
+      "releasedAt": "2026-12-26T12:37:02.927Z",
+      "expiresAt": "2027-01-25T12:37:02.927Z",
+      "notes": "### Fixed\n- [Desktop] [macOS] [Windows] Fix Live TV stream timeouts and HTTP 458/522 errors by sending a media-player User-Agent on playlist fetches, resolving redirected CDN edge hosts, removing HEAD probes on .ts fallback, and enabling automatic in-app FFmpeg remux fallback for AC3/EAC3/HEVC live streams.\n- [Desktop] [macOS] [Windows] [Fire TV] [Android TV] Remember list, category, and grid scroll positions plus the selected item when navigating backwards instead of jumping back to the top.",
+      "assets": {
+        "macArm64": null,
+        "winX64Setup": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.2/BlurryVision-0.4.0-beta.2-win-x64-Setup.exe",
+        "winX64Portable": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.2/BlurryVision-0.4.0-beta.2-win-x64-Portable.exe",
+        "fireTvApk": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.2/BlurryVision-0.4.0-beta.2-fireTv-release.apk",
+        "androidTvApk": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.2/BlurryVision-0.4.0-beta.2-androidTv-release.apk"
+      }
+    },
+    {
       "version": "0.4.0-beta.1",
       "tag": "v0.4.0-beta.1",
       "prerelease": true,
