@@ -9,43 +9,50 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-row">
-      <a class="brand" href="./index.html">
-        <img src="./assets/icon.png" alt="BlurryVision icon" />
-        <span>BlurryVision</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="./index.html#downloads">Downloads</a>
-        <a href="./changelog.html" class="active">Changelog</a>
-        <a href="./tv-install.html">TV Install Guide</a>
-        <a href="https://github.com/altoption/blurryvision-app/issues/new/choose" class="nav-cta">Report Issue</a>
-      </nav>
+  <header class="nav solid">
+    <a href="./index.html" class="cinema-wordmark">
+      <img src="./assets/icon.png" alt="BlurryVision icon" />
+      <span>BLURRYVISION</span>
+    </a>
+    <nav class="nav-pills" aria-label="Primary">
+      <a href="./index.html#field">Spatial Field</a>
+      <a href="./index.html#devices">Device Renders</a>
+      <a href="./index.html#captures">Screenshots</a>
+      <a href="./index.html#downloads">Downloads</a>
+    </nav>
+    <div class="nav-utility mono">
+      <a href="./changelog.html" class="active">Changelog</a>
+      <a href="./tv-install.html">TV Guide</a>
+      <a href="https://github.com/altoption/blurryvision-app/issues/new/choose" class="nav-issue">Report Issue</a>
     </div>
   </header>
 
-  <main class="section">
+  <main class="subpage-main">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <h1>Release Changelog</h1>
-          <p>Updated automatically whenever a new BlurryVision preview build is published across Windows, Fire TV, Android TV, and macOS.</p>
-        </div>
-        <a class="btn btn-secondary" href="https://github.com/altoption/blurryvision-app/releases">GitHub Releases</a>
+      <div class="section-bar mono">
+        <strong>RELEASE HISTORY &amp; CHECKSUMS</strong>
+        <a href="https://github.com/altoption/blurryvision-app/releases" style="color:var(--ice)">GITHUB RELEASES ↗</a>
+      </div>
+
+      <div style="margin-bottom:40px">
+        <h1 class="subpage-h1">Changelog.</h1>
+        <p class="subpage-lead">
+          Updated automatically whenever a new BlurryVision preview build ships across macOS, Windows, Amazon Fire TV, and Android TV.
+        </p>
       </div>
 
       <div id="changelog-list">
-        <p class="card-meta">Loading release history…</p>
+        <p class="mono" style="color:var(--cream-muted)">Loading release history…</p>
       </div>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-row">
-      <div>BlurryVision · Media player only — bring your own legal playlist.</div>
-      <div class="footer-links">
+  <footer class="subpage-footer">
+    <div class="container subpage-footer-row">
+      <span>BlurryVision · Media player only — bring your own legal playlist.</span>
+      <div class="mono">
         <a href="./index.html">Home</a>
-        <a href="./tv-install.html">TV Install Guide</a>
+        <a href="./tv-install.html">TV Guide</a>
         <a href="https://github.com/altoption/blurryvision-app/issues">Issues</a>
       </div>
     </div>
