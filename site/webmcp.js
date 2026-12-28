@@ -393,6 +393,8 @@
             var link = document.createElement("a");
             link.href = firstUrl;
             link.textContent = "Direct Download ↗";
+            link.setAttribute("data-download-platform", result.platform);
+            link.setAttribute("data-ui-section", "build_finder");
             output.appendChild(strong);
             output.appendChild(link);
             if (result.shortUrl) {
@@ -400,6 +402,16 @@
               output.appendChild(sep);
             }
           }
+        }
+        if (typeof global.__bvTrack === "function") {
+          global.__bvTrack("build_finder_submit", {
+            platform: result.ok ? result.platform : platform,
+            need_query: need || "(none)",
+            app_version: result.version || "",
+            agent_invoked: event.agentInvoked ? "true" : "false",
+            ui_section: "build_finder",
+            value: 1
+          });
         }
         return result;
       });

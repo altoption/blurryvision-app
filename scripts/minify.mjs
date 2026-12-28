@@ -16,7 +16,7 @@ fs.writeFileSync(path.join(siteDir, "styles.min.css"), cssOut.code);
 console.log(`styles.min.css: ${cssSrc.length} -> ${cssOut.code.length} bytes`);
 
 // Minify JS files with Rolldown
-for (const file of ["app.js", "webmcp.js"]) {
+for (const file of ["tt.js", "app.js", "webmcp.js"]) {
   const inputPath = path.join(siteDir, file);
   const outName = file.replace(/\.js$/, ".min.js");
   const outPath = path.join(siteDir, outName);

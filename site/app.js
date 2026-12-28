@@ -9,6 +9,149 @@
     el.innerHTML = uiPolicy ? uiPolicy.createHTML(html) : html;
   }
 
+  let currentAppVersion = "";
+
+  function trackEvent(eventName, params) {
+    try {
+      const payload = Object.assign({ page_path: window.location.pathname || "/" }, params || {});
+      if (currentAppVersion && !payload.app_version) payload.app_version = currentAppVersion;
+      Object.keys(payload).forEach((k) => {
+        if (payload[k] === undefined || payload[k] === null || payload[k] === "") delete payload[k];
+      });
+      if (window.zaraz && typeof window.zaraz.track === "function") {
+        window.zaraz.track(eventName, payload);
+      }
+    } catch (_err) {
+      // Never disrupt user interaction if analytics is blocked
+    }
+  }
+  window.__bvTrack = trackEvent;
+
+  function detectSection(el) {
+    if (!el || !el.closest) return "page";
+    if (el.closest("#build-finder-form, #build-finder-output")) return "build_finder";
+    if (el.closest("header.nav")) return "header_nav";
+    if (el.closest(".cinema-dock")) return "floating_dock";
+    if (el.closest(".stone-colophon, footer.subpage-footer")) return "footer";
+    if (el.closest("#changelog-list")) return "changelog";
+    const sec = el.closest("section[id], article[id]");
+    return sec ? sec.id : "page";
+  }
+
+  function classifyDownload(el, href) {
+    if (!href) return null;
+    const id = el.id || "";
+    const text = (el.textContent || "").trim();
+    const lowHref = href.toLowerCase();
+    const lowText = text.toLowerCase();
+    let parsed;
+    try { parsed = new URL(href, window.location.href); } catch { return null; }
+    const fileName = decodeURIComponent((parsed.pathname.split("/").pop() || "").trim());
+    const tagMatch = parsed.pathname.match(/\/releases\/download\/([^/]+)\//i);
+    const releaseTag = tagMatch ? decodeURIComponent(tagMatch[1]) : (currentAppVersion ? `v${currentAppVersion}` : "");
+
+    if (id === "dl-mac" || /\.dmg($|\?)/i.test(lowHref) || lowText.includes("macos dmg")) {
+      return { download_type: "macos_dmg", platform: "macos", file_extension: "dmg", file_name: fileName || "macos.dmg", release_tag: releaseTag };
+    }
+    if (id === "dl-win-portable" || /portable.*\.exe($|\?)/i.test(lowHref) || lowText.includes("portable")) {
+      return { download_type: "windows_portable", platform: "windows", file_extension: "exe", file_name: fileName || "windows-portable.exe", release_tag: releaseTag };
+    }
+    if (id === "dl-win-setup" || /\.exe($|\?)/i.test(lowHref) || lowText.includes("windows setup")) {
+      return { download_type: "windows_setup", platform: "windows", file_extension: "exe", file_name: fileName || "windows-setup.exe", release_tag: releaseTag };
+    }
+    if (id === "dl-firetv" || /firetv.*\.apk($|\?)/i.test(lowHref) || /\/firetv\/?$/i.test(parsed.pathname) || lowText.includes("fire tv apk")) {
+      return { download_type: "firetv_apk", platform: "firetv", file_extension: "apk", file_name: fileName || "firetv-release.apk", release_tag: releaseTag };
+    }
+    if (id === "dl-androidtv" || /androidtv.*\.apk($|\?)/i.test(lowHref) || /\/androidtv\/?$/i.test(parsed.pathname) || lowText.includes("android tv apk")) {
+      return { download_type: "androidtv_apk", platform: "androidtv", file_extension: "apk", file_name: fileName || "androidtv-release.apk", release_tag: releaseTag };
+    }
+    if (id === "dl-checksums" || /checksums\.txt($|\?)/i.test(lowHref) || lowText.includes("checksum")) {
+      return { download_type: "checksums_txt", platform: "all", file_extension: "txt", file_name: fileName || "checksums.txt", release_tag: releaseTag };
+    }
+    if (/\.apk($|\?)/i.test(lowHref)) {
+      return { download_type: "tv_apk", platform: "tv", file_extension: "apk", file_name: fileName, release_tag: releaseTag };
+    }
+    if (el.getAttribute("data-download-platform")) {
+      const p = el.getAttribute("data-download-platform");
+      return { download_type: `${p}_release`, platform: p, file_extension: "release", file_name: fileName || "releases", release_tag: releaseTag };
+    }
+    return null;
+  }
+
+  function initGlobalClickTracking() {
+    document.addEventListener("click", (e) => {
+      const target = e.target && e.target.closest ? e.target.closest("a, button") : null;
+      if (!target) return;
+      if (target.matches(".hero-surface-card, #focusChips .f-chip, #inspJumpBtn, #inspCloseBtn, .dev-tab, .sub-tab, [data-win-ch], [data-fire-card], [data-tv-sync], [data-tv-zap], #captureFilterChips .f-chip, .beat-item, [data-copy-short], #build-finder-form button[type='submit']")) {
+        return;
+      }
+
+      const section = target.getAttribute("data-ui-section") || detectSection(target);
+      const text = (target.textContent || "").replace(/\s+/g, " ").trim().slice(0, 100);
+
+      if (target.tagName === "A") {
+        const href = target.getAttribute("href") || "";
+        const fullUrl = target.href || href;
+        const dl = classifyDownload(target, fullUrl);
+        if (dl) {
+          trackEvent("file_download", {
+            download_type: dl.download_type,
+            platform: dl.platform,
+            file_extension: dl.file_extension,
+            file_name: dl.file_name,
+            release_tag: dl.release_tag,
+            ui_section: section,
+            link_url: fullUrl,
+            link_text: text,
+            download_count: 1,
+            value: 1,
+          });
+          return;
+        }
+
+        let isExternal = false;
+        let domain = window.location.hostname;
+        try {
+          const u = new URL(fullUrl, window.location.href);
+          domain = u.hostname;
+          isExternal = u.origin !== window.location.origin;
+        } catch (_e) {}
+
+        if (isExternal) {
+          trackEvent("outbound_click", {
+            link_domain: domain,
+            link_url: fullUrl,
+            link_text: text,
+            ui_section: section,
+            value: 1,
+          });
+        } else if (target.matches(".hero-btn, .c-dock-cta, .stone-btn")) {
+          trackEvent("cta_click", {
+            cta_label: text,
+            link_url: href,
+            ui_section: section,
+            value: 1,
+          });
+        } else {
+          trackEvent("nav_click", {
+            link_url: href,
+            link_text: text,
+            ui_section: section,
+            value: 1,
+          });
+        }
+        return;
+      }
+
+      trackEvent("ui_click", {
+        element_id: target.id || "",
+        link_text: text,
+        ui_section: section,
+        value: 1,
+      });
+    }, { capture: true });
+  }
+
   function formatDate(iso) {
     if (!iso) return null;
     const d = new Date(iso);
@@ -95,6 +238,7 @@
       const manifest = await resp.json();
 
       if (manifest.version) {
+        currentAppVersion = manifest.version;
         const released = formatDate(manifest.releasedAt);
         const expires = formatDate(manifest.expiresAt);
         versionBadge.textContent = `DEVELOPMENT PREVIEW · V${manifest.version.toUpperCase()}`;
@@ -183,12 +327,20 @@
     const img = document.getElementById("lightbox-img");
     const cap = document.getElementById("lightbox-caption");
 
-    openLightbox = (src, alt, caption) => {
+    openLightbox = (src, alt, caption, section = "captures") => {
       if (!img) return;
       img.src = src;
       img.alt = alt || "";
       if (cap) cap.textContent = caption || alt || "";
       lightbox.classList.add("open");
+      const imageName = String(src || "").split("/").pop() || "";
+      trackEvent("screenshot_interact", {
+        interaction_type: "lightbox_open",
+        image_name: imageName,
+        caption: String(caption || alt || "").slice(0, 120),
+        ui_section: section,
+        value: 1,
+      });
     };
 
     document.querySelectorAll(".shot-card").forEach((card) => {
@@ -227,6 +379,12 @@
         cards.forEach((card) => {
           card.hidden = filter !== "all" && card.getAttribute("data-cap-group") !== filter;
         });
+        trackEvent("screenshot_interact", {
+          interaction_type: "filter",
+          filter_group: filter || "all",
+          ui_section: "captures",
+          value: 1,
+        });
       });
     });
   }
@@ -262,7 +420,19 @@
     cardEls.forEach((btn, idx) => {
       const cardId = Number(btn.getAttribute("data-hero-card") ?? idx);
       btn.addEventListener("click", () => {
-        selectHeroSurface(selectedId === cardId ? -1 : cardId);
+        const nextId = selectedId === cardId ? -1 : cardId;
+        selectHeroSurface(nextId);
+        const item = planesData[cardId];
+        if (item) {
+          trackEvent("hero_surface_select", {
+            card_code: item.code,
+            card_title: item.title,
+            surface: item.device,
+            trigger_source: nextId === -1 ? "hero_card_deselect" : "hero_card",
+            ui_section: "overview",
+            value: 1,
+          });
+        }
       });
     });
 
@@ -294,7 +464,19 @@
     }
 
     focusChips.forEach((chip) => {
-      chip.addEventListener("click", () => selectHeroSurface(Number(chip.dataset.plane)));
+      chip.addEventListener("click", () => {
+        const id = Number(chip.dataset.plane);
+        selectHeroSurface(id);
+        const item = planesData[id];
+        trackEvent("hero_surface_select", {
+          card_code: item ? item.code : "ALL",
+          card_title: item ? item.title : "ALL SURFACES",
+          surface: item ? item.device : "all",
+          trigger_source: "hero_tab",
+          ui_section: "overview",
+          value: 1,
+        });
+      });
     });
 
     if (inspCloseBtn) {
@@ -306,6 +488,14 @@
         if (selectedId === -1) return;
         const item = planesData[selectedId];
         selectSurface(item.device, item.sub, true);
+        trackEvent("hero_surface_select", {
+          card_code: item.code,
+          card_title: item.title,
+          surface: item.device,
+          trigger_source: "hero_inspector_jump",
+          ui_section: "overview",
+          value: 1,
+        });
       });
     }
 
@@ -798,6 +988,13 @@
         btn.addEventListener("click", () => {
           activeSub = Number(btn.dataset.sub);
           renderDeviceStage(false);
+          trackEvent("device_preview_interact", {
+            surface: activeDevice,
+            view_name: cfg.subs[activeSub] || "",
+            interaction_type: "subscreen_tab",
+            ui_section: "devices",
+            value: 1,
+          });
         });
       });
 
@@ -810,24 +1007,61 @@
 
         hardwareMount.querySelectorAll("[data-zoom-src]").forEach((imgEl) => {
           imgEl.addEventListener("click", () => {
-            openLightbox(imgEl.getAttribute("data-zoom-src"), imgEl.alt, imgEl.getAttribute("data-zoom-cap"));
+            openLightbox(imgEl.getAttribute("data-zoom-src"), imgEl.alt, imgEl.getAttribute("data-zoom-cap"), "devices");
           });
         });
         hardwareMount.querySelectorAll("[data-win-ch]").forEach((b) => {
-          b.addEventListener("click", () => { winEpgIdx = Number(b.dataset.winCh); renderDeviceStage(false); });
+          b.addEventListener("click", () => {
+            winEpgIdx = Number(b.dataset.winCh);
+            renderDeviceStage(false);
+            trackEvent("device_preview_interact", {
+              surface: "win",
+              view_name: epgChannels[winEpgIdx]?.name || "",
+              interaction_type: "epg_channel",
+              ui_section: "devices",
+              value: 1,
+            });
+          });
         });
         hardwareMount.querySelectorAll("[data-fire-card]").forEach((b) => {
-          b.addEventListener("click", () => { fireFocusIdx = Number(b.dataset.fireCard); renderDeviceStage(false); });
+          b.addEventListener("click", () => {
+            fireFocusIdx = Number(b.dataset.fireCard);
+            renderDeviceStage(false);
+            trackEvent("device_preview_interact", {
+              surface: "firetv",
+              view_name: demoPosters[fireFocusIdx]?.title || "",
+              interaction_type: "firetv_poster",
+              ui_section: "devices",
+              value: 1,
+            });
+          });
         });
         hardwareMount.querySelectorAll("[data-tv-sync]").forEach((b) => {
           b.addEventListener("click", () => {
             const delta = Number(b.dataset.tvSync);
             couchSyncMs = delta === 0 ? 0 : Math.max(-2000, Math.min(2000, couchSyncMs + delta));
             renderDeviceStage(false);
+            trackEvent("device_preview_interact", {
+              surface: "androidtv",
+              view_name: `${couchSyncMs}ms`,
+              interaction_type: "audio_sync",
+              ui_section: "devices",
+              value: 1,
+            });
           });
         });
         hardwareMount.querySelectorAll("[data-tv-zap]").forEach((b) => {
-          b.addEventListener("click", () => { couchChIdx = Number(b.dataset.tvZap); renderDeviceStage(false); });
+          b.addEventListener("click", () => {
+            couchChIdx = Number(b.dataset.tvZap);
+            renderDeviceStage(false);
+            trackEvent("device_preview_interact", {
+              surface: "androidtv",
+              view_name: epgChannels[couchChIdx]?.name || "",
+              interaction_type: "channel_zap",
+              ui_section: "devices",
+              value: 1,
+            });
+          });
         });
       };
 
@@ -880,6 +1114,13 @@
         activeDevice = tab.dataset.device;
         activeSub = 0;
         renderDeviceStage(true);
+        trackEvent("device_preview_interact", {
+          surface: activeDevice,
+          view_name: deviceConfig[activeDevice]?.subs[0] || "",
+          interaction_type: "device_tab",
+          ui_section: "devices",
+          value: 1,
+        });
       });
     });
 
@@ -957,6 +1198,12 @@
     beatItems.forEach((item) => {
       item.addEventListener("click", () => {
         const idx = Number(item.dataset.beat);
+        trackEvent("beat_select", {
+          beat_index: idx + 1,
+          beat_title: beatTitles[idx] || "",
+          ui_section: "living-room",
+          value: 1,
+        });
         if (window.innerWidth > 960 && !prefersReduced) {
           const trackTop = stickyTrack.offsetTop;
           const runway = Math.max(1, stickyTrack.offsetHeight - window.innerHeight);
@@ -1103,10 +1350,19 @@
     const old = btn.textContent;
     btn.textContent = "Copied ✓";
     if (navigator.clipboard) navigator.clipboard.writeText("https://" + url).catch(() => {});
+    const isFire = String(url).toLowerCase().includes("firetv");
+    trackEvent("copy_short_url", {
+      platform: isFire ? "firetv" : "androidtv",
+      download_type: isFire ? "firetv_short_url" : "androidtv_short_url",
+      short_url: "https://" + url,
+      ui_section: "downloads",
+      value: 1,
+    });
     setTimeout(() => { btn.textContent = old; }, 1600);
   };
 
   document.addEventListener("DOMContentLoaded", () => {
+    initGlobalClickTracking();
     document.querySelectorAll("[data-copy-short]").forEach((btn) => {
       btn.addEventListener("click", () => window.copyShort(btn, btn.getAttribute("data-copy-short")));
     });
