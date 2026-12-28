@@ -424,7 +424,7 @@
       return `
         <aside class="bv-sidebar">
           <div>
-            <div class="bv-logo-row"><span class="bv-logo-pill">BV</span><span>BlurryVision</span></div>
+            <div class="bv-logo-row"><img class="bv-logo-img" src="./assets/icon-64.webp" alt="BlurryVision" width="22" height="22" decoding="async" /><span>BlurryVision</span></div>
             <div class="bv-nav-list">
               ${items.map((n) => `<div class="bv-nav-item ${n === activeLabel ? "active" : ""}"><span>${n}</span>${n === "Reminders" ? '<span style="font-size:9px;background:#E9A84C;color:#111;padding:1px 5px;border-radius:999px;font-weight:700">1</span>' : ""}</div>`).join("")}
             </div>
@@ -439,19 +439,27 @@
     }
 
     function renderMac() {
-      if (activeSub === 0 || activeSub === 1) {
-        const isSpotlight = activeSub === 0;
-        const base = isSpotlight ? "desktop-spotlight-search" : "desktop-category-curation";
-        const src = `./assets/${base}.jpg`;
-        const webp = `./assets/${base}.webp`;
-        const alt = isSpotlight ? "BlurryVision macOS Spotlight Search (⌘K)" : "BlurryVision macOS Category Curation & Prefix Chips";
+      if (activeSub === 0 || activeSub === 1 || activeSub === 2) {
+        const map = [
+          { base: "desktop-spotlight-search", alt: "BlurryVision macOS Spotlight Search (⌘K)" },
+          { base: "desktop-category-curation", alt: "BlurryVision macOS Category Curation & Prefix Chips" },
+          { base: "desktop-home", alt: "BlurryVision macOS Home Dashboard" },
+        ];
+        const entry = map[activeSub];
+        const src = `./assets/${entry.base}.jpg`;
+        const webp = `./assets/${entry.base}.webp`;
         return `
           <div class="hw-macbook">
             <div class="mac-lid">
               <div class="mac-notch"></div>
+              <div class="hw-frame-bar">
+                <div class="mac-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+                <span class="hw-frame-brand"><img class="bv-logo-img" src="./assets/icon-64.webp" alt="" width="16" height="16" style="width:16px;height:16px;border-radius:4px" decoding="async" />BlurryVision — macOS</span>
+                <span class="mono" style="font-size:9px;color:var(--ice)">APPLE SILICON</span>
+              </div>
               <picture>
                 <source srcset="${webp}" type="image/webp" />
-                <img class="hw-capture-img" src="${src}" alt="${alt}" width="1600" height="1000" loading="lazy" decoding="async" data-zoom-src="${src}" data-zoom-cap="${alt}" />
+                <img class="hw-capture-img" src="${src}" alt="${entry.alt}" width="1600" height="1000" loading="lazy" decoding="async" data-zoom-src="${src}" data-zoom-cap="${entry.alt}" />
               </picture>
             </div>
             <div class="mac-base"></div>
@@ -459,33 +467,7 @@
         `;
       }
 
-      const mainBody = activeSub === 2
-        ? `
-          <div>
-            <div style="font-size:19px;font-weight:700;letter-spacing:-0.02em">Welcome to BlurryVision</div>
-            <div style="font-size:11px;color:#8F98B2;margin-top:2px">26 channels available across 1 local Demo Sandbox source</div>
-          </div>
-          <div class="bv-cats-3">
-            <div class="bv-cat-card live"><span style="font-size:14px;font-weight:700">Live TV</span><span style="font-size:11px;opacity:.9">8 channels · Instant EPG</span></div>
-            <div class="bv-cat-card movies"><span style="font-size:14px;font-weight:700">Movies</span><span style="font-size:11px;opacity:.9">12 movies · MKV &amp; MP4</span></div>
-            <div class="bv-cat-card series"><span style="font-size:14px;font-weight:700">Series</span><span style="font-size:11px;opacity:.9">6 series · Resume sync</span></div>
-          </div>
-          <div>
-            <div style="font-size:12px;font-weight:600;margin-bottom:8px;color:#CFD5E6">Recently Added</div>
-            <div class="bv-posters">
-              ${demoPosters.map((p) => `
-                <div class="bv-poster">
-                  <div class="bv-poster-art" style="background:${p.bg}">
-                    <div style="display:flex;justify-content:space-between"><span>MOVIE</span><span style="color:#F59E0B">★ ${p.rating}</span></div>
-                    <div style="font-size:10px;line-height:1.2">${p.title}</div>
-                  </div>
-                  <div class="bv-poster-cap">${p.meta}</div>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-        `
-        : `
+      const mainBody = `
           <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,0.8fr);gap:14px;flex:1;align-items:stretch">
             <div style="background:radial-gradient(circle at 60% 35%,rgba(142,216,234,.22),#090A10 72%);border:1px solid var(--bv-border);border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between">
               <div style="display:flex;justify-content:space-between;align-items:center">
@@ -526,7 +508,7 @@
                 <span class="mono" style="font-size:9px;color:var(--ice)">KEYCHAIN</span>
               </div>
               <div class="bv-shell">
-                ${sidebarHtml(activeSub === 2 ? "Home" : "All Channels")}
+                ${sidebarHtml("All Channels")}
                 <div class="bv-main">${mainBody}</div>
               </div>
             </div>
@@ -541,6 +523,10 @@
         return `
           <div class="hw-windows">
             <div class="win-bezel">
+              <div class="hw-frame-bar">
+                <span class="hw-frame-brand"><img class="bv-logo-img" src="./assets/icon-64.webp" alt="" width="16" height="16" style="width:16px;height:16px;border-radius:4px" decoding="async" />BlurryVision · Windows 11 x64</span>
+                <div class="win-ctrls"><span>—</span><span>□</span><span>×</span></div>
+              </div>
               <picture>
                 <source srcset="./assets/desktop-spotlight-search.webp" type="image/webp" />
                 <img class="hw-capture-img" src="./assets/desktop-spotlight-search.jpg" alt="BlurryVision Windows Spotlight Search (Ctrl+K)" width="1600" height="1000" loading="lazy" decoding="async" data-zoom-src="./assets/desktop-spotlight-search.jpg" data-zoom-cap="Spotlight Search (Ctrl+K) — Multi-source FTS5 with live metadata preview" />
@@ -668,7 +654,7 @@
           <div class="bv-shell" style="min-height:410px">
             <aside class="bv-sidebar" style="background:#10111E">
               <div>
-                <div class="bv-logo-row"><span class="bv-logo-pill">BV</span><div><div>BlurryVision</div><div style="font-size:9px;color:#A5B4FC;font-weight:500">Fire TV · GMS-Free</div></div></div>
+                <div class="bv-logo-row"><img class="bv-logo-img" src="./assets/icon-64.webp" alt="BlurryVision" width="22" height="22" decoding="async" /><div><div>BlurryVision</div><div style="font-size:9px;color:#A5B4FC;font-weight:500">Fire TV · GMS-Free</div></div></div>
                 <div class="bv-nav-list">
                   <div class="bv-nav-item active"><span>Home</span></div>
                   <div class="bv-nav-item"><span>Live TV</span></div>

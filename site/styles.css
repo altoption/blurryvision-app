@@ -780,12 +780,47 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   letter-spacing: -0.02em;
 }
 
-.bv-logo-pill {
-  width: 22px; height: 22px;
+.bv-logo-img {
+  width: 22px;
+  height: 22px;
   border-radius: 6px;
-  background: linear-gradient(135deg, #6366F1, #38BDF8);
-  display: grid; place-items: center;
-  font-size: 10px; color: #fff; font-weight: 800;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+}
+
+.dock-logo-wrap {
+  display: inline-flex;
+  line-height: 0;
+  flex-shrink: 0;
+}
+
+.dock-logo-img {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  object-fit: cover;
+  display: block;
+}
+
+.hw-frame-bar {
+  height: 30px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0E0F16;
+  border-bottom: 1px solid var(--bv-border);
+  font-size: 11px;
+  color: #939BB2;
+}
+
+.hw-frame-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #E5E8F5;
+  font-weight: 600;
 }
 
 .bv-nav-list { display: flex; flex-direction: column; gap: 3px; }

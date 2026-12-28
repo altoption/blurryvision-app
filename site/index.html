@@ -543,7 +543,10 @@
 <!-- FLOATING DOCK -->
 <aside class="cinema-dock" aria-label="BlurryVision quick dock">
   <div class="c-dock-pill">
-    <span class="mono" style="color:var(--amber)">BV</span>
+    <picture class="dock-logo-wrap">
+      <source srcset="./assets/icon-64.webp" type="image/webp" />
+      <img src="./assets/icon.png" alt="BlurryVision" width="20" height="20" class="dock-logo-img" decoding="async" />
+    </picture>
     <span class="mono" id="dockStatusLabel">BLURRYVISION</span>
     <div class="c-prog"><div class="c-prog-fill" id="cProgFill"></div></div>
     <span class="mono tabular" id="cPct" style="color:var(--cream-muted)">0%</span>
