@@ -17,7 +17,7 @@ BlurryVision is a media player only. It does not bundle, host, sell, provide, or
 
 - Zero telemetry, zero analytics, zero cloud accounts.
 - Playlist credentials are encrypted locally using OS-native vaults: **macOS Keychain**, **Windows DPAPI**, and **Android Keystore**.
-- The built-in `:8090` Web TV Studio runs strictly on your home Wi-Fi LAN and never exposes saved credentials over GET endpoints.
+- The built-in `:8090` TV Content Manager runs strictly on your home Wi-Fi LAN to manage TV playlists, categories, and remote search from a browser (it is not a web video player—playback stays on your TV) and never exposes saved credentials over GET endpoints.
 - Non-destructive sync and preview upgrades preserve favorites, reminders, pinned/hidden categories, recents, and movie/episode resume progress.
 
 ## Supported Platforms & Downloads
@@ -44,19 +44,19 @@ Always check `https://blurryvision.app/latest.json` for the active preview versi
 - Zero Google Play Services dependencies so Fire TV sticks run cleanly without GMS crashes.
 - Native 10-foot Jetpack Compose TV UI with 5% overscan safe margins and crisp D-pad focus rings.
 - Bundled native FFmpeg AC3/EAC3/DTS surround audio decoders for both 32-bit (`armeabi-v7a`) and 64-bit (`arm64-v8a`) devices.
-- 10-foot Prefix Category Picker, QR phone pairing, built-in `:8090` Web TV Studio, and 1-click in-app preview updates.
+- 10-foot Prefix Category Picker, QR phone pairing, built-in `:8090` TV Content Manager, and 1-click in-app preview updates.
 
 ### 4. Android TV & Google TV (Sony Bravia, Nvidia Shield, Google TV)
 - Permanent Download URL: `https://blurryvision.app/androidtv/`
 - Leanback TV launcher build with bundled ARMv7 + ARM64 native FFmpeg surround decoders.
 - Media3 ExoPlayer with live In-Player Speech/Audio Sync OSD (`-2000ms` to `+2000ms`, `50ms` steps, persisted per source) and single-connection-safe fast channel zap.
-- Built-in `:8090` Web TV Studio and 1-click in-app preview updates.
+- Built-in `:8090` TV Content Manager and 1-click in-app preview updates.
 
 ## Core Architecture Highlights
 
 1. **Single-Connection IPTV Hygiene:** Many IPTV accounts enforce `max_connections = 1`. BlurryVision aborts the previous stream cleanly before switching channels or casting.
 2. **Sub-20ms Offline Spotlight Search (`Cmd+K` / `Ctrl+K`):** Grouped SQLite FTS5 search across all sources with live metadata/EPG preview that never auto-plays video or loses background scroll position.
-3. **Built-In `:8090` Web TV Studio (`http://<tv-ip>:8090`):**
+3. **Built-In `:8090` TV Content Manager (`http://<tv-ip>:8090` — Companion UI, Not a Web Player):**
    - `/#categories`: Prefix sidebar (`US`, `UK`, `EN`, `24/7`), Shift-click batch Pin/Hide, "Keep Only Selected Prefixes (Hide Others)" with Undo, and Desktop JSON profile import.
    - `/#search`: Type with a laptop or phone keyboard across 50,000+ titles and click **Play on TV**.
    - `/#sources`: Add Xtream Codes or M3U sources without typing on a TV remote and trigger 1-click syncs.

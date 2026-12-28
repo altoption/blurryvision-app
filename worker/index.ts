@@ -105,7 +105,7 @@ const MCP_TOOLS = [
   },
   {
     name: "list_features",
-    description: "Filter BlurryVision features across desktop, web (:8090), and tv surfaces.",
+    description: "Filter BlurryVision features across desktop, web (:8090 TV Content Manager companion), and tv surfaces.",
     inputSchema: {
       type: "object",
       properties: {
@@ -118,11 +118,11 @@ const MCP_TOOLS = [
   },
   {
     name: "get_tv_install_guide",
-    description: "Return step-by-step installation and :8090 Web Studio setup instructions for firetv, androidtv, web-studio, or adb.",
+    description: "Return step-by-step installation and :8090 TV Content Manager setup instructions for firetv, androidtv, tv-manager (alias web-studio), or adb.",
     inputSchema: {
       type: "object",
       properties: {
-        topic: { type: "string", enum: ["firetv", "androidtv", "web-studio", "adb"] },
+        topic: { type: "string", enum: ["firetv", "androidtv", "tv-manager", "web-studio", "adb"] },
       },
       required: ["topic"],
       additionalProperties: false,
@@ -275,11 +275,12 @@ async function handleMcp(request: Request, env: Env): Promise<Response> {
       });
       payload = { ok: true, surface, query: q || null, count: items.length, features: items };
     } else if (toolName === "get_tv_install_guide") {
-      const topic = String(args.topic || "firetv").toLowerCase();
-      const guide = catalog.tvInstallGuides?.[topic];
+      const rawTopic = String(args.topic || "firetv").toLowerCase();
+      const topic = rawTopic === "web-studio" ? "tv-manager" : rawTopic;
+      const guide = catalog.tvInstallGuides?.[topic] || catalog.tvInstallGuides?.["web-studio"];
       payload = guide
         ? { ok: true, topic, ...guide }
-        : { ok: false, error: "Unknown topic. Choose one of: firetv, androidtv, web-studio, adb." };
+        : { ok: false, error: "Unknown topic. Choose one of: firetv, androidtv, tv-manager, adb." };
     } else {
       return rpcError(id, -32601, `Unknown tool: ${toolName}`);
     }

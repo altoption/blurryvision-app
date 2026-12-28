@@ -402,7 +402,7 @@
       { id: 2, code: "03 · ANDROID TV", tag: "±2000MS / 50MS", title: "Couch Audio Sync HUD", desc: "Nudge speech timing live from -2000ms to +2000ms in 50ms steps inside 10-foot playback—saved automatically per source.", device: "androidtv", sub: 0 },
       { id: 3, code: "04 · MACOS DESK", tag: "AIRPLAY 2 HELPER", title: "MacBook + AirPlay 2", desc: "Signed Apple Silicon app with native Swift AirPlay 2 route picker, Keychain vault, inline & mini-player modes.", device: "mac", sub: 3 },
       { id: 4, code: "05 · SPOTLIGHT ⌘K", tag: "<20MS FTS5", title: "Instant Spotlight Search", desc: "Sub-20ms grouped SQLite FTS5 search across 50,000+ titles with live metadata/EPG preview and zero auto-play.", device: "mac", sub: 0 },
-      { id: 5, code: "06 · WEB STUDIO :8090", tag: "LAN CATEGORY UI", title: "Web Category Manager", desc: "Bulk-hide noisy TV prefixes, Keep Only Selected with Undo, and search/launch titles from any laptop or phone browser.", device: "web", sub: 0 },
+      { id: 5, code: "06 · TV MANAGER :8090", tag: "LAN COMPANION", title: "TV Content Manager", desc: "Manage your TV's playlists and categories from any phone or laptop browser—hide noisy prefixes, search with a real keyboard, and launch playback on the TV.", device: "web", sub: 0 },
     ];
 
     const focalReadout = document.getElementById("focalReadout");
@@ -553,14 +553,14 @@
       },
       web: {
         glow: "rgba(16, 185, 129, 0.16)",
-        telemetry: "TV LAN SERVER (:8090) · ZERO CLOUD · RESPONSIVE LAPTOP & PHONE STUDIO",
-        caption: "Web TV Studio (:8090): Served directly from your Fire TV or Android TV over home Wi-Fi—bulk-hide noisy prefixes, Keep Only Selected with Undo, import Desktop JSON profiles, or search & launch straight onto the TV.",
-        hint: "CLICK SCREEN TO ZOOM · SWITCH BETWEEN CATEGORY MANAGER & SEARCH",
-        subs: ["Category Manager (:8090)", "Search & Play on TV"],
+        telemetry: "TV LAN COMPANION (:8090) · CONTENT MANAGER ONLY (VIDEO PLAYS ON TV)",
+        caption: "TV Content Manager (:8090): A local Wi-Fi companion served by your Fire TV or Android TV—add playlists, bulk-hide noisy prefixes, import Desktop JSON profiles, or search and launch playback on your TV (not a web video player).",
+        hint: "CLICK SCREEN TO ZOOM · SWITCH BETWEEN CATEGORY MANAGER & REMOTE SEARCH",
+        subs: ["Manage Categories (:8090)", "Search & Launch on TV"],
       },
       firetv: {
         glow: "rgba(233, 168, 76, 0.16)",
-        telemetry: "AMAZON FIRE TV · 100% GMS-FREE · BUNDLED AC3/EAC3/DTS · :8090 STUDIO",
+        telemetry: "AMAZON FIRE TV · 100% GMS-FREE · BUNDLED AC3/EAC3/DTS · :8090 TV MANAGER",
         caption: "The Living Room (Fire TV): Native 10-foot Jetpack Compose TV with Prefix Category Picker—click posters to move the D-pad focus ring, or inspect QR Phone Pairing.",
         hint: "CLICK POSTERS TO MOVE FOCUS RING · TRY QR PAIRING",
         subs: ["10-Foot TV Home", "QR Phone Pairing & :8090"],
@@ -752,7 +752,7 @@
               <div class="mono" style="font-size:10px;color:var(--ice)">LAN CAST &amp; MANAGE ON TV</div>
               <div class="pop-row selected"><span>Fire TV Stick 4K Max</span><span>● Beam LAN</span></div>
               <div class="pop-row"><span>Living Room Chromecast</span><span>Cast v2</span></div>
-              <div class="pop-row"><span>Sony Bravia Google TV</span><span>:8090 Studio ↗</span></div>
+              <div class="pop-row"><span>Sony Bravia Google TV</span><span>:8090 Manager ↗</span></div>
               <div style="font-size:10px;color:#8E97B0;margin-top:4px">Desktop stream stops cleanly before TV playback starts.</div>
             </div>
           </div>
@@ -786,15 +786,15 @@
       const webpFull = `./assets/${base}.webp`;
       const webpSrcset = `./assets/${base}-680w.webp 680w, ./assets/${base}-960w.webp 960w, ${webpFull} 1600w`;
       const cap = isCat
-        ? "Web Category Manager (:8090) — Prefix sidebar, Keep Only Selected Prefixes with Undo, Shift-click batch Pin/Hide, and JSON profiles"
-        : "Web Search & Play on TV (:8090) — Search 50,000+ titles from your laptop or phone keyboard and click Play on TV";
+        ? "TV Content Manager (:8090) — Organize your TV's categories with the prefix sidebar, Keep Only Selected Prefixes with Undo, Shift-click batch Pin/Hide, and JSON profiles"
+        : "TV Content Manager (:8090) — Search 50,000+ titles from your laptop or phone keyboard and click Play on TV (video plays natively on the TV)";
 
       return `
         <div class="hw-browser">
           <div class="browser-chrome">
             <div class="mac-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
             <div class="browser-url-bar">${url}</div>
-            <span class="mono" style="font-size:9.5px;color:#10B981">LAN ONLY · ZERO CLOUD</span>
+            <span class="mono" style="font-size:9.5px;color:#10B981">TV COMPANION · NOT A WEB PLAYER</span>
           </div>
           <picture>
             <source srcset="${webpSrcset}" sizes="(max-width: 760px) calc(100vw - 48px), min(960px, 86vw)" type="image/webp" />
@@ -823,7 +823,7 @@
                 </div>
               </div>
               <div class="bv-source-box">
-                <div style="color:#22C55E">● :8090 Web Studio Active</div>
+                <div style="color:#22C55E">● :8090 TV Manager Active</div>
                 <div style="margin-top:4px">ARMv7 + ARM64 FFmpeg</div>
               </div>
             </aside>
@@ -859,9 +859,9 @@
         : `
           <div class="qr-couch-grid" style="background:#0A0A12;min-height:410px">
             <div style="display:flex;flex-direction:column;gap:14px">
-              <span class="mono" style="color:var(--amber)">COUCH ONBOARDING &amp; :8090 WEB STUDIO</span>
+              <span class="mono" style="color:var(--amber)">COUCH ONBOARDING &amp; :8090 TV MANAGER</span>
               <div style="font-size:24px;font-weight:700;letter-spacing:-0.03em;line-height:1.05">Pair, curate &amp; search from your phone or laptop.</div>
-              <p style="font-size:12.5px;color:#94A3B8;line-height:1.5;max-width:44ch">Scan the local Wi-Fi QR code on Fire TV to open the built-in :8090 Web Studio—send credentials directly to Android Keystore, bulk-hide noisy prefixes, or tap Play on TV.</p>
+              <p style="font-size:12.5px;color:#94A3B8;line-height:1.5;max-width:44ch">Scan the local Wi-Fi QR code on Fire TV to open the local :8090 TV Content Manager—send credentials directly to Android Keystore, bulk-hide noisy prefixes, or tap Play on TV.</p>
               <div style="display:flex;align-items:center;gap:16px;margin-top:6px">
                 <div style="width:94px;height:94px;background:#fff;padding:8px;border-radius:8px;display:grid;grid-template-columns:repeat(5,1fr);gap:3px">
                   <span style="background:#0A0A12"></span><span style="background:#0A0A12"></span><span></span><span style="background:#0A0A12"></span><span style="background:#0A0A12"></span>
@@ -879,7 +879,7 @@
             </div>
             <div class="phone-mock">
               <div style="width:42px;height:4px;background:#2C2F3D;border-radius:99px;margin:0 auto"></div>
-              <div class="mono" style="font-size:9px;color:var(--amber)">TV STUDIO COMPANION</div>
+              <div class="mono" style="font-size:9px;color:var(--amber)">TV CONTENT MANAGER</div>
               <div style="font-weight:700;font-size:14px">Living Room Fire TV</div>
               <div style="padding:8px;border-radius:8px;background:#171926;font-size:11px;color:#94A3B8">Kept US, UK · Hid 240 others</div>
               <div style="padding:9px;border-radius:8px;background:#22C55E;color:#07130C;font-weight:700;text-align:center;font-size:11px">● Synced to TV Live ✓</div>
@@ -1140,7 +1140,7 @@
       "BEAT 01 · INSTANT CHANNEL ZAP (1-CONN)",
       "BEAT 02 · LIVE SPEECH / AUDIO SYNC LOCK",
       "BEAT 03 · AIRPLAY 2 / CHROMECAST / BEAM",
-      "BEAT 04 · :8090 WEB STUDIO & QR HANDSHAKE",
+      "BEAT 04 · :8090 TV CONTENT MANAGER & QR",
     ];
 
     let activeBeat = 0;
@@ -1300,7 +1300,7 @@
         bCtx.strokeStyle = "#8ED8EA"; bCtx.lineWidth = 2;
         bCtx.beginPath(); bCtx.moveTo(cx - qr / 2 - 14, scanY); bCtx.lineTo(cx + qr / 2 + 14, scanY); bCtx.stroke();
         bCtx.fillStyle = "#8ED8EA"; bCtx.font = "500 11px Menlo, monospace";
-        bCtx.fillText("LAN :8090 WEB STUDIO · CURATE, SEARCH & PAIR LOCALLY", cx - 188, cy + 72);
+        bCtx.fillText("LAN :8090 TV MANAGER · ORGANIZE SOURCES & CATEGORIES LOCALLY", cx - 208, cy + 72);
       }
     }
 

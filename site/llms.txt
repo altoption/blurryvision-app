@@ -1,6 +1,6 @@
 # BlurryVision
 
-> Cross-platform IPTV media player for macOS Apple Silicon, Windows x64, Amazon Fire TV (100% GMS-free), and Android TV / Google TV—with sub-20ms Spotlight Search, a built-in `:8090` LAN Web TV Studio, live 50ms Speech/Audio Sync, and native FFmpeg playback.
+> Native IPTV media player for macOS Apple Silicon, Windows x64, Amazon Fire TV (100% GMS-free), and Android TV / Google TV—with sub-20ms Spotlight Search, a local `:8090` LAN TV Content Manager (for organizing TV playlists and categories from a browser; playback stays native on Desktop and TV), live 50ms Speech/Audio Sync, and native FFmpeg playback.
 
 BlurryVision is a local-first media player only. It does not bundle, host, sell, or provide any TV channels, movies, series, or subscriptions. Users bring their own legal Xtream Codes or M3U playlist—or evaluate the full app offline using the built-in Demo Sandbox.
 
@@ -17,7 +17,7 @@ Public preview builds expire 30 days after release while active development cont
 ## Pages & Guides
 
 - [BlurryVision Home](https://blurryvision.app/): Interactive surface overview, 5-surface hardware showcase, Demo Sandbox screenshots, and platform downloads.
-- [Fire TV, Android TV & :8090 Web Studio Install Guide](https://blurryvision.app/tv-install.html): Sideload instructions for Downloader, Android TV, LAN `:8090` Web Category Manager, and Wi-Fi ADB upgrades.
+- [Fire TV, Android TV & :8090 TV Content Manager Guide](https://blurryvision.app/tv-install.html): Sideload instructions for Downloader, Android TV, the local `:8090` TV Content Manager (for organizing TV sources and categories from a browser), and Wi-Fi ADB upgrades.
 - [Changelog](https://blurryvision.app/changelog.html): Full user-facing preview changelog across Desktop and TV.
 - [Report an Issue or Request a Feature](https://github.com/altoption/blurryvision-app/issues/new/choose): Public bug tracker and feature requests.
 - [Security Policy](https://github.com/altoption/blurryvision-app/blob/main/SECURITY.md): Responsible security disclosure policy.

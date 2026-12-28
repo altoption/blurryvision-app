@@ -218,7 +218,7 @@
       },
       {
         name: "list_features",
-        description: "List BlurryVision capabilities across Desktop, :8090 Web TV Studio, and TV surfaces, optionally filtered by surface or keyword.",
+        description: "List BlurryVision capabilities across Desktop, :8090 TV Content Manager (browser companion for managing TV playlists/categories, not a web video player), and TV surfaces, optionally filtered by surface or keyword.",
         inputSchema: {
           type: "object",
           properties: {
@@ -247,14 +247,14 @@
       },
       {
         name: "get_tv_install_guide",
-        description: "Get step-by-step installation, sideloading, :8090 Web TV Studio, or Wi-Fi ADB upgrade instructions for BlurryVision TV.",
+        description: "Get step-by-step installation, sideloading, :8090 TV Content Manager (companion for managing TV playlists and categories), or Wi-Fi ADB upgrade instructions for BlurryVision TV.",
         inputSchema: {
           type: "object",
           properties: {
             topic: {
               type: "string",
-              enum: ["firetv", "androidtv", "web-studio", "adb"],
-              description: "Guide topic: firetv, androidtv, web-studio, or adb."
+              enum: ["firetv", "androidtv", "tv-manager", "web-studio", "adb"],
+              description: "Guide topic: firetv, androidtv, tv-manager (or legacy alias web-studio), or adb."
             }
           },
           required: ["topic"],
@@ -262,11 +262,12 @@
         },
         annotations: { readOnlyHint: true, idempotentHint: true, destructiveHint: false, openWorldHint: false },
         execute: function (args) {
-          var topic = (args && args.topic) ? String(args.topic).toLowerCase() : "firetv";
+          var rawTopic = (args && args.topic) ? String(args.topic).toLowerCase() : "firetv";
+          var topic = rawTopic === "web-studio" ? "tv-manager" : rawTopic;
           return getCatalog().then(function (catalog) {
-            var guide = catalog.tvInstallGuides && catalog.tvInstallGuides[topic];
+            var guide = catalog.tvInstallGuides && (catalog.tvInstallGuides[topic] || catalog.tvInstallGuides["web-studio"]);
             if (!guide) {
-              return { ok: false, error: "Unknown topic. Choose one of: firetv, androidtv, web-studio, adb." };
+              return { ok: false, error: "Unknown topic. Choose one of: firetv, androidtv, tv-manager, adb." };
             }
             return { ok: true, topic: topic, title: guide.title, shortUrl: guide.shortUrl || null, steps: guide.steps };
           });

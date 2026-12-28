@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#07070A" />
   <title>Fire TV &amp; Android TV Guide — BlurryVision</title>
-  <meta name="description" content="How to install, update, and curate categories via the :8090 Web Studio on Amazon Fire TV, Sony Bravia, and Android TV / Google TV." />
+  <meta name="description" content="How to install, update, and organize TV playlists and categories via the local :8090 TV Content Manager on Amazon Fire TV, Sony Bravia, and Android TV / Google TV." />
   <link rel="canonical" href="https://blurryvision.app/tv-install.html" />
   <link rel="alternate" type="text/markdown" title="BlurryVision LLM Index" href="./llms.txt" />
   <link rel="alternate" type="text/markdown" title="BlurryVision Full Site Markdown" href="./llms-full.txt" />
@@ -15,8 +15,8 @@
   <meta property="og:description" content="Sideload BlurryVision on Fire TV (100% GMS-free) and Android TV, manage categories at :8090, and update in 1 click." />
   <meta property="og:url" content="https://blurryvision.app/tv-install.html" />
   <link rel="icon" type="image/png" href="./assets/icon-64.png" />
-  <script src="./tt.min.js?v=20261228c"></script>
-  <link rel="stylesheet" href="./styles.min.css?v=20261228c" />
+  <script src="./tt.min.js?v=20261228d"></script>
+  <link rel="stylesheet" href="./styles.min.css?v=20261228d" />
 </head>
 <body>
   <header class="nav solid">
@@ -43,14 +43,14 @@
   <main class="subpage-main">
     <div class="container">
       <div class="section-bar mono">
-        <strong>10-FOOT INSTALL &amp; :8090 WEB STUDIO GUIDE</strong>
+        <strong>10-FOOT INSTALL &amp; :8090 TV CONTENT MANAGER GUIDE</strong>
         <a href="./index.html#downloads" style="color:var(--ice)">DOWNLOAD APKS ↗</a>
       </div>
 
       <div style="margin-bottom:40px">
         <h1 class="subpage-h1">Living Room Setup.</h1>
         <p class="subpage-lead">
-          Install BlurryVision once on Fire TV or Android TV, manage hundreds of categories from any browser at <code>:8090</code>, and install future preview builds in one remote click.
+          Install BlurryVision once on Fire TV or Android TV, organize hundreds of subscription categories from any browser via the local <code>:8090</code> TV Content Manager, and install future preview builds in one remote click.
         </p>
       </div>
 
@@ -80,10 +80,10 @@
         </ol>
       </article>
 
-      <article class="editorial-card" id="web-studio">
-        <span class="mono" style="color:#10B981">03 · BUILT-IN LAN SERVER</span>
-        <h2 style="margin-top:8px">Manage Categories &amp; Search from Any Browser (<code>http://&lt;tv-ip&gt;:8090</code>)</h2>
-        <p>Every BlurryVision TV build serves a zero-dependency <strong>Web TV Studio</strong> on port <code>8090</code> over your home Wi-Fi (no cloud account required; credentials are never exposed on GET endpoints).</p>
+      <article class="editorial-card" id="tv-manager">
+        <span id="web-studio" class="mono" style="color:#10B981">03 · LOCAL TV COMPANION (CONTENT MANAGER — NOT A WEB PLAYER)</span>
+        <h2 style="margin-top:8px">Manage TV Sources &amp; Categories from Any Browser (<code>http://&lt;tv-ip&gt;:8090</code>)</h2>
+        <p>Every BlurryVision TV build serves a local <strong>TV Content Manager</strong> on port <code>8090</code> over your home Wi-Fi so you can manage subscription content without remote typing. It is a companion management interface—video playback always runs natively on your TV, not in the browser (no cloud account required; credentials are never exposed on GET endpoints).</p>
         <ul>
           <li><strong>Category Manager (<code>/#categories</code>):</strong> Auto-group hundreds of categories by prefix (<code>US</code>, <code>UK</code>, <code>EN</code>, <code>24/7</code>), check the regions you want, click <strong>Keep Only Selected Prefixes</strong> with Undo, Shift-click batch Pin/Hide, or import a JSON profile exported from BlurryVision Desktop.</li>
           <li><strong>Search &amp; Play on TV (<code>/#search</code>):</strong> Scan the QR code inside TV Search to type with your phone or laptop keyboard across 50,000+ titles and click <strong>Play on TV</strong>.</li>
@@ -115,7 +115,7 @@ adb install -r BlurryVision-*-fireTv-release.apk</pre>
     </div>
   </footer>
 
-  <script src="./app.min.js?v=20261228c" defer></script>
-  <script src="./webmcp.min.js?v=20261228c" defer></script>
+  <script src="./app.min.js?v=20261228d" defer></script>
+  <script src="./webmcp.min.js?v=20261228d" defer></script>
 </body>
 </html>

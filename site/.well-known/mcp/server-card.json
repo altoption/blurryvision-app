@@ -45,12 +45,12 @@
     },
     {
       "name": "list_features",
-      "description": "Filter BlurryVision capabilities across desktop, web (:8090), and TV surfaces.",
+      "description": "Filter BlurryVision capabilities across desktop, tv-manager (:8090 companion), and TV surfaces.",
       "readOnly": true
     },
     {
       "name": "get_tv_install_guide",
-      "description": "Return step-by-step setup instructions for Fire TV, Android TV, :8090 Web Studio, or Wi-Fi ADB upgrades.",
+      "description": "Return step-by-step setup instructions for Fire TV, Android TV, :8090 TV Content Manager, or Wi-Fi ADB upgrades.",
       "readOnly": true
     }
   ],

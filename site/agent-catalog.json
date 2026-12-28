@@ -68,7 +68,7 @@
         "100% free of Google Play Services (zero GMS crashes on Fire OS)",
         "Native 10-foot Jetpack Compose TV interface with 5% overscan safe margins",
         "Bundled native FFmpeg AC3/EAC3/DTS surround audio decoders for both 32-bit and 64-bit Fire TV sticks",
-        "Built-in :8090 Web TV Studio for browser category curation, keyboard search, and QR phone pairing",
+        "Built-in :8090 TV Content Manager for organizing TV playlists and categories from a browser, keyboard search, and QR phone pairing (video plays natively on TV)",
         "1-click in-app preview updates that preserve sources, favorites, hidden categories, and resume points"
       ]
     },
@@ -86,7 +86,7 @@
         "Built for Sony Bravia, Nvidia Shield, and Google TV devices",
         "Media3 ExoPlayer with bundled FFmpeg surround decoding and live 50ms Speech/Audio Sync OSD",
         "Single-connection-safe fast channel zapping and Prefix Category Picker",
-        "Built-in :8090 Web TV Studio over home Wi-Fi with zero cloud account",
+        "Built-in :8090 TV Content Manager over home Wi-Fi with zero cloud account",
         "Non-destructive upgrades preserving favorites, reminders, curation profiles, and resume points"
       ]
     }
@@ -94,7 +94,7 @@
   "surfaces": [
     { "id": "mac", "label": "macOS Desktop", "views": ["Spotlight Search (Cmd+K)", "Category Curation", "Home Dashboard", "Inline Player + AirPlay 2"] },
     { "id": "win", "label": "Windows Desktop", "views": ["Live TV & EPG Split", "Spotlight Search (Ctrl+K)", "FFmpeg MKV + Cast Beam"] },
-    { "id": "web", "label": "Web TV Studio (:8090)", "views": ["Category Manager (:8090)", "Search & Play on TV"] },
+    { "id": "web", "label": "TV Content Manager (:8090)", "views": ["Manage Categories (:8090)", "Search & Launch on TV"] },
     { "id": "firetv", "label": "Amazon Fire TV", "views": ["10-Foot TV Home", "QR Phone Pairing & :8090"] },
     { "id": "androidtv", "label": "Android TV & Google TV", "views": ["In-Player Audio Sync OSD", "Fast Channel Zap"] }
   ],
@@ -107,11 +107,11 @@
       "keywords": ["search", "spotlight", "sqlite", "fts5", "offline", "keyboard", "fast"]
     },
     {
-      "id": "web-tv-studio",
+      "id": "tv-content-manager",
       "surface": "web",
-      "title": "Web TV Studio (:8090 LAN Server)",
-      "summary": "Every Fire TV and Android TV build hosts a zero-dependency web app on port 8090 over home Wi-Fi for bulk category curation (Keep Only Selected Prefixes with Undo), keyboard search with Play on TV, QR playlist pairing, and portable JSON profile import/export.",
-      "keywords": ["8090", "web", "studio", "browser", "categories", "curate", "prefix", "qr", "pairing", "lan"]
+      "title": "TV Content Manager (:8090 LAN Companion)",
+      "summary": "Every Fire TV and Android TV build hosts a local browser companion on port 8090 over home Wi-Fi for managing your TV's subscription content—bulk category curation (Keep Only Selected Prefixes with Undo), keyboard search with Play on TV, QR playlist pairing, and portable JSON profile import/export. It is a content manager only; video playback always runs natively on your TV, not in the browser.",
+      "keywords": ["8090", "companion", "manager", "browser", "categories", "curate", "prefix", "qr", "pairing", "lan", "sources"]
     },
     {
       "id": "speech-audio-sync",
@@ -184,13 +184,13 @@
         "Install the APK. Both 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) native FFmpeg decoders are bundled."
       ]
     },
-    "web-studio": {
-      "title": "Web TV Studio (http://<tv-ip>:8090)",
+    "tv-manager": {
+      "title": "TV Content Manager (http://<tv-ip>:8090 — Companion Only, Not a Web Player)",
       "steps": [
         "Open BlurryVision on Fire TV or Android TV while on the same home Wi-Fi network.",
         "Scan the TV QR code or open http://<tv-ip>:8090 in any laptop or phone browser (or click Manage on TV inside BlurryVision Desktop).",
         "Use /#categories to auto-group prefixes, Keep Only Selected Prefixes with Undo, Shift-click batch Pin/Hide, or import Desktop JSON profiles.",
-        "Use /#search to type with a real keyboard across 50,000+ titles and click Play on TV, or /#sources to paste Xtream/M3U credentials locally."
+        "Use /#search to type with a real keyboard across 50,000+ titles and launch playback natively on your TV, or /#sources to paste Xtream/M3U credentials locally."
       ]
     },
     "adb": {
