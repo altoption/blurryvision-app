@@ -2,12 +2,12 @@
 
 > Cross-platform IPTV media player for macOS Apple Silicon, Windows 10/11 x64, Amazon Fire TV (100% GMS-free), and Android TV / Google TV.
 
-- Canonical Site: https://altoption.github.io/blurryvision-app/
+- Canonical Site: https://blurryvision.app/
 - Public Releases & Issues: https://github.com/altoption/blurryvision-app
-- Latest Release JSON: https://altoption.github.io/blurryvision-app/latest.json
-- Release History JSON: https://altoption.github.io/blurryvision-app/data/releases.json
-- Structured Catalog JSON: https://altoption.github.io/blurryvision-app/agent-catalog.json
-- SEP-1649 MCP / WebMCP Card: https://altoption.github.io/blurryvision-app/.well-known/mcp/server-card.json
+- Latest Release JSON: https://blurryvision.app/latest.json
+- Release History JSON: https://blurryvision.app/data/releases.json
+- Structured Catalog JSON: https://blurryvision.app/agent-catalog.json
+- SEP-1649 MCP / WebMCP Card: https://blurryvision.app/.well-known/mcp/server-card.json
 
 ## Bring Your Own Playlist Policy
 
@@ -22,7 +22,7 @@ BlurryVision is a media player only. It does not bundle, host, sell, provide, or
 
 ## Supported Platforms & Downloads
 
-Always check `https://altoption.github.io/blurryvision-app/latest.json` for the active preview version, expiry date, and direct asset URLs.
+Always check `https://blurryvision.app/latest.json` for the active preview version, expiry date, and direct asset URLs.
 
 ### 1. macOS Desktop (Apple Silicon / ARM64)
 - Signed Apple Silicon `.dmg` app.
@@ -40,14 +40,14 @@ Always check `https://altoption.github.io/blurryvision-app/latest.json` for the 
 - Windows DPAPI credential encryption.
 
 ### 3. Amazon Fire TV (Fire OS 6 / 7 / 8 — 100% GMS-Free)
-- Permanent Downloader URL: `https://altoption.github.io/blurryvision-app/firetv/`
+- Permanent Downloader URL: `https://blurryvision.app/firetv/`
 - Zero Google Play Services dependencies so Fire TV sticks run cleanly without GMS crashes.
 - Native 10-foot Jetpack Compose TV UI with 5% overscan safe margins and crisp D-pad focus rings.
 - Bundled native FFmpeg AC3/EAC3/DTS surround audio decoders for both 32-bit (`armeabi-v7a`) and 64-bit (`arm64-v8a`) devices.
 - 10-foot Prefix Category Picker, QR phone pairing, built-in `:8090` Web TV Studio, and 1-click in-app preview updates.
 
 ### 4. Android TV & Google TV (Sony Bravia, Nvidia Shield, Google TV)
-- Permanent Download URL: `https://altoption.github.io/blurryvision-app/androidtv/`
+- Permanent Download URL: `https://blurryvision.app/androidtv/`
 - Leanback TV launcher build with bundled ARMv7 + ARM64 native FFmpeg surround decoders.
 - Media3 ExoPlayer with live In-Player Speech/Audio Sync OSD (`-2000ms` to `+2000ms`, `50ms` steps, persisted per source) and single-connection-safe fast channel zap.
 - Built-in `:8090` Web TV Studio and 1-click in-app preview updates.
@@ -68,13 +68,13 @@ Always check `https://altoption.github.io/blurryvision-app/latest.json` for the 
 ### Amazon Fire TV (via Downloader)
 1. On Fire TV, open **Settings → My Fire TV → About** and click your device name 7 times to enable Developer Options.
 2. Open **Developer Options → Install unknown apps** and enable it for **Downloader**.
-3. Open **Downloader** and enter `https://altoption.github.io/blurryvision-app/firetv/`, then select **Go**.
+3. Open **Downloader** and enter `https://blurryvision.app/firetv/`, then select **Go**.
 4. Install the signed Fire TV APK.
 5. Open **BlurryVision** and scan the QR code from your phone or laptop to pair your playlist over local Wi-Fi.
 
 ### Android TV & Google TV
 1. Enable **Install unknown apps** for your browser or Downloader under **Settings → Apps → Security & restrictions**.
-2. Visit `https://altoption.github.io/blurryvision-app/androidtv/` and install the APK.
+2. Visit `https://blurryvision.app/androidtv/` and install the APK.
 
 ### Wi-Fi ADB Upgrade & 1-Click In-App Updates
 - Upgrade in place via ADB without clearing data:

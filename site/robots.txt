@@ -1,8 +1,8 @@
 # BlurryVision Public Distribution Site — Search & Agentic Browsing Policy
 # Content-Signal: search=yes, ai-input=yes
-# LLM Index: https://altoption.github.io/blurryvision-app/llms.txt
-# Full Markdown: https://altoption.github.io/blurryvision-app/llms-full.txt
-# MCP / WebMCP Card: https://altoption.github.io/blurryvision-app/.well-known/mcp/server-card.json
+# LLM Index: https://blurryvision.app/llms.txt
+# Full Markdown: https://blurryvision.app/llms-full.txt
+# MCP / WebMCP Card: https://blurryvision.app/.well-known/mcp/server-card.json
 
 User-agent: *
 Allow: /
@@ -28,4 +28,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://altoption.github.io/blurryvision-app/sitemap.xml
+Sitemap: https://blurryvision.app/sitemap.xml

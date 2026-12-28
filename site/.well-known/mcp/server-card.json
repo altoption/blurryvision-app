@@ -1,18 +1,22 @@
 {
   "schemaVersion": "2025-11-25",
-  "name": "blurryvision-web",
-  "title": "BlurryVision Public Site & WebMCP Tools",
-  "description": "Official public distribution site for BlurryVision (macOS, Windows, Amazon Fire TV, and Android TV). Exposes browser WebMCP tools (imperative navigator.modelContext / document.modelContext and declarative HTML form tool) plus static read-only JSON and Markdown resources.",
-  "homepage": "https://altoption.github.io/blurryvision-app/",
+  "name": "blurryvision-mcp",
+  "title": "BlurryVision Public Site — Streamable HTTP MCP & Browser WebMCP",
+  "description": "Official distribution site for BlurryVision (macOS, Windows, Amazon Fire TV, and Android TV). Provides a public read-only Streamable HTTP JSON-RPC 2.0 MCP endpoint at /mcp plus browser WebMCP tools (navigator.modelContext / document.modelContext and declarative HTML form tool).",
+  "homepage": "https://blurryvision.app/",
   "documentation": {
-    "llmsTxt": "https://altoption.github.io/blurryvision-app/llms.txt",
-    "llmsFullTxt": "https://altoption.github.io/blurryvision-app/llms-full.txt",
-    "catalogJson": "https://altoption.github.io/blurryvision-app/agent-catalog.json"
+    "llmsTxt": "https://blurryvision.app/llms.txt",
+    "llmsFullTxt": "https://blurryvision.app/llms-full.txt",
+    "catalogJson": "https://blurryvision.app/agent-catalog.json"
   },
   "transport": {
-    "type": "webmcp-browser",
-    "url": "https://altoption.github.io/blurryvision-app/",
-    "script": "https://altoption.github.io/blurryvision-app/webmcp.js"
+    "type": "streamable-http",
+    "endpoint": "https://blurryvision.app/mcp"
+  },
+  "webmcp": {
+    "url": "https://blurryvision.app/",
+    "script": "https://blurryvision.app/webmcp.js",
+    "declarativeForm": "find_blurryvision_build"
   },
   "authentication": {
     "required": false,
@@ -48,41 +52,31 @@
       "name": "get_tv_install_guide",
       "description": "Return step-by-step setup instructions for Fire TV, Android TV, :8090 Web Studio, or Wi-Fi ADB upgrades.",
       "readOnly": true
-    },
-    {
-      "name": "select_device_preview",
-      "description": "Switch the page's interactive 5-surface hardware preview to mac, win, web, firetv, or androidtv.",
-      "readOnly": false
-    },
-    {
-      "name": "find_blurryvision_build",
-      "description": "Declarative HTML WebMCP form tool that locates the right BlurryVision preview build for a chosen platform.",
-      "readOnly": true
     }
   ],
   "resources": [
     {
-      "uri": "https://altoption.github.io/blurryvision-app/llms.txt",
+      "uri": "https://blurryvision.app/llms.txt",
       "name": "BlurryVision LLM Index",
       "mimeType": "text/markdown"
     },
     {
-      "uri": "https://altoption.github.io/blurryvision-app/llms-full.txt",
+      "uri": "https://blurryvision.app/llms-full.txt",
       "name": "BlurryVision Full Site Markdown",
       "mimeType": "text/markdown"
     },
     {
-      "uri": "https://altoption.github.io/blurryvision-app/latest.json",
+      "uri": "https://blurryvision.app/latest.json",
       "name": "Latest Release Manifest",
       "mimeType": "application/json"
     },
     {
-      "uri": "https://altoption.github.io/blurryvision-app/data/releases.json",
+      "uri": "https://blurryvision.app/data/releases.json",
       "name": "Release History Feed",
       "mimeType": "application/json"
     },
     {
-      "uri": "https://altoption.github.io/blurryvision-app/agent-catalog.json",
+      "uri": "https://blurryvision.app/agent-catalog.json",
       "name": "Structured Product Catalog",
       "mimeType": "application/json"
     }

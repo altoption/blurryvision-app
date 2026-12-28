@@ -1,0 +1,46 @@
+/*
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </llms-full.txt>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json"
+  Cache-Control: no-cache, must-revalidate
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+
+/llms.txt
+  ! Cache-Control
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+
+/llms-full.txt
+  ! Cache-Control
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+
+/.well-known/mcp/server-card.json
+  ! Cache-Control
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+
+/agent-catalog.json
+  ! Cache-Control
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+
+/styles.css
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/app.js
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/webmcp.js
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

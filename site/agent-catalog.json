@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "BlurryVision",
   "tagline": "Cross-platform IPTV media player for macOS, Windows, Amazon Fire TV, and Android TV.",
-  "url": "https://altoption.github.io/blurryvision-app/",
+  "url": "https://blurryvision.app/",
   "repository": "https://github.com/altoption/blurryvision-app",
   "policy": {
     "bringYourOwnPlaylist": true,
@@ -18,8 +18,8 @@
     "serverCard": "./.well-known/mcp/server-card.json",
     "changelogPage": "./changelog.html",
     "tvInstallGuide": "./tv-install.html",
-    "fireTvShortUrl": "https://altoption.github.io/blurryvision-app/firetv/",
-    "androidTvShortUrl": "https://altoption.github.io/blurryvision-app/androidtv/"
+    "fireTvShortUrl": "https://blurryvision.app/firetv/",
+    "androidTvShortUrl": "https://blurryvision.app/androidtv/"
   },
   "platforms": [
     {
@@ -61,8 +61,8 @@
       "name": "Amazon Fire TV",
       "arch": "Fire OS 6 / 7 / 8 (100% GMS-Free, ARMv7 + ARM64)",
       "assetKeys": ["fireTvApk"],
-      "shortUrl": "https://altoption.github.io/blurryvision-app/firetv/",
-      "installGuide": "https://altoption.github.io/blurryvision-app/tv-install.html#firetv",
+      "shortUrl": "https://blurryvision.app/firetv/",
+      "installGuide": "https://blurryvision.app/tv-install.html#firetv",
       "credentialVault": "Android Keystore",
       "highlights": [
         "100% free of Google Play Services (zero GMS crashes on Fire OS)",
@@ -79,8 +79,8 @@
       "name": "Android TV & Google TV",
       "arch": "ARMv7 + ARM64 Leanback",
       "assetKeys": ["androidTvApk"],
-      "shortUrl": "https://altoption.github.io/blurryvision-app/androidtv/",
-      "installGuide": "https://altoption.github.io/blurryvision-app/tv-install.html#androidtv",
+      "shortUrl": "https://blurryvision.app/androidtv/",
+      "installGuide": "https://blurryvision.app/tv-install.html#androidtv",
       "credentialVault": "Android Keystore",
       "highlights": [
         "Built for Sony Bravia, Nvidia Shield, and Google TV devices",
@@ -166,21 +166,21 @@
   "tvInstallGuides": {
     "firetv": {
       "title": "Amazon Fire TV (100% GMS-Free) via Downloader",
-      "shortUrl": "https://altoption.github.io/blurryvision-app/firetv/",
+      "shortUrl": "https://blurryvision.app/firetv/",
       "steps": [
         "On Fire TV, open Settings -> My Fire TV -> About and click your device name 7 times to unlock Developer Options.",
         "Open Developer Options -> Install unknown apps and enable it for the Downloader app.",
-        "Open Downloader and enter https://altoption.github.io/blurryvision-app/firetv/ then select Go.",
+        "Open Downloader and enter https://blurryvision.app/firetv/ then select Go.",
         "Install the signed Fire TV APK (includes both 32-bit ARMv7 and 64-bit ARM64 FFmpeg audio decoders).",
         "Open BlurryVision and scan the on-screen QR code from your phone or laptop to pair your legal Xtream Codes or M3U source without typing on a remote."
       ]
     },
     "androidtv": {
       "title": "Android TV & Google TV (Sony Bravia, Nvidia Shield, Google TV)",
-      "shortUrl": "https://altoption.github.io/blurryvision-app/androidtv/",
+      "shortUrl": "https://blurryvision.app/androidtv/",
       "steps": [
         "Enable Install unknown apps for your browser or Downloader under Settings -> Apps -> Security & restrictions.",
-        "Navigate to https://altoption.github.io/blurryvision-app/androidtv/ to download the latest signed Android TV APK.",
+        "Navigate to https://blurryvision.app/androidtv/ to download the latest signed Android TV APK.",
         "Install the APK. Both 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) native FFmpeg decoders are bundled."
       ]
     },
