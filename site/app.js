@@ -239,42 +239,12 @@
     if (!heroCardsGrid) return;
 
     const planesData = [
-      {
-        id: 0, code: "01 · FIRE TV OLED", tag: "100% GMS-FREE", title: "10-Foot Living Room Home",
-        desc: "Compose TV rail, Prefix Category Picker, bundled AC3/EAC3/DTS surround decoding, and 1-click preview updates.",
-        device: "firetv", sub: 0,
-        html: `<div style="display:flex;gap:8px;height:100%"><div style="width:42px;background:#151622;border-radius:4px;padding:6px;display:flex;flex-direction:column;gap:4px"><span style="height:6px;background:#7C5CFF;border-radius:2px"></span><span style="height:5px;background:#2E3148;border-radius:2px"></span><span style="height:5px;background:#2E3148;border-radius:2px"></span></div><div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><div style="border-radius:4px;border:2px solid #E0E7FF;background:linear-gradient(135deg,#6E6AF6,#2F3360)"></div><div style="border-radius:4px;background:linear-gradient(135deg,#E56AA7,#5E2547)"></div><div style="border-radius:4px;background:linear-gradient(135deg,#3BB6F6,#174966)"></div></div></div>`
-      },
-      {
-        id: 1, code: "02 · WINDOWS DESK", tag: "LIVE EPG + MKV", title: "Live TV & EPG Split",
-        desc: "Rolling Now/Next guide, 1-click reminders, bundled FFmpeg live MKV remux, and Chromecast / Fire TV Beam casting.",
-        device: "win", sub: 0,
-        html: `<div style="display:grid;grid-template-columns:1.2fr .9fr;gap:8px;height:100%"><div style="display:flex;flex-direction:column;gap:5px"><div style="height:18px;border-radius:3px;background:rgba(124,92,255,.25);border:1px solid rgba(165,180,252,.45)"></div><div style="height:16px;border-radius:3px;background:#1B1D2C"></div><div style="height:16px;border-radius:3px;background:#1B1D2C"></div></div><div style="border-radius:4px;background:radial-gradient(circle at 70% 25%,rgba(124,92,255,.55),#171929);padding:6px"><span style="display:inline-block;padding:1px 5px;background:#DC2626;border-radius:2px;font-size:8px;font-weight:700">LIVE</span></div></div>`
-      },
-      {
-        id: 2, code: "03 · ANDROID TV", tag: "±2000MS / 50MS", title: "Couch Audio Sync HUD",
-        desc: "Nudge speech timing live from -2000ms to +2000ms in 50ms steps inside 10-foot playback—saved automatically per source.",
-        device: "androidtv", sub: 0,
-        html: `<div style="height:100%;display:flex;flex-direction:column;justify-content:space-between"><div style="font-family:Menlo,monospace;font-size:9px;color:#E9A84C">● AUDIO SYNC · 0MS LOCKED</div><svg width="100%" height="52" viewBox="0 0 220 52" fill="none" aria-hidden="true"><path d="M6 26 Q 36 4, 66 26 T 126 26 T 186 26 T 214 26" stroke="#F3F0EA" stroke-opacity=".28" stroke-width="1.5"/><path d="M6 26 Q 36 6, 66 26 T 126 26 T 186 26 T 214 26" stroke="#E9A84C" stroke-width="2"/></svg></div>`
-      },
-      {
-        id: 3, code: "04 · MACOS DESK", tag: "AIRPLAY 2 HELPER", title: "MacBook + AirPlay 2",
-        desc: "Signed Apple Silicon app with native Swift AirPlay 2 route picker, Keychain vault, inline & mini-player modes.",
-        device: "mac", sub: 3,
-        html: `<div style="height:100%;display:flex;flex-direction:column;justify-content:space-between"><div style="display:flex;gap:4px"><span style="width:6px;height:6px;border-radius:50%;background:#FF5F57"></span><span style="width:6px;height:6px;border-radius:50%;background:#FEBC2E"></span><span style="width:6px;height:6px;border-radius:50%;background:#28C840"></span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;margin-top:8px"><div style="border-radius:4px;background:linear-gradient(135deg,#6E6AF6,#9174F8)"></div><div style="border-radius:4px;background:linear-gradient(135deg,#E56AA7,#F16A7D)"></div><div style="border-radius:4px;background:linear-gradient(135deg,#3BB6F6,#2DD4D8)"></div></div></div>`
-      },
-      {
-        id: 4, code: "05 · SPOTLIGHT ⌘K", tag: "<20MS FTS5", title: "Instant Spotlight Search",
-        desc: "Sub-20ms grouped SQLite FTS5 search across 50,000+ titles with live metadata/EPG preview and zero auto-play.",
-        device: "mac", sub: 0,
-        html: `<div style="display:flex;flex-direction:column;gap:8px;height:100%"><div style="height:22px;border:1px solid rgba(142,216,234,.55);border-radius:4px;padding:4px 8px;font-family:Menlo,monospace;font-size:9px;color:#8ED8EA">⌘K Search 50,000+ titles...</div><div style="display:flex;gap:4px"><span style="height:10px;width:36px;background:rgba(124,92,255,.5);border-radius:2px"></span><span style="height:10px;width:48px;background:rgba(243,240,234,.18);border-radius:2px"></span></div><div style="height:10px;width:72%;background:rgba(243,240,234,.22);border-radius:2px"></div></div>`
-      },
-      {
-        id: 5, code: "06 · WEB STUDIO :8090", tag: "LAN CATEGORY UI", title: "Web Category Manager",
-        desc: "Bulk-hide noisy TV prefixes, Keep Only Selected with Undo, and search/launch titles from any laptop or phone browser.",
-        device: "web", sub: 0,
-        html: `<div style="display:flex;flex-direction:column;gap:7px;height:100%"><div style="font-family:Menlo,monospace;font-size:9px;color:#10B981">● KEEP ONLY US, UK (HIDE OTHERS)</div><div style="display:grid;grid-template-columns:.7fr 1.3fr;gap:6px;flex:1"><div style="background:#171928;border-radius:4px;padding:4px;display:flex;flex-direction:column;gap:3px"><span style="height:6px;background:#6366F1;border-radius:2px"></span><span style="height:6px;background:#2E3148;border-radius:2px"></span></div><div style="background:#171928;border-radius:4px;padding:4px;display:flex;flex-direction:column;gap:4px"><span style="height:7px;background:rgba(243,240,234,.35);border-radius:2px"></span><span style="height:7px;background:rgba(243,240,234,.18);border-radius:2px"></span></div></div></div>`
-      },
+      { id: 0, code: "01 · FIRE TV OLED", tag: "100% GMS-FREE", title: "10-Foot Living Room Home", desc: "Compose TV rail, Prefix Category Picker, bundled AC3/EAC3/DTS surround decoding, and 1-click preview updates.", device: "firetv", sub: 0 },
+      { id: 1, code: "02 · WINDOWS DESK", tag: "LIVE EPG + MKV", title: "Live TV & EPG Split", desc: "Rolling Now/Next guide, 1-click reminders, bundled FFmpeg live MKV remux, and Chromecast / Fire TV Beam casting.", device: "win", sub: 0 },
+      { id: 2, code: "03 · ANDROID TV", tag: "±2000MS / 50MS", title: "Couch Audio Sync HUD", desc: "Nudge speech timing live from -2000ms to +2000ms in 50ms steps inside 10-foot playback—saved automatically per source.", device: "androidtv", sub: 0 },
+      { id: 3, code: "04 · MACOS DESK", tag: "AIRPLAY 2 HELPER", title: "MacBook + AirPlay 2", desc: "Signed Apple Silicon app with native Swift AirPlay 2 route picker, Keychain vault, inline & mini-player modes.", device: "mac", sub: 3 },
+      { id: 4, code: "05 · SPOTLIGHT ⌘K", tag: "<20MS FTS5", title: "Instant Spotlight Search", desc: "Sub-20ms grouped SQLite FTS5 search across 50,000+ titles with live metadata/EPG preview and zero auto-play.", device: "mac", sub: 0 },
+      { id: 5, code: "06 · WEB STUDIO :8090", tag: "LAN CATEGORY UI", title: "Web Category Manager", desc: "Bulk-hide noisy TV prefixes, Keep Only Selected with Undo, and search/launch titles from any laptop or phone browser.", device: "web", sub: 0 },
     ];
 
     const focalReadout = document.getElementById("focalReadout");
@@ -288,28 +258,12 @@
 
     let selectedId = -1;
 
-    const cardEls = planesData.map((p) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "hero-surface-card";
-      btn.setAttribute("data-hero-card", String(p.id));
-      btn.setAttribute("aria-pressed", "false");
-      setHtml(btn, `
-        <div class="plane-head mono">
-          <span>${p.code}</span>
-          <span style="color:var(--ice)">${p.tag}</span>
-        </div>
-        <div class="plane-visual">${p.html}</div>
-        <div>
-          <div class="plane-title">${p.title}</div>
-          <p class="plane-desc">${p.desc}</p>
-        </div>
-      `);
+    const cardEls = Array.from(heroCardsGrid.querySelectorAll(".hero-surface-card"));
+    cardEls.forEach((btn, idx) => {
+      const cardId = Number(btn.getAttribute("data-hero-card") ?? idx);
       btn.addEventListener("click", () => {
-        selectHeroSurface(selectedId === p.id ? -1 : p.id);
+        selectHeroSurface(selectedId === cardId ? -1 : cardId);
       });
-      heroCardsGrid.appendChild(btn);
-      return btn;
     });
 
     function selectHeroSurface(id) {

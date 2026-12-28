@@ -167,8 +167,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 104px 0 96px;
+  justify-content: flex-start;
+  padding: clamp(96px, 8vw, 120px) 0 88px;
   background:
     radial-gradient(ellipse 68% 54% at 24% 18%, rgba(142, 216, 234, 0.14), transparent 68%),
     radial-gradient(ellipse 52% 48% at 78% 72%, rgba(233, 168, 76, 0.11), transparent 65%),
@@ -980,7 +980,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   width: fit-content;
   padding: 2px 7px;
   border-radius: 4px;
-  background: #DC2626;
+  background: #B91C1C;
   color: #fff;
   font-size: 9px;
   font-weight: 700;
