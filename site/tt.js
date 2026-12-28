@@ -1,4 +1,10 @@
 (function () {
+  if (window.location.hostname === "altoption.github.io") {
+    var p = window.location.pathname.replace(/^\/blurryvision-app(?=\/|$)/, "") || "/";
+    if (p === "/index.html") p = "/";
+    window.location.replace("https://blurryvision.app" + p + window.location.search + window.location.hash);
+    return;
+  }
   if (!window.trustedTypes || !window.trustedTypes.createPolicy) return;
   try {
     window.trustedTypes.createPolicy("default", {
