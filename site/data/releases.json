@@ -8,7 +8,7 @@
       "expiresAt": "2027-01-27T16:35:31.259Z",
       "notes": "### Changed\n- [Desktop] [Fire TV] [Android TV] Updated in-app update checks and TV download links to use blurryvision.app while preserving compatibility with legacy release URLs.",
       "assets": {
-        "macArm64": null,
+        "macArm64": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.5/BlurryVision-0.4.0-beta.5-arm64.dmg",
         "winX64Setup": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.5/BlurryVision-0.4.0-beta.5-win-x64-Setup.exe",
         "winX64Portable": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.5/BlurryVision-0.4.0-beta.5-win-x64-Portable.exe",
         "fireTvApk": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.5/BlurryVision-0.4.0-beta.5-fireTv-release.apk",
