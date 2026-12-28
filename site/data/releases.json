@@ -1,6 +1,21 @@
 {
   "releases": [
     {
+      "version": "0.4.0-beta.4",
+      "tag": "v0.4.0-beta.4",
+      "prerelease": true,
+      "releasedAt": "2026-12-28T14:46:25.382Z",
+      "expiresAt": "2027-01-27T14:46:25.382Z",
+      "notes": "### Changed\n- [Desktop] [macOS] [Windows] [Fire TV] [Android TV] Display the BlurryVision BV app logo consistently in the Desktop sidebar (expanded and collapsed), the Spotlight Search modal header, and the built-in :8090 Web TV Studio header.\n- [Desktop] [Fire TV] [Android TV] Start live TV and movies sooner while guide details load, browse large libraries more smoothly, and spend less time syncing unchanged channels. TV search now waits briefly for you to finish typing.\n\n### Fixed\n- [Desktop] [macOS] [Windows] [Fire TV] [Android TV] Fix Speech / Audio Sync not applying after switching channels or movies, fix 5.1 surround and skewed-PTS FFmpeg audio offsets, expand range to ±5000 ms with a slider and ±500 ms nudges, and show live Applying / Applied status badges and HUD confirmation on Desktop and TV.",
+      "assets": {
+        "macArm64": null,
+        "winX64Setup": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.4/BlurryVision-0.4.0-beta.4-win-x64-Setup.exe",
+        "winX64Portable": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.4/BlurryVision-0.4.0-beta.4-win-x64-Portable.exe",
+        "fireTvApk": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.4/BlurryVision-0.4.0-beta.4-fireTv-release.apk",
+        "androidTvApk": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.4/BlurryVision-0.4.0-beta.4-androidTv-release.apk"
+      }
+    },
+    {
       "version": "0.4.0-beta.3",
       "tag": "v0.4.0-beta.3",
       "prerelease": true,
