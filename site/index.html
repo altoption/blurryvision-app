@@ -3,23 +3,79 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07070A" />
   <title>BlurryVision — Cross-Platform IPTV Player for Desktop, Web Studio &amp; TV</title>
-  <meta name="description" content="Native Live TV, Movies, and Series playback for macOS, Windows, Amazon Fire TV, and Android TV—with Spotlight Search (⌘K), :8090 Web Category Manager, and live Audio Sync." />
+  <meta name="description" content="Native Live TV, Movies, and Series playback for macOS, Windows, Amazon Fire TV (100% GMS-free), and Android TV—with sub-20ms Spotlight Search, :8090 Web Category Manager, and live 50ms Audio Sync." />
+  <link rel="canonical" href="https://altoption.github.io/blurryvision-app/" />
+  <link rel="alternate" type="text/markdown" title="BlurryVision LLM Index" href="./llms.txt" />
+  <link rel="alternate" type="text/markdown" title="BlurryVision Full Site Markdown" href="./llms-full.txt" />
+  <link rel="mcp-server-card" type="application/json" title="BlurryVision WebMCP Server Card" href="./.well-known/mcp/server-card.json" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BlurryVision" />
+  <meta property="og:title" content="BlurryVision — Cross-Platform IPTV Player for Desktop, Web Studio &amp; TV" />
+  <meta property="og:description" content="Native Live TV, Movies, and Series for macOS, Windows, Amazon Fire TV (100% GMS-free), and Android TV with Spotlight Search, :8090 Web TV Studio, and live Audio Sync." />
+  <meta property="og:url" content="https://altoption.github.io/blurryvision-app/" />
+  <meta property="og:image" content="https://altoption.github.io/blurryvision-app/assets/desktop-spotlight-search.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BlurryVision — Own the Glass" />
+  <meta name="twitter:description" content="Local-first IPTV player for macOS, Windows, Fire TV (100% GMS-free), and Android TV. Bring your own playlist or try the offline Demo Sandbox." />
+  <meta name="twitter:image" content="https://altoption.github.io/blurryvision-app/assets/desktop-spotlight-search.jpg" />
   <link rel="icon" type="image/png" href="./assets/icon.png" />
   <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "BlurryVision",
+        "url": "https://altoption.github.io/blurryvision-app/",
+        "description": "Official distribution site for BlurryVision, a local-first cross-platform IPTV media player for Desktop, Web Studio, Fire TV, and Android TV."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "BlurryVision",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "macOS (Apple Silicon), Windows 10/11 (x64), Amazon Fire OS 6/7/8 (GMS-Free), Android TV, Google TV",
+        "url": "https://altoption.github.io/blurryvision-app/",
+        "downloadUrl": "https://github.com/altoption/blurryvision-app/releases",
+        "releaseNotes": "https://altoption.github.io/blurryvision-app/changelog.html",
+        "description": "Local-first IPTV media player with bundled FFmpeg playback, sub-20ms Spotlight Search (Cmd+K/Ctrl+K), built-in :8090 Web TV Studio, live Speech/Audio Sync (-2000ms to +2000ms), AirPlay 2/Chromecast/Beam casting, and zero telemetry. Media player only—bring your own legal playlist or explore offline via Demo Sandbox.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "30-day public development preview"
+        },
+        "featureList": [
+          "Native MKV, MP4, and Live HLS playback with bundled FFmpeg remux and AC3/EAC3/DTS decoding",
+          "Sub-20ms offline Spotlight Search (Cmd+K / Ctrl+K) over 50,000+ SQLite FTS5 entries",
+          "Built-in :8090 LAN Web TV Studio for category curation, keyboard search, and QR pairing",
+          "Live Speech / Audio Sync from -2000ms to +2000ms in 50ms steps saved per source",
+          "100% GMS-Free Amazon Fire TV app plus Android TV / Google TV Leanback support",
+          "Native macOS AirPlay 2 helper, Chromecast, and Fire TV Beam casting with single-connection hygiene",
+          "Local-only encrypted credential vaults (Keychain, Windows DPAPI, Android Keystore) and zero telemetry"
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="has-dock">
 
 <header class="nav" id="topNav">
   <a href="./index.html" class="cinema-wordmark">
-    <img src="./assets/icon.png" alt="BlurryVision icon" />
+    <picture>
+      <source srcset="./assets/icon-64.webp" type="image/webp" />
+      <img src="./assets/icon.png" alt="BlurryVision icon" width="22" height="22" decoding="async" />
+    </picture>
     <span>BLURRYVISION</span>
   </a>
-  <nav class="nav-pills" aria-label="Cinema navigation">
-    <a href="#field" class="active">Spatial Field</a>
+  <nav class="nav-pills" aria-label="Primary navigation">
+    <a href="#overview" class="active">Overview</a>
     <a href="#devices">Device Renders</a>
     <a href="#captures">Screenshots</a>
-    <a href="#living-room">4 Beats</a>
+    <a href="#living-room">How It Works</a>
     <a href="#downloads">Downloads</a>
   </nav>
   <div class="nav-utility mono">
@@ -30,31 +86,51 @@
 </header>
 
 <main>
-  <!-- [A] 3D SPATIAL DEPTH-OF-FIELD STAGE -->
-  <section class="spatial-hero" id="field">
-    <div class="spatial-stage" id="spatialStage">
-      <div class="spatial-center-copy">
-        <span class="mono cinema-kicker" id="heroReleaseKicker">SPATIAL CINEMA · DRAG FIELD OR CLICK ANY PLANE</span>
-        <h1 class="cinema-h1">OWN&nbsp;THE<br />GLASS.</h1>
+  <!-- [A] HERO — DIRECT CLICKABLE SURFACE OVERVIEW -->
+  <section class="hero-stage" id="overview">
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <span class="mono cinema-kicker" id="heroReleaseKicker">CROSS-PLATFORM IPTV PLAYER · PUBLIC PREVIEW</span>
+        <h1 class="cinema-h1">OWN THE <br />GLASS.</h1>
         <p class="cinema-sub">
-          Native Live TV, Movies, and Series across macOS, Windows, Amazon Fire TV, and Android TV—with sub-20ms Spotlight Search, one-click prefix curation, and a built-in :8090 Web TV Studio.
+          Native Live TV, Movies, and Series for macOS, Windows, Amazon Fire TV (100% GMS-free), and Android TV—with sub-20ms Spotlight Search, one-click prefix curation, and a built-in <code>:8090</code> Web TV Studio.
         </p>
-      </div>
-      <div class="plane-layer" id="planeLayer"></div>
-    </div>
-
-    <div class="container">
-      <div class="spatial-controls">
-        <div class="focus-chips" id="focusChips">
-          <button type="button" class="f-chip mono active" data-plane="-1">ALL DEPTHS</button>
-          <button type="button" class="f-chip mono" data-plane="0">01 FIRE TV</button>
-          <button type="button" class="f-chip mono" data-plane="1">02 WIN EPG</button>
-          <button type="button" class="f-chip mono" data-plane="2">03 AUDIO SYNC</button>
-          <button type="button" class="f-chip mono" data-plane="3">04 MAC AIRPLAY</button>
-          <button type="button" class="f-chip mono" data-plane="4">05 SPOTLIGHT ⌘K</button>
-          <button type="button" class="f-chip mono" data-plane="5">06 WEB STUDIO :8090</button>
+        <div class="hero-actions">
+          <a href="#downloads" class="hero-btn fill" id="heroDownloadBtn">Download Preview ↓</a>
+          <a href="#devices" class="hero-btn">Explore 5 Surfaces ↓</a>
+          <a href="./tv-install.html" class="hero-btn ghost">Fire TV &amp; Android TV Guide</a>
         </div>
-        <span class="mono" style="color:var(--cream-muted)" id="focalReadout">FOCAL PLANE: FREE ORBIT</span>
+      </div>
+
+      <!-- Direct Clickable Hero Surface Cards (100% interactive, zero text overlap) -->
+      <div class="hero-surfaces-wrap" aria-label="BlurryVision platform highlights">
+        <!-- Inline Inspector Bar (appears immediately above cards when any card or tab is clicked) -->
+        <div class="hero-inspector" id="heroInspector" hidden>
+          <div class="hero-inspector-copy">
+            <span class="mono" style="color:var(--amber)" id="inspKicker"></span>
+            <strong id="inspTitle"></strong>
+            <p id="inspDesc"></p>
+          </div>
+          <div class="hero-inspector-actions">
+            <button type="button" class="hero-btn fill small" id="inspJumpBtn">Open Live Preview ↓</button>
+            <button type="button" class="hero-btn small" id="inspCloseBtn">Close</button>
+          </div>
+        </div>
+
+        <div class="hero-cards-grid" id="heroCardsGrid"></div>
+
+        <div class="spatial-controls">
+          <div class="focus-chips" id="focusChips" role="tablist" aria-label="Surface quick tabs">
+            <button type="button" class="f-chip mono active" data-plane="-1" role="tab" aria-selected="true">ALL SURFACES</button>
+            <button type="button" class="f-chip mono" data-plane="0" role="tab" aria-selected="false">01 FIRE TV</button>
+            <button type="button" class="f-chip mono" data-plane="1" role="tab" aria-selected="false">02 WIN EPG</button>
+            <button type="button" class="f-chip mono" data-plane="2" role="tab" aria-selected="false">03 AUDIO SYNC</button>
+            <button type="button" class="f-chip mono" data-plane="3" role="tab" aria-selected="false">04 MAC AIRPLAY</button>
+            <button type="button" class="f-chip mono" data-plane="4" role="tab" aria-selected="false">05 SPOTLIGHT ⌘K</button>
+            <button type="button" class="f-chip mono" data-plane="5" role="tab" aria-selected="false">06 WEB STUDIO :8090</button>
+          </div>
+          <span class="mono" style="color:var(--cream-muted)" id="focalReadout">CLICK ANY CARD OR TAB TO INSPECT</span>
+        </div>
       </div>
     </div>
   </section>
@@ -74,7 +150,6 @@
         </p>
       </div>
 
-      <!-- 5 Hardware & Browser Surface Tabs -->
       <div class="device-switcher" role="tablist" aria-label="Device hardware preview">
         <button type="button" class="dev-tab active" data-device="mac" role="tab" aria-selected="true">
           <span class="mono dev-env">01 · THE DESK</span>
@@ -103,7 +178,6 @@
         </button>
       </div>
 
-      <!-- Architectural Hardware Stage -->
       <div class="plinth-stage">
         <div class="plinth-top">
           <div class="subscreen-tabs" id="subscreenTabs"></div>
@@ -145,7 +219,10 @@
 
       <div class="captures-grid" id="capturesGrid">
         <figure class="shot-card" data-cap-group="web">
-          <img src="./assets/web-category-manager.jpg" alt="BlurryVision TV Studio Web Category Manager served on port 8090" loading="lazy" />
+          <picture>
+            <source srcset="./assets/web-category-manager.webp" type="image/webp" />
+            <img src="./assets/web-category-manager.jpg" alt="BlurryVision TV Studio Web Category Manager served on port 8090" width="1600" height="1000" loading="lazy" decoding="async" />
+          </picture>
           <figcaption>
             <span class="mono shot-kicker">WEB TV STUDIO · HTTP://&lt;TV-IP&gt;:8090/#CATEGORIES</span>
             <strong>Web Category Manager &amp; Prefix Wizard</strong>
@@ -154,7 +231,10 @@
         </figure>
 
         <figure class="shot-card" data-cap-group="web">
-          <img src="./assets/web-search-play.jpg" alt="BlurryVision TV Studio Web Search and Play on TV" loading="lazy" />
+          <picture>
+            <source srcset="./assets/web-search-play.webp" type="image/webp" />
+            <img src="./assets/web-search-play.jpg" alt="BlurryVision TV Studio Web Search and Play on TV" width="1600" height="1000" loading="lazy" decoding="async" />
+          </picture>
           <figcaption>
             <span class="mono shot-kicker">WEB TV STUDIO · HTTP://&lt;TV-IP&gt;:8090/#SEARCH</span>
             <strong>Keyboard Search &amp; Play on TV</strong>
@@ -163,7 +243,10 @@
         </figure>
 
         <figure class="shot-card" data-cap-group="desktop">
-          <img src="./assets/desktop-spotlight-search.jpg" alt="BlurryVision Desktop Cmd+K Spotlight Search Modal with Live Preview" loading="lazy" />
+          <picture>
+            <source srcset="./assets/desktop-spotlight-search.webp" type="image/webp" />
+            <img src="./assets/desktop-spotlight-search.jpg" alt="BlurryVision Desktop Cmd+K Spotlight Search Modal with Live Preview" width="1600" height="1000" loading="lazy" decoding="async" />
+          </picture>
           <figcaption>
             <span class="mono shot-kicker">DESKTOP · SPOTLIGHT ⌘K / CTRL+K</span>
             <strong>Spotlight Search &amp; Live Metadata Preview</strong>
@@ -172,7 +255,10 @@
         </figure>
 
         <figure class="shot-card" data-cap-group="desktop">
-          <img src="./assets/desktop-category-curation.jpg" alt="BlurryVision Desktop CategoryBrowser with Prefix Chips and JSON Profiles" loading="lazy" />
+          <picture>
+            <source srcset="./assets/desktop-category-curation.webp" type="image/webp" />
+            <img src="./assets/desktop-category-curation.jpg" alt="BlurryVision Desktop CategoryBrowser with Prefix Chips and JSON Profiles" width="1600" height="1000" loading="lazy" decoding="async" />
+          </picture>
           <figcaption>
             <span class="mono shot-kicker">DESKTOP · CATEGORY CURATION &amp; PROFILES</span>
             <strong>Prefix Chips, Pin/Hide &amp; Portable JSON Profiles</strong>
@@ -181,7 +267,10 @@
         </figure>
 
         <figure class="shot-card" data-cap-group="desktop">
-          <img src="./assets/desktop-live-epg.jpg" alt="BlurryVision Desktop Live TV EPG and Preview Panel" loading="lazy" />
+          <picture>
+            <source srcset="./assets/desktop-live-epg.webp" type="image/webp" />
+            <img src="./assets/desktop-live-epg.jpg" alt="BlurryVision Desktop Live TV EPG and Preview Panel" width="1280" height="823" loading="lazy" decoding="async" />
+          </picture>
           <figcaption>
             <span class="mono shot-kicker">DESKTOP · LIVE TV &amp; EPG</span>
             <strong>Live TV &amp; Rolling Now/Next Guide</strong>
@@ -190,7 +279,10 @@
         </figure>
 
         <figure class="shot-card" data-cap-group="desktop">
-          <img src="./assets/desktop-player.jpg" alt="BlurryVision Desktop In-App Player" loading="lazy" />
+          <picture>
+            <source srcset="./assets/desktop-player.webp" type="image/webp" />
+            <img src="./assets/desktop-player.jpg" alt="BlurryVision Desktop In-App Player" width="1280" height="823" loading="lazy" decoding="async" />
+          </picture>
           <figcaption>
             <span class="mono shot-kicker">DESKTOP · IN-APP PLAYER &amp; CASTING</span>
             <strong>Native MKV Remux, Audio Sync &amp; AirPlay 2</strong>
@@ -199,7 +291,10 @@
         </figure>
 
         <figure class="shot-card" data-cap-group="tv">
-          <img src="./assets/tv-home.jpg" alt="BlurryVision Fire TV Home Screen" loading="lazy" />
+          <picture>
+            <source srcset="./assets/tv-home.webp" type="image/webp" />
+            <img src="./assets/tv-home.jpg" alt="BlurryVision Fire TV Home Screen" width="1280" height="720" loading="lazy" decoding="async" />
+          </picture>
           <figcaption>
             <span class="mono shot-kicker">FIRE TV &amp; ANDROID TV · 10-FOOT UI</span>
             <strong>Living-Room Home &amp; Safe Continue Watching</strong>
@@ -208,7 +303,10 @@
         </figure>
 
         <figure class="shot-card" data-cap-group="tv">
-          <img src="./assets/tv-quick-menu.jpg" alt="BlurryVision Fire TV Quick Menu" loading="lazy" />
+          <picture>
+            <source srcset="./assets/tv-quick-menu.webp" type="image/webp" />
+            <img src="./assets/tv-quick-menu.jpg" alt="BlurryVision Fire TV Quick Menu" width="1280" height="720" loading="lazy" decoding="async" />
+          </picture>
           <figcaption>
             <span class="mono shot-kicker">FIRE TV &amp; ANDROID TV · IN-PLAYER OSD</span>
             <strong>Live Speech Sync &amp; Surround Audio Decoding</strong>
@@ -268,7 +366,7 @@
           <div class="anamorphic-stage">
             <div class="stage-bar mono">
               <span id="stageTitle">BEAT 01 · INSTANT CHANNEL ZAP</span>
-              <span class="tabular" id="stageMeta" style="color:var(--amber)">2.39:1 LIVE SIMULATION</span>
+              <span class="tabular" id="stageMeta" style="color:var(--amber)">LIVE SIGNAL DIAGRAM</span>
             </div>
             <canvas id="beatCanvas"></canvas>
             <div class="stage-foot mono">
@@ -281,7 +379,7 @@
     </div>
   </section>
 
-  <!-- [E] VOLUMETRIC CINEMA STATEMENT -->
+  <!-- [E] VOLUMETRIC STATEMENT -->
   <section class="volumetric-band">
     <div class="vol-beam" aria-hidden="true"></div>
     <div class="container">
@@ -300,7 +398,7 @@
     </div>
   </section>
 
-  <!-- [F] WARM STONE GALLERY INTERLUDE — DESK & COUCH DOWNLOADS -->
+  <!-- [F] WARM STONE GALLERY INTERLUDE — DESK & COUCH DOWNLOADS + DECLARATIVE WEBMCP FINDER -->
   <section class="stone-section" id="downloads">
     <div class="container">
       <div class="stone-index mono">
@@ -310,6 +408,40 @@
 
       <h2 class="stone-h2">Two rooms. Four native builds.</h2>
 
+      <!-- Declarative WebMCP Form + Quick Platform Build Finder -->
+      <form
+        id="build-finder-form"
+        class="build-finder"
+        toolname="find_blurryvision_build"
+        tooldescription="Find the matching BlurryVision preview installer, APK, or DMG download links and permanent short URL for macOS, Windows, Amazon Fire TV, or Android TV."
+      >
+        <div class="finder-field">
+          <label for="finder-platform" class="mono">PLATFORM</label>
+          <select
+            id="finder-platform"
+            name="platform"
+            toolparamdescription="Target device platform: macos, windows, firetv, or androidtv."
+          >
+            <option value="macos">macOS (Apple Silicon .dmg)</option>
+            <option value="windows">Windows 10/11 (x64 .exe)</option>
+            <option value="firetv">Amazon Fire TV (100% GMS-Free APK)</option>
+            <option value="androidtv">Android TV &amp; Google TV (APK)</option>
+          </select>
+        </div>
+        <div class="finder-field finder-grow">
+          <label for="finder-need" class="mono">OPTIONAL FEATURE FILTER</label>
+          <input
+            id="finder-need"
+            name="need"
+            type="text"
+            placeholder="e.g. airplay, mkv, audio sync, qr pairing, 8090"
+            toolparamdescription="Optional keyword to filter relevant platform features (for example: airplay, mkv, audio sync, qr pairing, categories)."
+          />
+        </div>
+        <button type="submit" class="stone-btn fill finder-submit">Find Build</button>
+      </form>
+      <p class="build-finder-output" id="build-finder-output" aria-live="polite"></p>
+
       <div class="desk-couch-grid">
         <div class="env-col">
           <div class="env-heading">
@@ -317,7 +449,7 @@
             <span class="mono" style="color:var(--stone-muted)">01 / MAC &amp; WINDOWS</span>
           </div>
 
-          <div class="platform-row">
+          <div class="platform-row" data-platform="macos">
             <div class="p-row-head">
               <h4>macOS Desktop</h4>
               <span class="mono" style="color:var(--stone-muted)">APPLE SILICON</span>
@@ -329,7 +461,7 @@
             </div>
           </div>
 
-          <div class="platform-row">
+          <div class="platform-row" data-platform="windows">
             <div class="p-row-head">
               <h4>Windows Desktop</h4>
               <span class="mono" style="color:var(--stone-muted)">WIN 10 / 11 X64</span>
@@ -348,7 +480,7 @@
             <span class="mono" style="color:var(--stone-muted)">02 / 10-FOOT TV</span>
           </div>
 
-          <div class="platform-row">
+          <div class="platform-row" data-platform="firetv">
             <div class="p-row-head">
               <h4>Amazon Fire TV</h4>
               <span class="mono" style="color:var(--stone-muted)">100% GMS-FREE</span>
@@ -361,7 +493,7 @@
             </div>
           </div>
 
-          <div class="platform-row">
+          <div class="platform-row" data-platform="androidtv">
             <div class="p-row-head">
               <h4>Android TV &amp; Google TV</h4>
               <span class="mono" style="color:var(--stone-muted)">ARMv7 + ARM64</span>
@@ -376,6 +508,12 @@
         </div>
       </div>
 
+      <noscript>
+        <p style="margin-top:24px;font-size:13px">
+          JavaScript is disabled. Read <a href="./llms.txt">llms.txt</a>, <a href="./llms-full.txt">llms-full.txt</a>, or download builds directly from <a href="https://github.com/altoption/blurryvision-app/releases">GitHub Releases</a>.
+        </p>
+      </noscript>
+
       <div class="stone-colophon">
         <p style="max-width:74ch">
           <strong>Bring Your Own Playlist:</strong> BlurryVision is a media player only. It does not bundle, host, or sell channels or subscriptions. Explore offline with the built-in Demo Sandbox or connect your own legal Xtream Codes or M3U source.
@@ -383,6 +521,8 @@
         <div class="mono tabular" id="release-meta-bar" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
           <a href="./changelog.html">Changelog</a>
           <a href="./tv-install.html">TV Guide</a>
+          <a href="./llms.txt">llms.txt</a>
+          <a href="./.well-known/mcp/server-card.json">WebMCP</a>
           <a href="https://github.com/altoption/blurryvision-app/releases">Releases</a>
           <a href="https://github.com/altoption/blurryvision-app/issues">Issues</a>
           <a href="https://github.com/altoption/blurryvision-app/blob/main/SECURITY.md">Security</a>
@@ -400,11 +540,11 @@
   </div>
 </div>
 
-<!-- FLOATING CINEMA DOCK -->
-<aside class="cinema-dock" aria-label="BlurryVision navigation dock">
+<!-- FLOATING DOCK -->
+<aside class="cinema-dock" aria-label="BlurryVision quick dock">
   <div class="c-dock-pill">
     <span class="mono" style="color:var(--amber)">BV</span>
-    <span class="mono" id="dockStatusLabel">SPATIAL CINEMA</span>
+    <span class="mono" id="dockStatusLabel">BLURRYVISION</span>
     <div class="c-prog"><div class="c-prog-fill" id="cProgFill"></div></div>
     <span class="mono tabular" id="cPct" style="color:var(--cream-muted)">0%</span>
   </div>
@@ -412,5 +552,6 @@
 </aside>
 
 <script src="./app.js" defer></script>
+<script src="./webmcp.js" defer></script>
 </body>
 </html>

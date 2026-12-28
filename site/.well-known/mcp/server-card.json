@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "2025-11-25",
+  "name": "blurryvision-web",
+  "title": "BlurryVision Public Site & WebMCP Tools",
+  "description": "Official public distribution site for BlurryVision (macOS, Windows, Amazon Fire TV, and Android TV). Exposes browser WebMCP tools (imperative navigator.modelContext / document.modelContext and declarative HTML form tool) plus static read-only JSON and Markdown resources.",
+  "homepage": "https://altoption.github.io/blurryvision-app/",
+  "documentation": {
+    "llmsTxt": "https://altoption.github.io/blurryvision-app/llms.txt",
+    "llmsFullTxt": "https://altoption.github.io/blurryvision-app/llms-full.txt",
+    "catalogJson": "https://altoption.github.io/blurryvision-app/agent-catalog.json"
+  },
+  "transport": {
+    "type": "webmcp-browser",
+    "url": "https://altoption.github.io/blurryvision-app/",
+    "script": "https://altoption.github.io/blurryvision-app/webmcp.js"
+  },
+  "authentication": {
+    "required": false,
+    "type": "none"
+  },
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "prompts": false
+  },
+  "tools": [
+    {
+      "name": "get_latest_release",
+      "description": "Fetch the latest BlurryVision preview version, release/expiry window, and all platform download URLs.",
+      "readOnly": true
+    },
+    {
+      "name": "get_platform_download",
+      "description": "Get exact installer/APK/DMG URLs, short redirect links, and specs for macos, windows, firetv, or androidtv.",
+      "readOnly": true
+    },
+    {
+      "name": "list_releases",
+      "description": "List BlurryVision preview release history and changelog entries with optional keyword search.",
+      "readOnly": true
+    },
+    {
+      "name": "list_features",
+      "description": "Filter BlurryVision capabilities across desktop, web (:8090), and TV surfaces.",
+      "readOnly": true
+    },
+    {
+      "name": "get_tv_install_guide",
+      "description": "Return step-by-step setup instructions for Fire TV, Android TV, :8090 Web Studio, or Wi-Fi ADB upgrades.",
+      "readOnly": true
+    },
+    {
+      "name": "select_device_preview",
+      "description": "Switch the page's interactive 5-surface hardware preview to mac, win, web, firetv, or androidtv.",
+      "readOnly": false
+    },
+    {
+      "name": "find_blurryvision_build",
+      "description": "Declarative HTML WebMCP form tool that locates the right BlurryVision preview build for a chosen platform.",
+      "readOnly": true
+    }
+  ],
+  "resources": [
+    {
+      "uri": "https://altoption.github.io/blurryvision-app/llms.txt",
+      "name": "BlurryVision LLM Index",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "https://altoption.github.io/blurryvision-app/llms-full.txt",
+      "name": "BlurryVision Full Site Markdown",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "https://altoption.github.io/blurryvision-app/latest.json",
+      "name": "Latest Release Manifest",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "https://altoption.github.io/blurryvision-app/data/releases.json",
+      "name": "Release History Feed",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "https://altoption.github.io/blurryvision-app/agent-catalog.json",
+      "name": "Structured Product Catalog",
+      "mimeType": "application/json"
+    }
+  ]
+}

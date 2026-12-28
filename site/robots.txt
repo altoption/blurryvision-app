@@ -1,0 +1,31 @@
+# BlurryVision Public Distribution Site — Search & Agentic Browsing Policy
+# Content-Signal: search=yes, ai-input=yes
+# LLM Index: https://altoption.github.io/blurryvision-app/llms.txt
+# Full Markdown: https://altoption.github.io/blurryvision-app/llms-full.txt
+# MCP / WebMCP Card: https://altoption.github.io/blurryvision-app/.well-known/mcp/server-card.json
+
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://altoption.github.io/blurryvision-app/sitemap.xml

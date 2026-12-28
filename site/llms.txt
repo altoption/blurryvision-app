@@ -1,0 +1,29 @@
+# BlurryVision
+
+> Cross-platform IPTV media player for macOS Apple Silicon, Windows x64, Amazon Fire TV (100% GMS-free), and Android TV / Google TV—with sub-20ms Spotlight Search, a built-in `:8090` LAN Web TV Studio, live 50ms Speech/Audio Sync, and native FFmpeg playback.
+
+BlurryVision is a local-first media player only. It does not bundle, host, sell, or provide any TV channels, movies, series, or subscriptions. Users bring their own legal Xtream Codes or M3U playlist—or evaluate the full app offline using the built-in Demo Sandbox.
+
+Public preview builds expire 30 days after release while active development continues. Upgrading preserves all saved sources, curated categories, favorites, reminders, and resume points.
+
+## Downloads & Machine-Readable Feeds
+
+- [Latest Release Manifest (JSON)](https://altoption.github.io/blurryvision-app/latest.json): Current preview version, release/expiry dates, and direct installer/APK/DMG URLs.
+- [Release History & Changelog Feed (JSON)](https://altoption.github.io/blurryvision-app/data/releases.json): Structured release history with notes and per-platform asset links.
+- [Fire TV Permanent Redirect](https://altoption.github.io/blurryvision-app/firetv/): Always redirects Downloader/browsers to the newest signed GMS-free Fire TV APK.
+- [Android TV Permanent Redirect](https://altoption.github.io/blurryvision-app/androidtv/): Always redirects to the newest signed Android TV / Google TV APK.
+- [GitHub Releases & SHA-256 Checksums](https://github.com/altoption/blurryvision-app/releases): All preview releases and checksum verification files.
+
+## Pages & Guides
+
+- [BlurryVision Home](https://altoption.github.io/blurryvision-app/): Interactive surface overview, 5-surface hardware showcase, Demo Sandbox screenshots, and platform downloads.
+- [Fire TV, Android TV & :8090 Web Studio Install Guide](https://altoption.github.io/blurryvision-app/tv-install.html): Sideload instructions for Downloader, Android TV, LAN `:8090` Web Category Manager, and Wi-Fi ADB upgrades.
+- [Changelog](https://altoption.github.io/blurryvision-app/changelog.html): Full user-facing preview changelog across Desktop and TV.
+- [Report an Issue or Request a Feature](https://github.com/altoption/blurryvision-app/issues/new/choose): Public bug tracker and feature requests.
+- [Security Policy](https://github.com/altoption/blurryvision-app/blob/main/SECURITY.md): Responsible security disclosure policy.
+
+## Optional
+
+- [Full Site Markdown](https://altoption.github.io/blurryvision-app/llms-full.txt): Complete plain-Markdown mirror of product specifications, features, platforms, and TV install documentation.
+- [Structured Agent Catalog (JSON)](https://altoption.github.io/blurryvision-app/agent-catalog.json): Single-source structured JSON catalog of platforms, features, surfaces, and guides.
+- [MCP & WebMCP Server Card](https://altoption.github.io/blurryvision-app/.well-known/mcp/server-card.json): SEP-1649 discovery card listing browser WebMCP tools (`navigator.modelContext` / `document.modelContext`) and static read-only resources.

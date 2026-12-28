@@ -1,0 +1,91 @@
+# BlurryVision — Full Site Documentation (Markdown)
+
+> Cross-platform IPTV media player for macOS Apple Silicon, Windows 10/11 x64, Amazon Fire TV (100% GMS-free), and Android TV / Google TV.
+
+- Canonical Site: https://altoption.github.io/blurryvision-app/
+- Public Releases & Issues: https://github.com/altoption/blurryvision-app
+- Latest Release JSON: https://altoption.github.io/blurryvision-app/latest.json
+- Release History JSON: https://altoption.github.io/blurryvision-app/data/releases.json
+- Structured Catalog JSON: https://altoption.github.io/blurryvision-app/agent-catalog.json
+- SEP-1649 MCP / WebMCP Card: https://altoption.github.io/blurryvision-app/.well-known/mcp/server-card.json
+
+## Bring Your Own Playlist Policy
+
+BlurryVision is a media player only. It does not bundle, host, sell, provide, or recommend any TV channels, movies, series, or subscriptions. Add your own legal Xtream Codes or M3U source, or test every screen offline with the built-in Demo Sandbox.
+
+## Privacy & Security
+
+- Zero telemetry, zero analytics, zero cloud accounts.
+- Playlist credentials are encrypted locally using OS-native vaults: **macOS Keychain**, **Windows DPAPI**, and **Android Keystore**.
+- The built-in `:8090` Web TV Studio runs strictly on your home Wi-Fi LAN and never exposes saved credentials over GET endpoints.
+- Non-destructive sync and preview upgrades preserve favorites, reminders, pinned/hidden categories, recents, and movie/episode resume progress.
+
+## Supported Platforms & Downloads
+
+Always check `https://altoption.github.io/blurryvision-app/latest.json` for the active preview version, expiry date, and direct asset URLs.
+
+### 1. macOS Desktop (Apple Silicon / ARM64)
+- Signed Apple Silicon `.dmg` app.
+- Spotlight Search (`Cmd+K`) across 50,000+ local SQLite FTS5 channels, movies, and series in under 20ms.
+- Category Curation (`Cmd+F` local filter, auto-grouped prefix chips, Pin/Hide, Keep Only Selected with Undo, portable JSON profile export/import).
+- Native Swift AirPlay 2 helper, Chromecast, and Fire TV Beam casting.
+- In-app MKV/MP4/HLS playback with automatic FFmpeg remux fallback, inline & mini-player modes, and live Speech/Audio Sync (`-2000ms` to `+2000ms` in `50ms` steps).
+- Keychain credential encryption.
+
+### 2. Windows Desktop (Windows 10 / 11 x64)
+- Available as both Windows Installer (`Setup.exe`) and Portable (`Portable.exe`).
+- Bundled FFmpeg live MKV/AC3/EAC3/HEVC remux fallback with strict single-connection hygiene.
+- Spotlight Search (`Ctrl+K`) and rolling Live TV EPG split preview with 1-click reminders.
+- Chromecast & Fire TV Beam LAN casting plus 1-click `Manage on TV` discovery over mDNS.
+- Windows DPAPI credential encryption.
+
+### 3. Amazon Fire TV (Fire OS 6 / 7 / 8 — 100% GMS-Free)
+- Permanent Downloader URL: `https://altoption.github.io/blurryvision-app/firetv/`
+- Zero Google Play Services dependencies so Fire TV sticks run cleanly without GMS crashes.
+- Native 10-foot Jetpack Compose TV UI with 5% overscan safe margins and crisp D-pad focus rings.
+- Bundled native FFmpeg AC3/EAC3/DTS surround audio decoders for both 32-bit (`armeabi-v7a`) and 64-bit (`arm64-v8a`) devices.
+- 10-foot Prefix Category Picker, QR phone pairing, built-in `:8090` Web TV Studio, and 1-click in-app preview updates.
+
+### 4. Android TV & Google TV (Sony Bravia, Nvidia Shield, Google TV)
+- Permanent Download URL: `https://altoption.github.io/blurryvision-app/androidtv/`
+- Leanback TV launcher build with bundled ARMv7 + ARM64 native FFmpeg surround decoders.
+- Media3 ExoPlayer with live In-Player Speech/Audio Sync OSD (`-2000ms` to `+2000ms`, `50ms` steps, persisted per source) and single-connection-safe fast channel zap.
+- Built-in `:8090` Web TV Studio and 1-click in-app preview updates.
+
+## Core Architecture Highlights
+
+1. **Single-Connection IPTV Hygiene:** Many IPTV accounts enforce `max_connections = 1`. BlurryVision aborts the previous stream cleanly before switching channels or casting.
+2. **Sub-20ms Offline Spotlight Search (`Cmd+K` / `Ctrl+K`):** Grouped SQLite FTS5 search across all sources with live metadata/EPG preview that never auto-plays video or loses background scroll position.
+3. **Built-In `:8090` Web TV Studio (`http://<tv-ip>:8090`):**
+   - `/#categories`: Prefix sidebar (`US`, `UK`, `EN`, `24/7`), Shift-click batch Pin/Hide, "Keep Only Selected Prefixes (Hide Others)" with Undo, and Desktop JSON profile import.
+   - `/#search`: Type with a laptop or phone keyboard across 50,000+ titles and click **Play on TV**.
+   - `/#sources`: Add Xtream Codes or M3U sources without typing on a TV remote and trigger 1-click syncs.
+4. **Live Speech / Audio Sync:** Calibrate audio offset live from `-2000ms` to `+2000ms` in `50ms` increments without restarting the stream, persisted per source.
+5. **Built-In Demo Sandbox:** Complete offline demo catalog (`Live TV`, `Movies`, `Series`, EPG, player, curation) available with zero account setup.
+
+## Living Room Install Guide
+
+### Amazon Fire TV (via Downloader)
+1. On Fire TV, open **Settings → My Fire TV → About** and click your device name 7 times to enable Developer Options.
+2. Open **Developer Options → Install unknown apps** and enable it for **Downloader**.
+3. Open **Downloader** and enter `https://altoption.github.io/blurryvision-app/firetv/`, then select **Go**.
+4. Install the signed Fire TV APK.
+5. Open **BlurryVision** and scan the QR code from your phone or laptop to pair your playlist over local Wi-Fi.
+
+### Android TV & Google TV
+1. Enable **Install unknown apps** for your browser or Downloader under **Settings → Apps → Security & restrictions**.
+2. Visit `https://altoption.github.io/blurryvision-app/androidtv/` and install the APK.
+
+### Wi-Fi ADB Upgrade & 1-Click In-App Updates
+- Upgrade in place via ADB without clearing data:
+  `adb connect <TV-IP>:5555`
+  `adb install -r BlurryVision-*-fireTv-release.apk`
+- Or open **Settings → About → Download & Install Update** directly inside BlurryVision TV whenever a new preview release publishes.
+
+## Browser WebMCP Integration
+
+When visited in a WebMCP-enabled browser (supporting `navigator.modelContext` or `document.modelContext`), this site exposes both declarative and imperative WebMCP tools:
+
+- Declarative form tool: `find_blurryvision_build` (interactive download finder returning structured JSON links for macOS, Windows, Fire TV, or Android TV).
+- Imperative read-only tools: `get_latest_release`, `get_platform_download`, `list_releases`, `list_features`, `get_tv_install_guide`.
+- Imperative UI tool: `select_device_preview` (switches the interactive hardware preview to `mac`, `win`, `web`, `firetv`, or `androidtv`).

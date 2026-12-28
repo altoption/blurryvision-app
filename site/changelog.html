@@ -3,19 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07070A" />
   <title>Changelog — BlurryVision</title>
-  <meta name="description" content="BlurryVision preview release history, platform downloads, and SHA-256 checksums." />
+  <meta name="description" content="BlurryVision preview release history, platform downloads, and SHA-256 checksums across macOS, Windows, Amazon Fire TV, and Android TV." />
+  <link rel="canonical" href="https://altoption.github.io/blurryvision-app/changelog.html" />
+  <link rel="alternate" type="text/markdown" title="BlurryVision LLM Index" href="./llms.txt" />
+  <link rel="alternate" type="text/markdown" title="BlurryVision Full Site Markdown" href="./llms-full.txt" />
+  <link rel="mcp-server-card" type="application/json" title="BlurryVision WebMCP Server Card" href="./.well-known/mcp/server-card.json" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Changelog — BlurryVision" />
+  <meta property="og:description" content="Preview release notes, platform downloads, and SHA-256 checksums for BlurryVision." />
+  <meta property="og:url" content="https://altoption.github.io/blurryvision-app/changelog.html" />
   <link rel="icon" type="image/png" href="./assets/icon.png" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <header class="nav solid">
     <a href="./index.html" class="cinema-wordmark">
-      <img src="./assets/icon.png" alt="BlurryVision icon" />
+      <picture>
+        <source srcset="./assets/icon-64.webp" type="image/webp" />
+        <img src="./assets/icon.png" alt="BlurryVision icon" width="22" height="22" decoding="async" />
+      </picture>
       <span>BLURRYVISION</span>
     </a>
     <nav class="nav-pills" aria-label="Primary">
-      <a href="./index.html#field">Spatial Field</a>
+      <a href="./index.html#overview">Overview</a>
       <a href="./index.html#devices">Device Renders</a>
       <a href="./index.html#captures">Screenshots</a>
       <a href="./index.html#downloads">Downloads</a>
@@ -53,11 +65,13 @@
       <div class="mono">
         <a href="./index.html">Home</a>
         <a href="./tv-install.html">TV Guide</a>
+        <a href="./llms.txt">llms.txt</a>
         <a href="https://github.com/altoption/blurryvision-app/issues">Issues</a>
       </div>
     </div>
   </footer>
 
   <script src="./app.js" defer></script>
+  <script src="./webmcp.js" defer></script>
 </body>
 </html>

@@ -83,7 +83,7 @@
     if (!versionBadge) return;
 
     try {
-      const resp = await fetch("./latest.json", { cache: "no-store" });
+      const resp = await fetch("./latest.json", { cache: "no-cache" });
       if (!resp.ok) throw new Error("manifest fetch failed");
       const manifest = await resp.json();
 
@@ -95,7 +95,7 @@
           expiryPill.textContent = `30-DAY PREVIEW · ${released ? `${released.toUpperCase()} → ` : ""}${expires.toUpperCase()}`;
         }
         if (heroKicker) {
-          heroKicker.textContent = `PREVIEW V${manifest.version.toUpperCase()} · DRAG FIELD OR CLICK ANY PLANE`;
+          heroKicker.textContent = `CROSS-PLATFORM IPTV PLAYER · PREVIEW V${manifest.version.toUpperCase()}`;
         }
         if (dockCta) {
           dockCta.textContent = `Get v${manifest.version}`;
@@ -121,7 +121,7 @@
     if (!container) return;
 
     try {
-      const resp = await fetch("./data/releases.json", { cache: "no-store" });
+      const resp = await fetch("./data/releases.json", { cache: "no-cache" });
       if (!resp.ok) throw new Error("releases fetch failed");
       const data = await resp.json();
       const releases = Array.isArray(data.releases) ? data.releases : [];
@@ -221,65 +221,69 @@
   }
 
   // =========================================================================
-  // 4. SPATIAL CINEMA LANDING INTERACTIONS (Field, 5-Surface Hardware, 4 Beats)
+  // 4. INTERACTIVE HERO SURFACES, 5-SURFACE HARDWARE SHOWCASE & 4 BEATS
   // =========================================================================
   function initSpatialCinema() {
-    const spatialStage = document.getElementById("spatialStage");
-    const planeLayer = document.getElementById("planeLayer");
-    if (!spatialStage || !planeLayer) return;
+    const heroCardsGrid = document.getElementById("heroCardsGrid");
+    if (!heroCardsGrid) return;
 
     const planesData = [
       {
         id: 0, code: "01 · FIRE TV OLED", tag: "100% GMS-FREE", title: "10-Foot Living Room Home",
-        desc: "Compose TV rail, Prefix Category Picker, bundled AC3/EAC3/DTS.",
-        x: -34, y: -23, z: -40,
+        desc: "Compose TV rail, Prefix Category Picker, bundled AC3/EAC3/DTS surround decoding, and 1-click preview updates.",
+        device: "firetv", sub: 0,
         html: `<div style="display:flex;gap:8px;height:100%"><div style="width:42px;background:#151622;border-radius:4px;padding:6px;display:flex;flex-direction:column;gap:4px"><span style="height:6px;background:#7C5CFF;border-radius:2px"></span><span style="height:5px;background:#2E3148;border-radius:2px"></span><span style="height:5px;background:#2E3148;border-radius:2px"></span></div><div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><div style="border-radius:4px;border:2px solid #E0E7FF;background:linear-gradient(135deg,#6E6AF6,#2F3360)"></div><div style="border-radius:4px;background:linear-gradient(135deg,#E56AA7,#5E2547)"></div><div style="border-radius:4px;background:linear-gradient(135deg,#3BB6F6,#174966)"></div></div></div>`
       },
       {
         id: 1, code: "02 · WINDOWS DESK", tag: "LIVE EPG + MKV", title: "Live TV & EPG Split",
-        desc: "Channel list, Now Playing preview, bundled FFmpeg remux.",
-        x: 34, y: -24, z: -140,
+        desc: "Rolling Now/Next guide, 1-click reminders, bundled FFmpeg live MKV remux, and Chromecast / Fire TV Beam casting.",
+        device: "win", sub: 0,
         html: `<div style="display:grid;grid-template-columns:1.2fr .9fr;gap:8px;height:100%"><div style="display:flex;flex-direction:column;gap:5px"><div style="height:18px;border-radius:3px;background:rgba(124,92,255,.25);border:1px solid rgba(165,180,252,.45)"></div><div style="height:16px;border-radius:3px;background:#1B1D2C"></div><div style="height:16px;border-radius:3px;background:#1B1D2C"></div></div><div style="border-radius:4px;background:radial-gradient(circle at 70% 25%,rgba(124,92,255,.55),#171929);padding:6px"><span style="display:inline-block;padding:1px 5px;background:#DC2626;border-radius:2px;font-size:8px;font-weight:700">LIVE</span></div></div>`
       },
       {
         id: 2, code: "03 · ANDROID TV", tag: "±2000MS / 50MS", title: "Couch Audio Sync HUD",
-        desc: "Nudge speech timing right inside 10-foot playback.",
-        x: -36, y: 24, z: -180,
-        html: `<div style="height:100%;display:flex;flex-direction:column;justify-content:space-between"><div style="font-family:Menlo,monospace;font-size:9px;color:#E9A84C">● AUDIO SYNC · 0MS LOCKED</div><svg width="100%" height="52" viewBox="0 0 220 52" fill="none"><path d="M6 26 Q 36 4, 66 26 T 126 26 T 186 26 T 214 26" stroke="#F3F0EA" stroke-opacity=".28" stroke-width="1.5"/><path d="M6 26 Q 36 6, 66 26 T 126 26 T 186 26 T 214 26" stroke="#E9A84C" stroke-width="2"/></svg></div>`
+        desc: "Nudge speech timing live from -2000ms to +2000ms in 50ms steps inside 10-foot playback—saved automatically per source.",
+        device: "androidtv", sub: 0,
+        html: `<div style="height:100%;display:flex;flex-direction:column;justify-content:space-between"><div style="font-family:Menlo,monospace;font-size:9px;color:#E9A84C">● AUDIO SYNC · 0MS LOCKED</div><svg width="100%" height="52" viewBox="0 0 220 52" fill="none" aria-hidden="true"><path d="M6 26 Q 36 4, 66 26 T 126 26 T 186 26 T 214 26" stroke="#F3F0EA" stroke-opacity=".28" stroke-width="1.5"/><path d="M6 26 Q 36 6, 66 26 T 126 26 T 186 26 T 214 26" stroke="#E9A84C" stroke-width="2"/></svg></div>`
       },
       {
         id: 3, code: "04 · MACOS DESK", tag: "AIRPLAY 2 HELPER", title: "MacBook + AirPlay 2",
-        desc: "Signed Apple Silicon app with native Swift AirPlay 2 casting.",
-        x: 36, y: 23, z: -70,
+        desc: "Signed Apple Silicon app with native Swift AirPlay 2 route picker, Keychain vault, inline & mini-player modes.",
+        device: "mac", sub: 3,
         html: `<div style="height:100%;display:flex;flex-direction:column;justify-content:space-between"><div style="display:flex;gap:4px"><span style="width:6px;height:6px;border-radius:50%;background:#FF5F57"></span><span style="width:6px;height:6px;border-radius:50%;background:#FEBC2E"></span><span style="width:6px;height:6px;border-radius:50%;background:#28C840"></span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;margin-top:8px"><div style="border-radius:4px;background:linear-gradient(135deg,#6E6AF6,#9174F8)"></div><div style="border-radius:4px;background:linear-gradient(135deg,#E56AA7,#F16A7D)"></div><div style="border-radius:4px;background:linear-gradient(135deg,#3BB6F6,#2DD4D8)"></div></div></div>`
       },
       {
         id: 4, code: "05 · SPOTLIGHT ⌘K", tag: "<20MS FTS5", title: "Instant Spotlight Search",
-        desc: "Multi-source modal with live EPG/plot preview and zero auto-play.",
-        x: -4, y: -33, z: -260,
+        desc: "Sub-20ms grouped SQLite FTS5 search across 50,000+ titles with live metadata/EPG preview and zero auto-play.",
+        device: "mac", sub: 0,
         html: `<div style="display:flex;flex-direction:column;gap:8px;height:100%"><div style="height:22px;border:1px solid rgba(142,216,234,.55);border-radius:4px;padding:4px 8px;font-family:Menlo,monospace;font-size:9px;color:#8ED8EA">⌘K Search 50,000+ titles...</div><div style="display:flex;gap:4px"><span style="height:10px;width:36px;background:rgba(124,92,255,.5);border-radius:2px"></span><span style="height:10px;width:48px;background:rgba(243,240,234,.18);border-radius:2px"></span></div><div style="height:10px;width:72%;background:rgba(243,240,234,.22);border-radius:2px"></div></div>`
       },
       {
         id: 5, code: "06 · WEB STUDIO :8090", tag: "LAN CATEGORY UI", title: "Web Category Manager",
-        desc: "Curate 300+ TV categories & Search/Play from any browser.",
-        x: 4, y: 31, z: -230,
+        desc: "Bulk-hide noisy TV prefixes, Keep Only Selected with Undo, and search/launch titles from any laptop or phone browser.",
+        device: "web", sub: 0,
         html: `<div style="display:flex;flex-direction:column;gap:7px;height:100%"><div style="font-family:Menlo,monospace;font-size:9px;color:#10B981">● KEEP ONLY US, UK (HIDE OTHERS)</div><div style="display:grid;grid-template-columns:.7fr 1.3fr;gap:6px;flex:1"><div style="background:#171928;border-radius:4px;padding:4px;display:flex;flex-direction:column;gap:3px"><span style="height:6px;background:#6366F1;border-radius:2px"></span><span style="height:6px;background:#2E3148;border-radius:2px"></span></div><div style="background:#171928;border-radius:4px;padding:4px;display:flex;flex-direction:column;gap:4px"><span style="height:7px;background:rgba(243,240,234,.35);border-radius:2px"></span><span style="height:7px;background:rgba(243,240,234,.18);border-radius:2px"></span></div></div></div>`
       },
     ];
 
     const focalReadout = document.getElementById("focalReadout");
     const focusChips = document.querySelectorAll("#focusChips .f-chip");
+    const heroInspector = document.getElementById("heroInspector");
+    const inspKicker = document.getElementById("inspKicker");
+    const inspTitle = document.getElementById("inspTitle");
+    const inspDesc = document.getElementById("inspDesc");
+    const inspJumpBtn = document.getElementById("inspJumpBtn");
+    const inspCloseBtn = document.getElementById("inspCloseBtn");
 
-    let focusedId = -1;
-    let pan = { x: 0, y: 0, tx: 0, ty: 0 };
-    let dragging = false;
-    let dragStart = { x: 0, y: 0, px: 0, py: 0 };
+    let selectedId = -1;
 
-    const planeEls = planesData.map((p) => {
-      const el = document.createElement("article");
-      el.className = "depth-plane";
-      el.tabIndex = 0;
-      el.innerHTML = `
+    const cardEls = planesData.map((p) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hero-surface-card";
+      btn.setAttribute("data-hero-card", String(p.id));
+      btn.setAttribute("aria-pressed", "false");
+      btn.innerHTML = `
         <div class="plane-head mono">
           <span>${p.code}</span>
           <span style="color:var(--ice)">${p.tag}</span>
@@ -290,87 +294,59 @@
           <p class="plane-desc">${p.desc}</p>
         </div>
       `;
-      el.addEventListener("click", (e) => {
-        e.stopPropagation();
-        setFocus(focusedId === p.id ? -1 : p.id);
+      btn.addEventListener("click", () => {
+        selectHeroSurface(selectedId === p.id ? -1 : p.id);
       });
-      el.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          setFocus(focusedId === p.id ? -1 : p.id);
-        }
-      });
-      planeLayer.appendChild(el);
-      return el;
+      heroCardsGrid.appendChild(btn);
+      return btn;
     });
 
-    function setFocus(id) {
-      focusedId = id;
-      spatialStage.classList.toggle("has-focus", id !== -1);
-      focusChips.forEach((c) => c.classList.toggle("active", Number(c.dataset.plane) === id));
-      focalReadout.textContent = id === -1
-        ? "FOCAL PLANE: FREE ORBIT"
-        : `FOCAL LOCK: ${planesData[id].code} (Z = 0.0)`;
-      updatePlanes();
-    }
-
-    focusChips.forEach((chip) => chip.addEventListener("click", () => setFocus(Number(chip.dataset.plane))));
-
-    spatialStage.addEventListener("pointerdown", (e) => {
-      if (e.target.closest(".depth-plane")) return;
-      dragging = true;
-      spatialStage.classList.add("is-dragging");
-      dragStart = { x: e.clientX, y: e.clientY, px: pan.tx, py: pan.ty };
-    });
-
-    window.addEventListener("pointermove", (e) => {
-      if (dragging) {
-        pan.tx = Math.max(-140, Math.min(140, dragStart.px + (e.clientX - dragStart.x) * 0.45));
-        pan.ty = Math.max(-90, Math.min(90, dragStart.py + (e.clientY - dragStart.y) * 0.45));
-      } else if (!prefersReduced && focusedId === -1) {
-        pan.tx = -((e.clientX / Math.max(1, window.innerWidth) - 0.5) * 65);
-        pan.ty = -((e.clientY / Math.max(1, window.innerHeight) - 0.5) * 42);
+    function selectHeroSurface(id) {
+      selectedId = id;
+      const hasSel = id !== -1;
+      heroCardsGrid.classList.toggle("has-selection", hasSel);
+      cardEls.forEach((el, idx) => {
+        const active = idx === id;
+        el.classList.toggle("is-selected", active);
+        el.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      focusChips.forEach((c) => {
+        const active = Number(c.dataset.plane) === id;
+        c.classList.toggle("active", active);
+        c.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      if (hasSel) {
+        const item = planesData[id];
+        if (inspKicker) inspKicker.textContent = `${item.code} · ${item.tag}`;
+        if (inspTitle) inspTitle.textContent = item.title;
+        if (inspDesc) inspDesc.textContent = item.desc;
+        if (heroInspector) heroInspector.hidden = false;
+        if (focalReadout) focalReadout.textContent = `SELECTED: ${item.code}`;
+      } else {
+        if (heroInspector) heroInspector.hidden = true;
+        if (focalReadout) focalReadout.textContent = "CLICK ANY CARD OR TAB TO INSPECT";
       }
-    }, { passive: true });
+    }
 
-    window.addEventListener("pointerup", () => {
-      dragging = false;
-      spatialStage.classList.remove("is-dragging");
+    focusChips.forEach((chip) => {
+      chip.addEventListener("click", () => selectHeroSurface(Number(chip.dataset.plane)));
     });
 
-    spatialStage.addEventListener("click", () => { if (focusedId !== -1) setFocus(-1); });
+    if (inspCloseBtn) {
+      inspCloseBtn.addEventListener("click", () => selectHeroSurface(-1));
+    }
 
-    function updatePlanes() {
-      const sw = spatialStage.clientWidth;
-      const sh = spatialStage.clientHeight;
-      const compact = sw < 760;
-
-      planesData.forEach((p, i) => {
-        const el = planeEls[i];
-        const isFocused = focusedId === p.id;
-        const anyFocused = focusedId !== -1;
-
-        if (isFocused) {
-          el.classList.add("is-focused");
-          el.style.transform = `translate3d(-50%, -50%, 90px) scale(${compact ? 1.02 : 1.18})`;
-          el.style.filter = "blur(0px)";
-          el.style.opacity = "1";
-          el.style.zIndex = "25";
-        } else {
-          el.classList.remove("is-focused");
-          const depthFactor = 1 + p.z / 520;
-          const px = (p.x / 100) * sw * (compact ? 0.72 : 0.94) + pan.x * depthFactor;
-          const py = (p.y / 100) * sh * (compact ? 0.85 : 0.92) + pan.y * depthFactor;
-          const z = anyFocused ? p.z - 200 : p.z;
-          const blur = anyFocused ? 7.5 : Math.max(compact ? 2.4 : 0, (-p.z - 40) / 56);
-          const opacity = anyFocused ? 0.22 : (compact ? 0.34 : Math.max(0.42, 1 + p.z / 460));
-          el.style.transform = `translate3d(calc(-50% + ${px.toFixed(1)}px), calc(-50% + ${py.toFixed(1)}px), ${z}px)`;
-          el.style.filter = `blur(${blur.toFixed(1)}px)`;
-          el.style.opacity = opacity.toFixed(2);
-          el.style.zIndex = String(Math.round(6 + p.z / 30));
-        }
+    if (inspJumpBtn) {
+      inspJumpBtn.addEventListener("click", () => {
+        if (selectedId === -1) return;
+        const item = planesData[selectedId];
+        selectSurface(item.device, item.sub, true);
       });
     }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && selectedId !== -1) selectHeroSurface(-1);
+    });
 
     // =======================================================================
     // 5-SURFACE INTERACTIVE HARDWARE SHOWCASE
@@ -465,13 +441,18 @@
     function renderMac() {
       if (activeSub === 0 || activeSub === 1) {
         const isSpotlight = activeSub === 0;
-        const src = isSpotlight ? "./assets/desktop-spotlight-search.jpg" : "./assets/desktop-category-curation.jpg";
+        const base = isSpotlight ? "desktop-spotlight-search" : "desktop-category-curation";
+        const src = `./assets/${base}.jpg`;
+        const webp = `./assets/${base}.webp`;
         const alt = isSpotlight ? "BlurryVision macOS Spotlight Search (⌘K)" : "BlurryVision macOS Category Curation & Prefix Chips";
         return `
           <div class="hw-macbook">
             <div class="mac-lid">
               <div class="mac-notch"></div>
-              <img class="hw-capture-img" src="${src}" alt="${alt}" data-zoom-src="${src}" data-zoom-cap="${alt}" />
+              <picture>
+                <source srcset="${webp}" type="image/webp" />
+                <img class="hw-capture-img" src="${src}" alt="${alt}" width="1600" height="1000" loading="lazy" decoding="async" data-zoom-src="${src}" data-zoom-cap="${alt}" />
+              </picture>
             </div>
             <div class="mac-base"></div>
           </div>
@@ -560,7 +541,10 @@
         return `
           <div class="hw-windows">
             <div class="win-bezel">
-              <img class="hw-capture-img" src="./assets/desktop-spotlight-search.jpg" alt="BlurryVision Windows Spotlight Search (Ctrl+K)" data-zoom-src="./assets/desktop-spotlight-search.jpg" data-zoom-cap="Spotlight Search (Ctrl+K) — Multi-source FTS5 with live metadata preview" />
+              <picture>
+                <source srcset="./assets/desktop-spotlight-search.webp" type="image/webp" />
+                <img class="hw-capture-img" src="./assets/desktop-spotlight-search.jpg" alt="BlurryVision Windows Spotlight Search (Ctrl+K)" width="1600" height="1000" loading="lazy" decoding="async" data-zoom-src="./assets/desktop-spotlight-search.jpg" data-zoom-cap="Spotlight Search (Ctrl+K) — Multi-source FTS5 with live metadata preview" />
+              </picture>
             </div>
             <div class="win-stand-neck"></div>
             <div class="win-stand-foot"></div>
@@ -655,7 +639,9 @@
     function renderWebStudio() {
       const isCat = activeSub === 0;
       const url = isCat ? "http://192.168.1.42:8090/#categories" : "http://192.168.1.42:8090/#search";
-      const src = isCat ? "./assets/web-category-manager.jpg" : "./assets/web-search-play.jpg";
+      const base = isCat ? "web-category-manager" : "web-search-play";
+      const src = `./assets/${base}.jpg`;
+      const webp = `./assets/${base}.webp`;
       const cap = isCat
         ? "Web Category Manager (:8090) — Prefix sidebar, Keep Only Selected Prefixes with Undo, Shift-click batch Pin/Hide, and JSON profiles"
         : "Web Search & Play on TV (:8090) — Search 50,000+ titles from your laptop or phone keyboard and click Play on TV";
@@ -667,7 +653,10 @@
             <div class="browser-url-bar">${url}</div>
             <span class="mono" style="font-size:9.5px;color:#10B981">LAN ONLY · ZERO CLOUD</span>
           </div>
-          <img class="hw-capture-img" src="${src}" alt="${cap}" data-zoom-src="${src}" data-zoom-cap="${cap}" />
+          <picture>
+            <source srcset="${webp}" type="image/webp" />
+            <img class="hw-capture-img" src="${src}" alt="${cap}" width="1600" height="1000" loading="lazy" decoding="async" data-zoom-src="${src}" data-zoom-cap="${cap}" />
+          </picture>
         </div>
       `;
     }
@@ -900,6 +889,33 @@
       }
     }
 
+    function selectSurface(surface, viewIndex = 0, scrollIntoView = false) {
+      if (!deviceConfig[surface]) {
+        return { ok: false, error: "Unsupported surface. Choose one of: mac, win, web, firetv, androidtv." };
+      }
+      const maxSub = deviceConfig[surface].subs.length - 1;
+      activeDevice = surface;
+      activeSub = Math.max(0, Math.min(maxSub, Number(viewIndex) || 0));
+      document.querySelectorAll(".dev-tab").forEach((t) => {
+        const isMatch = t.dataset.device === surface;
+        t.classList.toggle("active", isMatch);
+        t.setAttribute("aria-selected", isMatch ? "true" : "false");
+      });
+      renderDeviceStage(false);
+      if (scrollIntoView && deviceGallery) {
+        deviceGallery.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+      }
+      return {
+        ok: true,
+        surface: activeDevice,
+        viewIndex: activeSub,
+        viewName: deviceConfig[activeDevice].subs[activeSub],
+        telemetry: deviceConfig[activeDevice].telemetry,
+      };
+    }
+
+    window.__bvSelectSurface = selectSurface;
+
     document.querySelectorAll(".dev-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
         document.querySelectorAll(".dev-tab").forEach((t) => {
@@ -944,7 +960,40 @@
       return { w: r.width, h: r.height, dpr };
     }
     let bSize = fitBeat();
-    window.addEventListener("resize", () => { bSize = fitBeat(); updatePlanes(); });
+    let beatVisible = false;
+    let beatRafId = 0;
+
+    function startBeatLoop() {
+      if (beatRafId || prefersReduced) {
+        drawBeatStage(performance.now());
+        return;
+      }
+      const loop = (now) => {
+        if (!beatVisible) {
+          beatRafId = 0;
+          return;
+        }
+        drawBeatStage(now);
+        beatRafId = requestAnimationFrame(loop);
+      };
+      beatRafId = requestAnimationFrame(loop);
+    }
+
+    if ("IntersectionObserver" in window && stickyTrack) {
+      const beatIo = new IntersectionObserver((entries) => {
+        beatVisible = Boolean(entries[0] && entries[0].isIntersecting);
+        if (beatVisible) startBeatLoop();
+      }, { rootMargin: "120px 0px" });
+      beatIo.observe(stickyTrack);
+    } else {
+      beatVisible = true;
+      startBeatLoop();
+    }
+
+    window.addEventListener("resize", () => {
+      bSize = fitBeat();
+      if (beatVisible) drawBeatStage(performance.now());
+    });
 
     function setBeatUI(idx) {
       activeBeat = idx;
@@ -1055,14 +1104,8 @@
       }
     }
 
-    function tick(now) {
-      pan.x += (pan.tx - pan.x) * 0.08;
-      pan.y += (pan.ty - pan.y) * 0.08;
-      updatePlanes();
-      drawBeatStage(now);
-      requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
+    // Initial static frame for reduced-motion or immediate paint when visible
+    drawBeatStage(performance.now());
 
     const topNav = document.getElementById("topNav");
     const navLinks = Array.from(document.querySelectorAll(".nav-pills a"));

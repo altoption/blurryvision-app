@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "name": "BlurryVision",
+  "tagline": "Cross-platform IPTV media player for macOS, Windows, Amazon Fire TV, and Android TV.",
+  "url": "https://altoption.github.io/blurryvision-app/",
+  "repository": "https://github.com/altoption/blurryvision-app",
+  "policy": {
+    "bringYourOwnPlaylist": true,
+    "summary": "BlurryVision is a media player only. It does not provide, bundle, host, sell, or recommend any TV channels, movies, series, or subscriptions. Users supply their own legal Xtream Codes or M3U source or explore offline with the built-in Demo Sandbox.",
+    "telemetry": "none",
+    "credentialStorage": "Local device encryption only (macOS Keychain, Windows DPAPI, Android Keystore)."
+  },
+  "endpoints": {
+    "latestManifest": "./latest.json",
+    "releasesHistory": "./data/releases.json",
+    "llmsIndex": "./llms.txt",
+    "llmsFull": "./llms-full.txt",
+    "serverCard": "./.well-known/mcp/server-card.json",
+    "changelogPage": "./changelog.html",
+    "tvInstallGuide": "./tv-install.html",
+    "fireTvShortUrl": "https://altoption.github.io/blurryvision-app/firetv/",
+    "androidTvShortUrl": "https://altoption.github.io/blurryvision-app/androidtv/"
+  },
+  "platforms": [
+    {
+      "id": "macos",
+      "surfaceId": "mac",
+      "room": "The Desk",
+      "name": "macOS Desktop",
+      "arch": "Apple Silicon (ARM64)",
+      "assetKeys": ["macArm64"],
+      "credentialVault": "macOS Keychain",
+      "highlights": [
+        "Signed Apple Silicon app (.dmg)",
+        "Spotlight Search (Cmd+K) across 50,000+ local SQLite FTS5 items in under 20ms",
+        "Category Curation with prefix chips, Pin/Hide, Undo, and portable JSON profiles",
+        "Native Swift AirPlay 2 helper plus Chromecast and Fire TV Beam casting",
+        "In-app MKV/MP4/HLS playback with automatic FFmpeg remux fallback and live Speech/Audio Sync (-2000ms to +2000ms in 50ms steps)"
+      ]
+    },
+    {
+      "id": "windows",
+      "surfaceId": "win",
+      "room": "The Desk",
+      "name": "Windows Desktop",
+      "arch": "Windows 10 / 11 (x64)",
+      "assetKeys": ["winX64Setup", "winX64Portable"],
+      "credentialVault": "Windows DPAPI",
+      "highlights": [
+        "Installer (.exe) and Portable (.exe) builds",
+        "Bundled FFmpeg live MKV/AC3/EAC3/HEVC remux fallback with single-connection hygiene",
+        "Spotlight Search (Ctrl+K) and rolling Live TV EPG split preview",
+        "Chromecast, Fire TV Beam casting, and 1-click Manage on TV over mDNS",
+        "Local-only encrypted credential storage via Windows DPAPI"
+      ]
+    },
+    {
+      "id": "firetv",
+      "surfaceId": "firetv",
+      "room": "The Couch",
+      "name": "Amazon Fire TV",
+      "arch": "Fire OS 6 / 7 / 8 (100% GMS-Free, ARMv7 + ARM64)",
+      "assetKeys": ["fireTvApk"],
+      "shortUrl": "https://altoption.github.io/blurryvision-app/firetv/",
+      "installGuide": "https://altoption.github.io/blurryvision-app/tv-install.html#firetv",
+      "credentialVault": "Android Keystore",
+      "highlights": [
+        "100% free of Google Play Services (zero GMS crashes on Fire OS)",
+        "Native 10-foot Jetpack Compose TV interface with 5% overscan safe margins",
+        "Bundled native FFmpeg AC3/EAC3/DTS surround audio decoders for both 32-bit and 64-bit Fire TV sticks",
+        "Built-in :8090 Web TV Studio for browser category curation, keyboard search, and QR phone pairing",
+        "1-click in-app preview updates that preserve sources, favorites, hidden categories, and resume points"
+      ]
+    },
+    {
+      "id": "androidtv",
+      "surfaceId": "androidtv",
+      "room": "The Couch",
+      "name": "Android TV & Google TV",
+      "arch": "ARMv7 + ARM64 Leanback",
+      "assetKeys": ["androidTvApk"],
+      "shortUrl": "https://altoption.github.io/blurryvision-app/androidtv/",
+      "installGuide": "https://altoption.github.io/blurryvision-app/tv-install.html#androidtv",
+      "credentialVault": "Android Keystore",
+      "highlights": [
+        "Built for Sony Bravia, Nvidia Shield, and Google TV devices",
+        "Media3 ExoPlayer with bundled FFmpeg surround decoding and live 50ms Speech/Audio Sync OSD",
+        "Single-connection-safe fast channel zapping and Prefix Category Picker",
+        "Built-in :8090 Web TV Studio over home Wi-Fi with zero cloud account",
+        "Non-destructive upgrades preserving favorites, reminders, curation profiles, and resume points"
+      ]
+    }
+  ],
+  "surfaces": [
+    { "id": "mac", "label": "macOS Desktop", "views": ["Spotlight Search (Cmd+K)", "Category Curation", "Home Dashboard", "Inline Player + AirPlay 2"] },
+    { "id": "win", "label": "Windows Desktop", "views": ["Live TV & EPG Split", "Spotlight Search (Ctrl+K)", "FFmpeg MKV + Cast Beam"] },
+    { "id": "web", "label": "Web TV Studio (:8090)", "views": ["Category Manager (:8090)", "Search & Play on TV"] },
+    { "id": "firetv", "label": "Amazon Fire TV", "views": ["10-Foot TV Home", "QR Phone Pairing & :8090"] },
+    { "id": "androidtv", "label": "Android TV & Google TV", "views": ["In-Player Audio Sync OSD", "Fast Channel Zap"] }
+  ],
+  "features": [
+    {
+      "id": "spotlight-search",
+      "surface": "desktop",
+      "title": "Spotlight Search (Cmd+K / Ctrl+K)",
+      "summary": "Sub-20ms grouped SQLite FTS5 offline search across 50,000+ channels, movies, and series without losing your current view or scroll position. Arrow through matches for live metadata, EPG, and plot without auto-playing video.",
+      "keywords": ["search", "spotlight", "sqlite", "fts5", "offline", "keyboard", "fast"]
+    },
+    {
+      "id": "web-tv-studio",
+      "surface": "web",
+      "title": "Web TV Studio (:8090 LAN Server)",
+      "summary": "Every Fire TV and Android TV build hosts a zero-dependency web app on port 8090 over home Wi-Fi for bulk category curation (Keep Only Selected Prefixes with Undo), keyboard search with Play on TV, QR playlist pairing, and portable JSON profile import/export.",
+      "keywords": ["8090", "web", "studio", "browser", "categories", "curate", "prefix", "qr", "pairing", "lan"]
+    },
+    {
+      "id": "speech-audio-sync",
+      "surface": "all",
+      "title": "Live Speech / Audio Sync (-2000ms to +2000ms)",
+      "summary": "Adjust audio timing live in 50ms steps during Live TV, Movie, or Series playback on both Desktop and TV. Offsets persist automatically per source.",
+      "keywords": ["audio", "sync", "speech", "delay", "offset", "lipsync", "50ms", "ac3", "dts"]
+    },
+    {
+      "id": "ffmpeg-playback",
+      "surface": "all",
+      "title": "Native MKV, MP4 & Live HLS with Bundled FFmpeg",
+      "summary": "Automatic in-app FFmpeg remux fallback on Desktop and native ARMv7/ARM64 FFmpeg AC3/EAC3/DTS decoding on Fire TV and Android TV without external player popups.",
+      "keywords": ["mkv", "mp4", "hls", "ffmpeg", "remux", "ac3", "eac3", "dts", "hevc", "surround", "playback"]
+    },
+    {
+      "id": "single-connection-hygiene",
+      "surface": "all",
+      "title": "Single-Connection Stream Hygiene",
+      "summary": "Aborts the previous upstream connection cleanly before channel zapping or casting to protect single-connection IPTV accounts from duplicate-stream lockouts.",
+      "keywords": ["single", "connection", "hygiene", "zap", "ban", "stream", "abort"]
+    },
+    {
+      "id": "casting-handoff",
+      "surface": "desktop",
+      "title": "AirPlay 2, Chromecast & Fire TV Beam",
+      "summary": "Native macOS Swift AirPlay 2 helper plus LAN Cast Relay for Chromecast and Fire TV Beam, automatically releasing desktop playback before TV playback begins.",
+      "keywords": ["cast", "casting", "airplay", "chromecast", "beam", "handoff", "mdns"]
+    },
+    {
+      "id": "fire-tv-gms-free",
+      "surface": "tv",
+      "title": "100% GMS-Free Amazon Fire TV",
+      "summary": "Zero Google Play Services dependencies so Fire OS 6, 7, and 8 sticks run natively without GMS crashes, with 1-click in-app preview updates.",
+      "keywords": ["firetv", "fire", "gms", "amazon", "sideload", "downloader", "ota", "update"]
+    },
+    {
+      "id": "category-curation",
+      "surface": "all",
+      "title": "Prefix Category Curation & Portable JSON Profiles",
+      "summary": "Auto-group noisy provider categories by country or topic prefix (US, UK, 24/7), Pin favorites to the top, Keep Only Selected with Undo, and sync curation profiles as JSON between Desktop and TV.",
+      "keywords": ["category", "categories", "prefix", "curate", "hide", "pin", "profile", "json"]
+    },
+    {
+      "id": "privacy-demo-sandbox",
+      "surface": "all",
+      "title": "Local-Only Encrypted Storage & Built-In Demo Sandbox",
+      "summary": "Zero telemetry, zero cloud accounts, and hardware-backed credential encryption (Keychain, Windows DPAPI, Android Keystore). Includes an offline Demo Sandbox to evaluate every feature before connecting a source.",
+      "keywords": ["privacy", "security", "keychain", "dpapi", "keystore", "demo", "sandbox", "offline", "local"]
+    }
+  ],
+  "tvInstallGuides": {
+    "firetv": {
+      "title": "Amazon Fire TV (100% GMS-Free) via Downloader",
+      "shortUrl": "https://altoption.github.io/blurryvision-app/firetv/",
+      "steps": [
+        "On Fire TV, open Settings -> My Fire TV -> About and click your device name 7 times to unlock Developer Options.",
+        "Open Developer Options -> Install unknown apps and enable it for the Downloader app.",
+        "Open Downloader and enter https://altoption.github.io/blurryvision-app/firetv/ then select Go.",
+        "Install the signed Fire TV APK (includes both 32-bit ARMv7 and 64-bit ARM64 FFmpeg audio decoders).",
+        "Open BlurryVision and scan the on-screen QR code from your phone or laptop to pair your legal Xtream Codes or M3U source without typing on a remote."
+      ]
+    },
+    "androidtv": {
+      "title": "Android TV & Google TV (Sony Bravia, Nvidia Shield, Google TV)",
+      "shortUrl": "https://altoption.github.io/blurryvision-app/androidtv/",
+      "steps": [
+        "Enable Install unknown apps for your browser or Downloader under Settings -> Apps -> Security & restrictions.",
+        "Navigate to https://altoption.github.io/blurryvision-app/androidtv/ to download the latest signed Android TV APK.",
+        "Install the APK. Both 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) native FFmpeg decoders are bundled."
+      ]
+    },
+    "web-studio": {
+      "title": "Web TV Studio (http://<tv-ip>:8090)",
+      "steps": [
+        "Open BlurryVision on Fire TV or Android TV while on the same home Wi-Fi network.",
+        "Scan the TV QR code or open http://<tv-ip>:8090 in any laptop or phone browser (or click Manage on TV inside BlurryVision Desktop).",
+        "Use /#categories to auto-group prefixes, Keep Only Selected Prefixes with Undo, Shift-click batch Pin/Hide, or import Desktop JSON profiles.",
+        "Use /#search to type with a real keyboard across 50,000+ titles and click Play on TV, or /#sources to paste Xtream/M3U credentials locally."
+      ]
+    },
+    "adb": {
+      "title": "Wi-Fi ADB Upgrade & 1-Click In-App Updates",
+      "steps": [
+        "Connect over Wi-Fi ADB: adb connect <TV-IP>:5555",
+        "Upgrade in place without losing data: adb install -r BlurryVision-*-fireTv-release.apk",
+        "After initial install, open Settings -> About -> Download & Install Update directly inside BlurryVision TV for 1-click updates."
+      ]
+    }
+  }
+}
