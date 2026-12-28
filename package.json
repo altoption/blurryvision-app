@@ -4,9 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "minify": "node scripts/minify.mjs",
     "dev": "vite --host 127.0.0.1 --port 4173 --strictPort",
-    "build": "vite build",
-    "deploy": "cf deploy"
+    "build": "npm run minify && vite build",
+    "deploy": "npm run minify && cf deploy"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.2.3",

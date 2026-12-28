@@ -1,6 +1,13 @@
 (function () {
   const REPO_URL = "https://github.com/altoption/blurryvision-app";
   const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const uiPolicy = window.trustedTypes && window.trustedTypes.createPolicy
+    ? window.trustedTypes.createPolicy("bv-ui", { createHTML: (s) => s })
+    : null;
+  function setHtml(el, html) {
+    if (!el) return;
+    el.innerHTML = uiPolicy ? uiPolicy.createHTML(html) : html;
+  }
 
   function formatDate(iso) {
     if (!iso) return null;
@@ -95,7 +102,7 @@
           expiryPill.textContent = `30-DAY PREVIEW · ${released ? `${released.toUpperCase()} → ` : ""}${expires.toUpperCase()}`;
         }
         if (heroKicker) {
-          heroKicker.textContent = `CROSS-PLATFORM IPTV PLAYER · PREVIEW V${manifest.version.toUpperCase()}`;
+          heroKicker.textContent = `IPTV PLAYER · PREVIEW V${manifest.version.toUpperCase()}`;
         }
         if (dockCta) {
           dockCta.textContent = `Get v${manifest.version}`;
@@ -127,11 +134,11 @@
       const releases = Array.isArray(data.releases) ? data.releases : [];
 
       if (releases.length === 0) {
-        container.innerHTML = `<article class="editorial-card"><h2>First Preview Release Pending</h2><p>Release notes, platform installers, and SHA-256 checksums appear here automatically as each preview tag publishes.</p></article>`;
+        setHtml(container, `<article class="editorial-card"><h2>First Preview Release Pending</h2><p>Release notes, platform installers, and SHA-256 checksums appear here automatically as each preview tag publishes.</p></article>`);
         return;
       }
 
-      container.innerHTML = releases
+      setHtml(container, releases
         .map((rel) => {
           const released = formatDate(rel.releasedAt) || "";
           const expires = formatDate(rel.expiresAt);
@@ -159,9 +166,9 @@
             </article>
           `;
         })
-        .join("");
+        .join(""));
     } catch {
-      container.innerHTML = `<p class="mono" style="color:var(--cream-muted)">Unable to load changelog. View <a href="${REPO_URL}/releases" style="color:var(--ice)">GitHub Releases</a>.</p>`;
+      setHtml(container, `<p class="mono" style="color:var(--cream-muted)">Unable to load changelog. View <a href="${REPO_URL}/releases" style="color:var(--ice)">GitHub Releases</a>.</p>`);
     }
   }
 
@@ -191,7 +198,7 @@
         const p = card.querySelector("figcaption p");
         if (!cardImg) return;
         const caption = [strong && strong.textContent, p && p.textContent].filter(Boolean).join(" — ");
-        openLightbox(cardImg.src, cardImg.alt, caption);
+        openLightbox(cardImg.getAttribute("data-full-src") || cardImg.currentSrc || cardImg.src, cardImg.alt, caption);
       });
     });
 
@@ -212,7 +219,11 @@
     chips.forEach((chip) => {
       chip.addEventListener("click", () => {
         const filter = chip.getAttribute("data-cap-filter");
-        chips.forEach((c) => c.classList.toggle("active", c === chip));
+        chips.forEach((c) => {
+          const isMatch = c === chip;
+          c.classList.toggle("active", isMatch);
+          c.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
         cards.forEach((card) => {
           card.hidden = filter !== "all" && card.getAttribute("data-cap-group") !== filter;
         });
@@ -283,7 +294,7 @@
       btn.className = "hero-surface-card";
       btn.setAttribute("data-hero-card", String(p.id));
       btn.setAttribute("aria-pressed", "false");
-      btn.innerHTML = `
+      setHtml(btn, `
         <div class="plane-head mono">
           <span>${p.code}</span>
           <span style="color:var(--ice)">${p.tag}</span>
@@ -293,7 +304,7 @@
           <div class="plane-title">${p.title}</div>
           <p class="plane-desc">${p.desc}</p>
         </div>
-      `;
+      `);
       btn.addEventListener("click", () => {
         selectHeroSurface(selectedId === p.id ? -1 : p.id);
       });
@@ -447,7 +458,8 @@
         ];
         const entry = map[activeSub];
         const src = `./assets/${entry.base}.jpg`;
-        const webp = `./assets/${entry.base}.webp`;
+        const webpFull = `./assets/${entry.base}.webp`;
+        const webpSrcset = `./assets/${entry.base}-680w.webp 680w, ./assets/${entry.base}-960w.webp 960w, ${webpFull} 1600w`;
         return `
           <div class="hw-macbook">
             <div class="mac-lid">
@@ -458,8 +470,8 @@
                 <span class="mono" style="font-size:9px;color:var(--ice)">APPLE SILICON</span>
               </div>
               <picture>
-                <source srcset="${webp}" type="image/webp" />
-                <img class="hw-capture-img" src="${src}" alt="${entry.alt}" width="1600" height="1000" loading="lazy" decoding="async" data-zoom-src="${src}" data-zoom-cap="${entry.alt}" />
+                <source srcset="${webpSrcset}" sizes="(max-width: 760px) calc(100vw - 48px), min(920px, 86vw)" type="image/webp" />
+                <img class="hw-capture-img" src="${src}" alt="${entry.alt}" width="1600" height="1000" loading="lazy" decoding="async" data-zoom-src="${webpFull}" data-zoom-cap="${entry.alt}" />
               </picture>
             </div>
             <div class="mac-base"></div>
@@ -528,8 +540,8 @@
                 <div class="win-ctrls"><span>—</span><span>□</span><span>×</span></div>
               </div>
               <picture>
-                <source srcset="./assets/desktop-spotlight-search.webp" type="image/webp" />
-                <img class="hw-capture-img" src="./assets/desktop-spotlight-search.jpg" alt="BlurryVision Windows Spotlight Search (Ctrl+K)" width="1600" height="1000" loading="lazy" decoding="async" data-zoom-src="./assets/desktop-spotlight-search.jpg" data-zoom-cap="Spotlight Search (Ctrl+K) — Multi-source FTS5 with live metadata preview" />
+                <source srcset="./assets/desktop-spotlight-search-680w.webp 680w, ./assets/desktop-spotlight-search-960w.webp 960w, ./assets/desktop-spotlight-search.webp 1600w" sizes="(max-width: 760px) calc(100vw - 48px), min(980px, 88vw)" type="image/webp" />
+                <img class="hw-capture-img" src="./assets/desktop-spotlight-search.jpg" alt="BlurryVision Windows Spotlight Search (Ctrl+K)" width="1600" height="1000" loading="lazy" decoding="async" data-zoom-src="./assets/desktop-spotlight-search.webp" data-zoom-cap="Spotlight Search (Ctrl+K) — Multi-source FTS5 with live metadata preview" />
               </picture>
             </div>
             <div class="win-stand-neck"></div>
@@ -627,7 +639,8 @@
       const url = isCat ? "http://192.168.1.42:8090/#categories" : "http://192.168.1.42:8090/#search";
       const base = isCat ? "web-category-manager" : "web-search-play";
       const src = `./assets/${base}.jpg`;
-      const webp = `./assets/${base}.webp`;
+      const webpFull = `./assets/${base}.webp`;
+      const webpSrcset = `./assets/${base}-680w.webp 680w, ./assets/${base}-960w.webp 960w, ${webpFull} 1600w`;
       const cap = isCat
         ? "Web Category Manager (:8090) — Prefix sidebar, Keep Only Selected Prefixes with Undo, Shift-click batch Pin/Hide, and JSON profiles"
         : "Web Search & Play on TV (:8090) — Search 50,000+ titles from your laptop or phone keyboard and click Play on TV";
@@ -640,8 +653,8 @@
             <span class="mono" style="font-size:9.5px;color:#10B981">LAN ONLY · ZERO CLOUD</span>
           </div>
           <picture>
-            <source srcset="${webp}" type="image/webp" />
-            <img class="hw-capture-img" src="${src}" alt="${cap}" width="1600" height="1000" loading="lazy" decoding="async" data-zoom-src="${src}" data-zoom-cap="${cap}" />
+            <source srcset="${webpSrcset}" sizes="(max-width: 760px) calc(100vw - 48px), min(960px, 86vw)" type="image/webp" />
+            <img class="hw-capture-img" src="${src}" alt="${cap}" width="1600" height="1000" loading="lazy" decoding="async" data-zoom-src="${webpFull}" data-zoom-cap="${cap}" />
           </picture>
         </div>
       `;
@@ -823,9 +836,9 @@
       deviceCaption.textContent = cfg.caption;
       deviceActionHint.textContent = cfg.hint;
 
-      subscreenTabs.innerHTML = cfg.subs.map((label, idx) =>
+      setHtml(subscreenTabs, cfg.subs.map((label, idx) =>
         `<button type="button" class="sub-tab mono ${idx === activeSub ? "active" : ""}" data-sub="${idx}">${label}</button>`
-      ).join("");
+      ).join(""));
 
       subscreenTabs.querySelectorAll(".sub-tab").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -835,11 +848,11 @@
       });
 
       const paint = () => {
-        if (activeDevice === "mac") hardwareMount.innerHTML = renderMac();
-        else if (activeDevice === "win") hardwareMount.innerHTML = renderWindows();
-        else if (activeDevice === "web") hardwareMount.innerHTML = renderWebStudio();
-        else if (activeDevice === "firetv") hardwareMount.innerHTML = renderFireTv();
-        else hardwareMount.innerHTML = renderAndroidTv();
+        if (activeDevice === "mac") setHtml(hardwareMount, renderMac());
+        else if (activeDevice === "win") setHtml(hardwareMount, renderWindows());
+        else if (activeDevice === "web") setHtml(hardwareMount, renderWebStudio());
+        else if (activeDevice === "firetv") setHtml(hardwareMount, renderFireTv());
+        else setHtml(hardwareMount, renderAndroidTv());
 
         hardwareMount.querySelectorAll("[data-zoom-src]").forEach((imgEl) => {
           imgEl.addEventListener("click", () => {
@@ -1123,7 +1136,7 @@
           const idx = Math.min(3, Math.floor(p * 4));
           beatLocalP = Math.max(0, Math.min(1, p * 4 - idx));
           if (idx !== activeBeat) setBeatUI(idx);
-          stageScrubFill.style.width = `${Math.max(8, Math.round(p * 100))}%`;
+          if (stageScrubFill) stageScrubFill.style.transform = `scaleX(${Math.max(0.08, p).toFixed(4)})`;
         }
         sTick = false;
       });
@@ -1140,6 +1153,9 @@
   };
 
   document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[data-copy-short]").forEach((btn) => {
+      btn.addEventListener("click", () => window.copyShort(btn, btn.getAttribute("data-copy-short")));
+    });
     initLightbox();
     initCapturesFilter();
     initSpatialCinema();

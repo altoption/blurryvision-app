@@ -20,8 +20,8 @@
   <meta name="twitter:title" content="BlurryVision — Own the Glass" />
   <meta name="twitter:description" content="Local-first IPTV player for macOS, Windows, Fire TV (100% GMS-free), and Android TV. Bring your own playlist or try the offline Demo Sandbox." />
   <meta name="twitter:image" content="https://blurryvision.app/assets/desktop-spotlight-search.jpg" />
-  <link rel="icon" type="image/png" href="./assets/icon.png" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" type="image/png" href="./assets/icon-64.png" />
+  <link rel="stylesheet" href="./styles.min.css?v=20261228" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -67,7 +67,7 @@
   <a href="./index.html" class="cinema-wordmark">
     <picture>
       <source srcset="./assets/icon-64.webp" type="image/webp" />
-      <img src="./assets/icon.png" alt="BlurryVision icon" width="22" height="22" decoding="async" />
+      <img src="./assets/icon-64.png" alt="BlurryVision icon" width="22" height="22" decoding="async" />
     </picture>
     <span>BLURRYVISION</span>
   </a>
@@ -90,7 +90,7 @@
   <section class="hero-stage" id="overview">
     <div class="container hero-layout">
       <div class="hero-copy">
-        <span class="mono cinema-kicker" id="heroReleaseKicker">CROSS-PLATFORM IPTV PLAYER · PUBLIC PREVIEW</span>
+        <span class="mono cinema-kicker" id="heroReleaseKicker">IPTV PLAYER · PUBLIC PREVIEW</span>
         <h1 class="cinema-h1">OWN THE <br />GLASS.</h1>
         <p class="cinema-sub">
           Native Live TV, Movies, and Series for macOS, Windows, Amazon Fire TV (100% GMS-free), and Android TV—with sub-20ms Spotlight Search, one-click prefix curation, and a built-in <code>:8090</code> Web TV Studio.
@@ -210,18 +210,18 @@
           </p>
         </div>
         <div class="focus-chips" id="captureFilterChips" role="tablist" aria-label="Screenshot filters">
-          <button type="button" class="f-chip mono active" data-cap-filter="all">ALL VIEWS</button>
-          <button type="button" class="f-chip mono" data-cap-filter="web">WEB STUDIO (:8090)</button>
-          <button type="button" class="f-chip mono" data-cap-filter="desktop">DESKTOP</button>
-          <button type="button" class="f-chip mono" data-cap-filter="tv">LIVING ROOM TV</button>
+          <button type="button" class="f-chip mono active" data-cap-filter="all" role="tab" aria-selected="true">ALL VIEWS</button>
+          <button type="button" class="f-chip mono" data-cap-filter="web" role="tab" aria-selected="false">WEB STUDIO (:8090)</button>
+          <button type="button" class="f-chip mono" data-cap-filter="desktop" role="tab" aria-selected="false">DESKTOP</button>
+          <button type="button" class="f-chip mono" data-cap-filter="tv" role="tab" aria-selected="false">LIVING ROOM TV</button>
         </div>
       </div>
 
       <div class="captures-grid" id="capturesGrid">
         <figure class="shot-card" data-cap-group="web">
           <picture>
-            <source srcset="./assets/web-category-manager.webp" type="image/webp" />
-            <img src="./assets/web-category-manager.jpg" alt="BlurryVision TV Studio Web Category Manager served on port 8090" width="1600" height="1000" loading="lazy" decoding="async" />
+            <source srcset="./assets/web-category-manager-680w.webp 680w, ./assets/web-category-manager-960w.webp 960w, ./assets/web-category-manager.webp 1600w" sizes="(max-width: 960px) calc(100vw - 40px), min(602px, 46vw)" type="image/webp" />
+            <img src="./assets/web-category-manager.jpg" data-full-src="./assets/web-category-manager.webp" alt="BlurryVision TV Studio Web Category Manager served on port 8090" width="1600" height="1000" loading="lazy" decoding="async" />
           </picture>
           <figcaption>
             <span class="mono shot-kicker">WEB TV STUDIO · HTTP://&lt;TV-IP&gt;:8090/#CATEGORIES</span>
@@ -232,8 +232,8 @@
 
         <figure class="shot-card" data-cap-group="web">
           <picture>
-            <source srcset="./assets/web-search-play.webp" type="image/webp" />
-            <img src="./assets/web-search-play.jpg" alt="BlurryVision TV Studio Web Search and Play on TV" width="1600" height="1000" loading="lazy" decoding="async" />
+            <source srcset="./assets/web-search-play-680w.webp 680w, ./assets/web-search-play-960w.webp 960w, ./assets/web-search-play.webp 1600w" sizes="(max-width: 960px) calc(100vw - 40px), min(602px, 46vw)" type="image/webp" />
+            <img src="./assets/web-search-play.jpg" data-full-src="./assets/web-search-play.webp" alt="BlurryVision TV Studio Web Search and Play on TV" width="1600" height="1000" loading="lazy" decoding="async" />
           </picture>
           <figcaption>
             <span class="mono shot-kicker">WEB TV STUDIO · HTTP://&lt;TV-IP&gt;:8090/#SEARCH</span>
@@ -244,8 +244,8 @@
 
         <figure class="shot-card" data-cap-group="desktop">
           <picture>
-            <source srcset="./assets/desktop-spotlight-search.webp" type="image/webp" />
-            <img src="./assets/desktop-spotlight-search.jpg" alt="BlurryVision Desktop Cmd+K Spotlight Search Modal with Live Preview" width="1600" height="1000" loading="lazy" decoding="async" />
+            <source srcset="./assets/desktop-spotlight-search-680w.webp 680w, ./assets/desktop-spotlight-search-960w.webp 960w, ./assets/desktop-spotlight-search.webp 1600w" sizes="(max-width: 960px) calc(100vw - 40px), min(602px, 46vw)" type="image/webp" />
+            <img src="./assets/desktop-spotlight-search.jpg" data-full-src="./assets/desktop-spotlight-search.webp" alt="BlurryVision Desktop Cmd+K Spotlight Search Modal with Live Preview" width="1600" height="1000" loading="lazy" decoding="async" />
           </picture>
           <figcaption>
             <span class="mono shot-kicker">DESKTOP · SPOTLIGHT ⌘K / CTRL+K</span>
@@ -256,8 +256,8 @@
 
         <figure class="shot-card" data-cap-group="desktop">
           <picture>
-            <source srcset="./assets/desktop-category-curation.webp" type="image/webp" />
-            <img src="./assets/desktop-category-curation.jpg" alt="BlurryVision Desktop CategoryBrowser with Prefix Chips and JSON Profiles" width="1600" height="1000" loading="lazy" decoding="async" />
+            <source srcset="./assets/desktop-category-curation-680w.webp 680w, ./assets/desktop-category-curation-960w.webp 960w, ./assets/desktop-category-curation.webp 1600w" sizes="(max-width: 960px) calc(100vw - 40px), min(602px, 46vw)" type="image/webp" />
+            <img src="./assets/desktop-category-curation.jpg" data-full-src="./assets/desktop-category-curation.webp" alt="BlurryVision Desktop CategoryBrowser with Prefix Chips and JSON Profiles" width="1600" height="1000" loading="lazy" decoding="async" />
           </picture>
           <figcaption>
             <span class="mono shot-kicker">DESKTOP · CATEGORY CURATION &amp; PROFILES</span>
@@ -268,8 +268,8 @@
 
         <figure class="shot-card" data-cap-group="desktop">
           <picture>
-            <source srcset="./assets/desktop-live-epg.webp" type="image/webp" />
-            <img src="./assets/desktop-live-epg.jpg" alt="BlurryVision Desktop Live TV EPG and Preview Panel" width="1280" height="823" loading="lazy" decoding="async" />
+            <source srcset="./assets/desktop-live-epg-680w.webp 680w, ./assets/desktop-live-epg-960w.webp 960w, ./assets/desktop-live-epg.webp 1280w" sizes="(max-width: 960px) calc(100vw - 40px), min(602px, 46vw)" type="image/webp" />
+            <img src="./assets/desktop-live-epg.jpg" data-full-src="./assets/desktop-live-epg.webp" alt="BlurryVision Desktop Live TV EPG and Preview Panel" width="1280" height="823" loading="lazy" decoding="async" />
           </picture>
           <figcaption>
             <span class="mono shot-kicker">DESKTOP · LIVE TV &amp; EPG</span>
@@ -280,8 +280,8 @@
 
         <figure class="shot-card" data-cap-group="desktop">
           <picture>
-            <source srcset="./assets/desktop-player.webp" type="image/webp" />
-            <img src="./assets/desktop-player.jpg" alt="BlurryVision Desktop In-App Player" width="1280" height="823" loading="lazy" decoding="async" />
+            <source srcset="./assets/desktop-player-680w.webp 680w, ./assets/desktop-player-960w.webp 960w, ./assets/desktop-player.webp 1280w" sizes="(max-width: 960px) calc(100vw - 40px), min(602px, 46vw)" type="image/webp" />
+            <img src="./assets/desktop-player.jpg" data-full-src="./assets/desktop-player.webp" alt="BlurryVision Desktop In-App Player" width="1280" height="823" loading="lazy" decoding="async" />
           </picture>
           <figcaption>
             <span class="mono shot-kicker">DESKTOP · IN-APP PLAYER &amp; CASTING</span>
@@ -292,8 +292,8 @@
 
         <figure class="shot-card" data-cap-group="tv">
           <picture>
-            <source srcset="./assets/tv-home.webp" type="image/webp" />
-            <img src="./assets/tv-home.jpg" alt="BlurryVision Fire TV Home Screen" width="1280" height="720" loading="lazy" decoding="async" />
+            <source srcset="./assets/tv-home-680w.webp 680w, ./assets/tv-home-960w.webp 960w, ./assets/tv-home.webp 1280w" sizes="(max-width: 960px) calc(100vw - 40px), min(602px, 46vw)" type="image/webp" />
+            <img src="./assets/tv-home.jpg" data-full-src="./assets/tv-home.webp" alt="BlurryVision Fire TV Home Screen" width="1280" height="720" loading="lazy" decoding="async" />
           </picture>
           <figcaption>
             <span class="mono shot-kicker">FIRE TV &amp; ANDROID TV · 10-FOOT UI</span>
@@ -304,8 +304,8 @@
 
         <figure class="shot-card" data-cap-group="tv">
           <picture>
-            <source srcset="./assets/tv-quick-menu.webp" type="image/webp" />
-            <img src="./assets/tv-quick-menu.jpg" alt="BlurryVision Fire TV Quick Menu" width="1280" height="720" loading="lazy" decoding="async" />
+            <source srcset="./assets/tv-quick-menu-680w.webp 680w, ./assets/tv-quick-menu-960w.webp 960w, ./assets/tv-quick-menu.webp 1280w" sizes="(max-width: 960px) calc(100vw - 40px), min(602px, 46vw)" type="image/webp" />
+            <img src="./assets/tv-quick-menu.jpg" data-full-src="./assets/tv-quick-menu.webp" alt="BlurryVision Fire TV Quick Menu" width="1280" height="720" loading="lazy" decoding="async" />
           </picture>
           <figcaption>
             <span class="mono shot-kicker">FIRE TV &amp; ANDROID TV · IN-PLAYER OSD</span>
@@ -328,7 +328,7 @@
               <button type="button" class="beat-item active" data-beat="0">
                 <div class="beat-row-head">
                   <span class="mono beat-num">01 / ZAP</span>
-                  <span class="mono" style="color:var(--cream-muted)">1-CONN HYGIENE</span>
+                  <span class="mono beat-meta">1-CONN HYGIENE</span>
                 </div>
                 <div class="beat-name">Switch streams without bans.</div>
                 <div class="beat-body-wrap"><div class="beat-body"><p>Aborts the active session before dialing the next CDN edge host, keeping single-connection IPTV accounts safe and channel changes crisp.</p></div></div>
@@ -337,7 +337,7 @@
               <button type="button" class="beat-item" data-beat="1">
                 <div class="beat-row-head">
                   <span class="mono beat-num">02 / CALIBRATE</span>
-                  <span class="mono" style="color:var(--cream-muted)">±2000MS · 50MS</span>
+                  <span class="mono beat-meta">±2000MS · 50MS</span>
                 </div>
                 <div class="beat-name">Lock speech to picture live.</div>
                 <div class="beat-body-wrap"><div class="beat-body"><p>Slide audio timing in 50ms steps directly inside playback for MKV remuxes and broadcast feeds. Your offset stays saved per source.</p></div></div>
@@ -346,7 +346,7 @@
               <button type="button" class="beat-item" data-beat="2">
                 <div class="beat-row-head">
                   <span class="mono beat-num">03 / BEAM</span>
-                  <span class="mono" style="color:var(--cream-muted)">AIRPLAY 2 · CAST · BEAM</span>
+                  <span class="mono beat-meta">AIRPLAY 2 · CAST · BEAM</span>
                 </div>
                 <div class="beat-name">Throw desk streams to the couch.</div>
                 <div class="beat-body-wrap"><div class="beat-body"><p>Hand off from macOS AirPlay 2 or Windows Chromecast &amp; Fire TV Beam over LAN relay while automatically releasing desktop playback.</p></div></div>
@@ -355,7 +355,7 @@
               <button type="button" class="beat-item" data-beat="3">
                 <div class="beat-row-head">
                   <span class="mono beat-num">04 / CURATE &amp; PAIR</span>
-                  <span class="mono" style="color:var(--cream-muted)">:8090 WEB STUDIO · QR</span>
+                  <span class="mono beat-meta">:8090 WEB STUDIO · QR</span>
                 </div>
                 <div class="beat-name">Manage your TV from any browser.</div>
                 <div class="beat-body-wrap"><div class="beat-body"><p>Scan one QR code on Fire TV or Android TV to open the built-in :8090 Web Studio—bulk-hide noisy prefixes, search with a real keyboard, and send Xtream or M3U credentials locally over Wi-Fi.</p></div></div>
@@ -488,7 +488,7 @@
             <p class="p-row-desc">Native Jetpack Compose TV app with bundled FFmpeg AC3/EAC3/DTS decoding, 10-foot Prefix Category Picker, built-in <code>:8090</code> Web Category Manager, and 1-click updates.</p>
             <div class="p-btns">
               <a class="stone-btn fill btn-disabled" id="dl-firetv" href="https://github.com/altoption/blurryvision-app/releases">Checking latest…</a>
-              <button type="button" class="stone-btn" onclick="copyShort(this, 'blurryvision.app/firetv/')">Copy /firetv/ URL</button>
+              <button type="button" class="stone-btn" data-copy-short="blurryvision.app/firetv/">Copy /firetv/ URL</button>
               <a class="stone-btn" href="./tv-install.html#firetv">Install Guide</a>
             </div>
           </div>
@@ -501,7 +501,7 @@
             <p class="p-row-desc">Leanback TV build for Sony Bravia, Nvidia Shield, and Google TV—preserving pinned/hidden categories, favorites, reminders, and resume points on upgrade.</p>
             <div class="p-btns">
               <a class="stone-btn fill btn-disabled" id="dl-androidtv" href="https://github.com/altoption/blurryvision-app/releases">Checking latest…</a>
-              <button type="button" class="stone-btn" onclick="copyShort(this, 'blurryvision.app/androidtv/')">Copy /androidtv/ URL</button>
+              <button type="button" class="stone-btn" data-copy-short="blurryvision.app/androidtv/">Copy /androidtv/ URL</button>
               <a class="stone-btn" href="./tv-install.html#androidtv">Install Guide</a>
             </div>
           </div>
@@ -535,7 +535,7 @@
 <!-- CINEMA LIGHTBOX -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
   <div class="lightbox-inner">
-    <img id="lightbox-img" src="" alt="" />
+    <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1600" height="1000" />
     <div class="lightbox-caption" id="lightbox-caption"></div>
   </div>
 </div>
@@ -545,7 +545,7 @@
   <div class="c-dock-pill">
     <picture class="dock-logo-wrap">
       <source srcset="./assets/icon-64.webp" type="image/webp" />
-      <img src="./assets/icon.png" alt="BlurryVision" width="20" height="20" class="dock-logo-img" decoding="async" />
+      <img src="./assets/icon-64.png" alt="BlurryVision" width="20" height="20" class="dock-logo-img" decoding="async" />
     </picture>
     <span class="mono" id="dockStatusLabel">BLURRYVISION</span>
     <div class="c-prog"><div class="c-prog-fill" id="cProgFill"></div></div>
@@ -554,7 +554,7 @@
   <a href="#downloads" class="c-dock-cta" id="dockCtaBtn">Get Preview</a>
 </aside>
 
-<script src="./app.js" defer></script>
-<script src="./webmcp.js" defer></script>
+<script src="./app.min.js?v=20261228" defer></script>
+<script src="./webmcp.min.js?v=20261228" defer></script>
 </body>
 </html>

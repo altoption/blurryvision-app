@@ -387,7 +387,7 @@
             });
             var firstUrl = urls[0] || (REPO_URL + "/releases");
             var label = result.name + (result.version ? " · v" + result.version : "");
-            output.innerHTML = "";
+            output.textContent = "";
             var strong = document.createElement("strong");
             strong.textContent = label + " (" + result.architecture + ") — ";
             var link = document.createElement("a");
