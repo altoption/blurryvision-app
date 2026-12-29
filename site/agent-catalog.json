@@ -10,6 +10,16 @@
     "telemetry": "none",
     "credentialStorage": "Local device encryption only (macOS Keychain, Windows DPAPI, Android Keystore)."
   },
+  "benchmarks": {
+    "fixture": "320,000-channel synthetic M3U (77.2 MiB) on disk-backed SQLite (Apple Silicon)",
+    "initialStreamingSyncSeconds": 6.6,
+    "peakRssMiB": 432,
+    "sourceHomeP50Ms": 14.4,
+    "categorySwitchP50Ms": 0.5,
+    "spotlightFts5SearchP50Ms": 25.1,
+    "deepPage250kP50Ms": 145.7,
+    "databaseSizeMiB": 227.4
+  },
   "endpoints": {
     "latestManifest": "./latest.json",
     "releasesHistory": "./data/releases.json",
@@ -32,7 +42,8 @@
       "credentialVault": "macOS Keychain",
       "highlights": [
         "Signed Apple Silicon app (.dmg)",
-        "Spotlight Search (Cmd+K) across 50,000+ local SQLite FTS5 items in under 20ms",
+        "320,000-channel streaming sync in 6.6s (61% lower peak RAM), <1ms category switch, 14ms Source Home, and ~25ms Spotlight FTS5 search",
+        "Source-scoped Home dashboard, automatic M3U/Xtream XMLTV EPG, cleaned display titles, and live MB/s sync progress with Cancel Sync",
         "Category Curation with prefix chips, Pin/Hide, Undo, and portable JSON profiles",
         "Native Swift AirPlay 2 helper plus Chromecast and Fire TV Beam casting",
         "In-app MKV/MP4/HLS playback with automatic FFmpeg remux fallback and live Speech/Audio Sync (-2000ms to +2000ms in 50ms steps)"
@@ -102,9 +113,16 @@
     {
       "id": "spotlight-search",
       "surface": "desktop",
-      "title": "Spotlight Search (Cmd+K / Ctrl+K)",
-      "summary": "Sub-20ms grouped SQLite FTS5 offline search across 50,000+ channels, movies, and series without losing your current view or scroll position. Arrow through matches for live metadata, EPG, and plot without auto-playing video.",
-      "keywords": ["search", "spotlight", "sqlite", "fts5", "offline", "keyboard", "fast"]
+      "title": "320k-Channel SQLite Engine & Spotlight Search (Cmd+K / Ctrl+K)",
+      "summary": "Verified 320,000-channel disk-backed SQLite performance: 6.6s streaming initial sync (61% less RAM), <1ms category switching, 14ms Source Home, and ~25ms grouped FTS5 search across all sources with live metadata/EPG preview and zero auto-play.",
+      "keywords": ["search", "spotlight", "sqlite", "fts5", "offline", "keyboard", "fast", "320k", "benchmark", "performance"]
+    },
+    {
+      "id": "live-epg-and-sync-ux",
+      "surface": "all",
+      "title": "Automatic M3U/Xtream EPG & Live Streaming Sync with Cancel",
+      "summary": "Auto-discovers XMLTV guides from M3U headers or Xtream servers with conditional HTTP 304 refreshes and live Now/Next rollover. Streaming playlist sync displays live phase, MB/s speed, ETA, and item counts with a Cancel Sync button that never blocks browsing.",
+      "keywords": ["epg", "xmltv", "guide", "sync", "cancel", "progress", "streaming", "slow", "m3u", "xtream"]
     },
     {
       "id": "tv-content-manager",
@@ -190,7 +208,7 @@
         "Open BlurryVision on Fire TV or Android TV while on the same home Wi-Fi network.",
         "Scan the TV QR code or open http://<tv-ip>:8090 in any laptop or phone browser (or click Manage on TV inside BlurryVision Desktop).",
         "Use /#categories to auto-group prefixes, Keep Only Selected Prefixes with Undo, Shift-click batch Pin/Hide, or import Desktop JSON profiles.",
-        "Use /#search to type with a real keyboard across 50,000+ titles and launch playback natively on your TV, or /#sources to paste Xtream/M3U credentials locally."
+        "Use /#search to type with a real keyboard across 320,000+ titles and launch playback natively on your TV, or /#sources to paste Xtream/M3U credentials locally."
       ]
     },
     "adb": {

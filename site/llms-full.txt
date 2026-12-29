@@ -26,7 +26,9 @@ Always check `https://blurryvision.app/latest.json` for the active preview versi
 
 ### 1. macOS Desktop (Apple Silicon / ARM64)
 - Signed Apple Silicon `.dmg` app.
-- Spotlight Search (`Cmd+K`) across 50,000+ local SQLite FTS5 channels, movies, and series in under 20ms.
+- Streaming 320,000-channel M3U/Xtream sync (6.6s disk-backed initial import, 61% lower peak RAM) with live MB/s speed, ETA, item progress, and Cancel Sync.
+- Source-scoped Home dashboard when picking a source from the sidebar, plus Spotlight Search (`Cmd+K`) across 320,000+ local SQLite FTS5 channels, movies, and series in ~25ms (`<1ms` category switching, `14ms` Source Home).
+- Automatic M3U & Xtream XMLTV EPG with custom guide URLs, conditional refreshes, and cleaned channel/category titles.
 - Category Curation (`Cmd+F` local filter, auto-grouped prefix chips, Pin/Hide, Keep Only Selected with Undo, portable JSON profile export/import).
 - Native Swift AirPlay 2 helper, Chromecast, and Fire TV Beam casting.
 - In-app MKV/MP4/HLS playback with automatic FFmpeg remux fallback, inline & mini-player modes, and live Speech/Audio Sync (`-2000ms` to `+2000ms` in `50ms` steps).
@@ -52,16 +54,30 @@ Always check `https://blurryvision.app/latest.json` for the active preview versi
 - Media3 ExoPlayer with live In-Player Speech/Audio Sync OSD (`-2000ms` to `+2000ms`, `50ms` steps, persisted per source) and single-connection-safe fast channel zap.
 - Built-in `:8090` TV Content Manager and 1-click in-app preview updates.
 
+## Verified 320,000-Channel Benchmarks (Disk-Backed SQLite, Apple Silicon)
+
+Measured against a synthetic 320,000-channel (`77.2 MiB`) M3U playlist on disk-backed SQLite:
+
+- **Initial streaming parse + SQLite write + FTS5 index:** `6.6s` (down from `66.3s`, 10x faster)
+- **Peak memory during 320k streaming sync:** `432 MiB` (down from `1,120 MiB`, 61% less RAM)
+- **Source Home load (p50):** `14.4 ms` (down from `159.5 ms`)
+- **Category switch (p50):** `0.5 ms` (down from `172.1 ms`)
+- **Full-catalog FTS5 Spotlight Search (p50):** `25.1 ms`
+- **Deep pagination at offset 250,000 (p50):** `145.7 ms` (down from `834.0 ms`)
+- **Database size on disk:** `227.4 MiB` (down from `285.6 MiB`)
+
 ## Core Architecture Highlights
 
 1. **Single-Connection IPTV Hygiene:** Many IPTV accounts enforce `max_connections = 1`. BlurryVision aborts the previous stream cleanly before switching channels or casting.
-2. **Sub-20ms Offline Spotlight Search (`Cmd+K` / `Ctrl+K`):** Grouped SQLite FTS5 search across all sources with live metadata/EPG preview that never auto-plays video or loses background scroll position.
-3. **Built-In `:8090` TV Content Manager (`http://<tv-ip>:8090` — Companion UI, Not a Web Player):**
+2. **320k-Channel SQLite Engine & Spotlight Search (`Cmd+K` / `Ctrl+K`):** Streaming playlist ingestion, consolidated covering/partial SQLite indexes, bulk FTS5 rebuilds, and ~25ms offline search across 320,000+ titles with live metadata/EPG preview that never auto-plays video or loses background scroll position.
+3. **Automatic M3U & Xtream Live TV Guide (EPG):** Auto-discovers XMLTV guides from M3U headers or Xtream servers, accepts custom guide URLs, uses conditional HTTP 304 refreshes, and rolls Now/Next programs live while watching.
+4. **Stall-Aware Sync Progress & Cancel:** Shows live phase, MB/s speed, ETA, and item count with a Cancel Sync button across Desktop and TV—keeping browsing responsive on slower connections and older hardware.
+5. **Built-In `:8090` TV Content Manager (`http://<tv-ip>:8090` — Companion UI, Not a Web Player):**
    - `/#categories`: Prefix sidebar (`US`, `UK`, `EN`, `24/7`), Shift-click batch Pin/Hide, "Keep Only Selected Prefixes (Hide Others)" with Undo, and Desktop JSON profile import.
-   - `/#search`: Type with a laptop or phone keyboard across 50,000+ titles and click **Play on TV**.
+   - `/#search`: Type with a laptop or phone keyboard across 320,000+ titles and click **Play on TV**.
    - `/#sources`: Add Xtream Codes or M3U sources without typing on a TV remote and trigger 1-click syncs.
-4. **Live Speech / Audio Sync:** Calibrate audio offset live from `-2000ms` to `+2000ms` in `50ms` increments without restarting the stream, persisted per source.
-5. **Built-In Demo Sandbox:** Complete offline demo catalog (`Live TV`, `Movies`, `Series`, EPG, player, curation) available with zero account setup.
+6. **Live Speech / Audio Sync:** Calibrate audio offset live from `-2000ms` to `+2000ms` in `50ms` increments without restarting the stream, persisted per source.
+7. **Built-In Demo Sandbox:** Complete offline demo catalog (`Live TV`, `Movies`, `Series`, EPG, player, curation) available with zero account setup.
 
 ## Living Room Install Guide
 

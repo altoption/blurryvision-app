@@ -398,10 +398,10 @@
 
     const planesData = [
       { id: 0, code: "01 · FIRE TV OLED", tag: "100% GMS-FREE", title: "10-Foot Living Room Home", desc: "Compose TV rail, Prefix Category Picker, bundled AC3/EAC3/DTS surround decoding, and 1-click preview updates.", device: "firetv", sub: 0 },
-      { id: 1, code: "02 · WINDOWS DESK", tag: "LIVE EPG + MKV", title: "Live TV & EPG Split", desc: "Rolling Now/Next guide, 1-click reminders, bundled FFmpeg live MKV remux, and Chromecast / Fire TV Beam casting.", device: "win", sub: 0 },
+      { id: 1, code: "02 · WINDOWS DESK", tag: "LIVE EPG + MKV", title: "Live TV & EPG Split", desc: "Automatic M3U & Xtream XMLTV guides, conditional refreshes, 1-click reminders, bundled FFmpeg live MKV remux, and Chromecast / Fire TV Beam casting.", device: "win", sub: 0 },
       { id: 2, code: "03 · ANDROID TV", tag: "±2000MS / 50MS", title: "Couch Audio Sync HUD", desc: "Nudge speech timing live from -2000ms to +2000ms in 50ms steps inside 10-foot playback—saved automatically per source.", device: "androidtv", sub: 0 },
       { id: 3, code: "04 · MACOS DESK", tag: "AIRPLAY 2 HELPER", title: "MacBook + AirPlay 2", desc: "Signed Apple Silicon app with native Swift AirPlay 2 route picker, Keychain vault, inline & mini-player modes.", device: "mac", sub: 3 },
-      { id: 4, code: "05 · SPOTLIGHT ⌘K", tag: "<20MS FTS5", title: "Instant Spotlight Search", desc: "Sub-20ms grouped SQLite FTS5 search across 50,000+ titles with live metadata/EPG preview and zero auto-play.", device: "mac", sub: 0 },
+      { id: 4, code: "05 · 320K SQLITE ENGINE", tag: "6.6S SYNC · ~25MS ⌘K", title: "320k-Channel Speed & Search", desc: "Streaming 320,000-channel M3U import in 6.6s (61% less RAM), <1ms category switch, 14ms Source Home, and ~25ms FTS5 Spotlight Search.", device: "mac", sub: 0 },
       { id: 5, code: "06 · TV MANAGER :8090", tag: "LAN COMPANION", title: "TV Content Manager", desc: "Manage your TV's playlists and categories from any phone or laptop browser—hide noisy prefixes, search with a real keyboard, and launch playback on the TV.", device: "web", sub: 0 },
     ];
 
@@ -699,7 +699,7 @@
         ? `
           <div style="display:flex;justify-content:space-between;align-items:center">
             <span style="font-size:16px;font-weight:700">Live TV</span>
-            <span class="mono" style="font-size:9.5px;color:#8F98B2;border:1px solid var(--bv-border);padding:4px 10px;border-radius:6px">Search 50,000+ titles (Ctrl+K)</span>
+            <span class="mono" style="font-size:9.5px;color:#8F98B2;border:1px solid var(--bv-border);padding:4px 10px;border-radius:6px">Search 320,000+ titles (Ctrl+K)</span>
           </div>
           <div class="bv-epg-grid">
             <div class="epg-list">
@@ -787,7 +787,7 @@
       const webpSrcset = `./assets/${base}-680w.webp 680w, ./assets/${base}-960w.webp 960w, ${webpFull} 1600w`;
       const cap = isCat
         ? "TV Content Manager (:8090) — Organize your TV's categories with the prefix sidebar, Keep Only Selected Prefixes with Undo, Shift-click batch Pin/Hide, and JSON profiles"
-        : "TV Content Manager (:8090) — Search 50,000+ titles from your laptop or phone keyboard and click Play on TV (video plays natively on the TV)";
+        : "TV Content Manager (:8090) — Search 320,000+ titles from your laptop or phone keyboard and click Play on TV (video plays natively on the TV)";
 
       return `
         <div class="hw-browser">

@@ -1,6 +1,6 @@
 # BlurryVision
 
-> Native IPTV media player for macOS Apple Silicon, Windows x64, Amazon Fire TV (100% GMS-free), and Android TV / Google TV—with sub-20ms Spotlight Search, a local `:8090` LAN TV Content Manager (for organizing TV playlists and categories from a browser; playback stays native on Desktop and TV), live 50ms Speech/Audio Sync, and native FFmpeg playback.
+> Native IPTV media player for macOS Apple Silicon, Windows x64, Amazon Fire TV (100% GMS-free), and Android TV / Google TV—engineered for 320,000+ channels (6.6s disk-backed streaming sync, 61% lower peak RAM, <1ms category switch, 14ms Source Home, ~25ms Spotlight FTS5 search), automatic M3U & Xtream XMLTV EPG, live MB/s sync progress with Cancel Sync, a local `:8090` LAN TV Content Manager (companion UI; playback stays native on Desktop and TV), live 50ms Speech/Audio Sync, and native FFmpeg playback.
 
 BlurryVision is a local-first media player only. It does not bundle, host, sell, or provide any TV channels, movies, series, or subscriptions. Users bring their own legal Xtream Codes or M3U playlist—or evaluate the full app offline using the built-in Demo Sandbox.
 
