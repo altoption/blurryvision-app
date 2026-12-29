@@ -1,6 +1,21 @@
 {
   "releases": [
     {
+      "version": "0.4.0-beta.6",
+      "tag": "v0.4.0-beta.6",
+      "prerelease": true,
+      "releasedAt": "2026-12-29T15:22:09.260Z",
+      "expiresAt": "2027-01-28T15:22:09.260Z",
+      "notes": "### Added\n- [Desktop] [TV] Full Live TV guide (EPG) support across both M3U and Xtream sources with automatic XMLTV discovery, custom guide URLs, bandwidth-saving conditional refreshes, and live Now/Next rollover across channel lists, previews, and the player overlay.\n- [Desktop] Selecting a source in the sidebar now opens a Home dashboard scoped to that source, showing its Live TV, Movies, and Series counts, Continue Watching, Favorites, Recently Added, Top Rated, Categories, and source-scoped Quick Search.\n- [Desktop] [Fire TV] [Android TV] Live sync progress (phase, MB/s transfer speed, ETA, and item count) and a Cancel Sync button across Desktop and TV, with stall-aware downloads for slower connections that never freeze navigation.\n\n### Changed\n- [Desktop] [TV] Clean decorative leading and trailing symbols (such as repeated `#`, `*`, `=`, or `-` wrappers) and superscript quality glyphs from channel and category titles for display and alphabetical sorting across Desktop and TV, without affecting saved favorites or sync history.\n- [Desktop] [Fire TV] [Android TV] Faster large-catalog sync and browsing across 320,000+ channels: streaming playlist import, consolidated SQLite indexes, and bulk search rebuilds cut initial 320k-channel M3U indexing 10x (66.3s to 6.6s) and peak memory by 61%, bringing Source Home to 14ms, category switching under 1ms, and full-catalog search to ~25ms.\n- [Fire TV] [Android TV] Renamed the built-in :8090 browser companion page from TV Studio to TV Content Manager to make clear it manages TV playlists, categories, and remote search rather than playing video in a web browser.\n\n### Fixed\n- [Desktop] [Fire TV] [Android TV] Fixed M3U playlist parsing when `#EXTINF` attributes contain commas inside quotes so channel names never display raw `tvg-logo` or `group-title` tags.",
+      "assets": {
+        "macArm64": null,
+        "winX64Setup": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.6/BlurryVision-0.4.0-beta.6-win-x64-Setup.exe",
+        "winX64Portable": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.6/BlurryVision-0.4.0-beta.6-win-x64-Portable.exe",
+        "fireTvApk": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.6/BlurryVision-0.4.0-beta.6-fireTv-release.apk",
+        "androidTvApk": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.6/BlurryVision-0.4.0-beta.6-androidTv-release.apk"
+      }
+    },
+    {
       "version": "0.4.0-beta.5",
       "tag": "v0.4.0-beta.5",
       "prerelease": true,
