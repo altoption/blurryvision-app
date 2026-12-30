@@ -1,15 +1,15 @@
 {
-  "version": "0.4.0-beta.6",
-  "releasedAt": "2026-12-29T15:22:09.260Z",
-  "expiresAt": "2027-01-28T15:22:09.260Z",
+  "version": "0.4.0-beta.7",
+  "releasedAt": "2026-12-30T12:43:54.049Z",
+  "expiresAt": "2027-01-29T12:43:54.049Z",
   "minSupportedVersion": null,
   "revokedVersions": [],
   "downloadPageUrl": "https://blurryvision.app/",
   "assets": {
     "macArm64": null,
-    "winX64Setup": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.6/BlurryVision-0.4.0-beta.6-win-x64-Setup.exe",
-    "winX64Portable": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.6/BlurryVision-0.4.0-beta.6-win-x64-Portable.exe",
-    "fireTvApk": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.6/BlurryVision-0.4.0-beta.6-fireTv-release.apk",
-    "androidTvApk": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.6/BlurryVision-0.4.0-beta.6-androidTv-release.apk"
+    "winX64Setup": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.7/BlurryVision-0.4.0-beta.7-win-x64-Setup.exe",
+    "winX64Portable": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.7/BlurryVision-0.4.0-beta.7-win-x64-Portable.exe",
+    "fireTvApk": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.7/BlurryVision-0.4.0-beta.7-fireTv-release.apk",
+    "androidTvApk": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.7/BlurryVision-0.4.0-beta.7-androidTv-release.apk"
   }
 }
