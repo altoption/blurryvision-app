@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07070A" />
+  <title>Windows &amp; macOS Install Guide — BlurryVision</title>
+  <meta name="description" content="System requirements, zero-dependency setup, SHA-256 verification, and Windows SmartScreen / Avast antivirus guidance for BlurryVision Desktop on Windows 10/11 and macOS." />
+  <link rel="canonical" href="https://blurryvision.app/desktop-install.html" />
+  <link rel="alternate" type="text/markdown" title="BlurryVision LLM Index" href="./llms.txt" />
+  <link rel="alternate" type="text/markdown" title="BlurryVision Full Site Markdown" href="./llms-full.txt" />
+  <link rel="mcp-server-card" type="application/json" title="BlurryVision WebMCP Server Card" href="./.well-known/mcp/server-card.json" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Windows &amp; macOS Install Guide — BlurryVision" />
+  <meta property="og:description" content="Requirements, bundled FFmpeg setup, SHA-256 verification, and SmartScreen / Avast antivirus instructions for BlurryVision on Windows 10/11 and macOS." />
+  <meta property="og:url" content="https://blurryvision.app/desktop-install.html" />
+  <link rel="icon" type="image/png" href="./assets/icon-64.png" />
+  <script src="./tt.min.js?v=20261230a"></script>
+  <link rel="stylesheet" href="./styles.min.css?v=20261230a" />
+</head>
+<body>
+  <header class="nav solid">
+    <a href="./index.html" class="cinema-wordmark">
+      <picture>
+        <source srcset="./assets/icon-64.webp" type="image/webp" />
+        <img src="./assets/icon-64.png" alt="BlurryVision icon" width="22" height="22" decoding="async" />
+      </picture>
+      <span>BLURRYVISION</span>
+    </a>
+    <nav class="nav-pills" aria-label="Primary">
+      <a href="./index.html#overview">Overview</a>
+      <a href="./index.html#devices">Device Renders</a>
+      <a href="./index.html#captures">Screenshots</a>
+      <a href="./index.html#downloads">Downloads</a>
+    </nav>
+    <div class="nav-utility mono">
+      <a href="./changelog.html">Changelog</a>
+      <a href="./desktop-install.html" class="active">Desktop Guide</a>
+      <a href="./tv-install.html">TV Guide</a>
+      <a href="https://github.com/altoption/blurryvision-app/issues/new/choose" class="nav-issue">Report Issue</a>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <div class="container">
+      <div class="section-bar mono">
+        <strong>DESKTOP REQUIREMENTS, INSTALL &amp; VERIFICATION GUIDE</strong>
+        <a href="./index.html#downloads" style="color:var(--ice)">DOWNLOAD DESKTOP ↗</a>
+      </div>
+
+      <div style="margin-bottom:40px">
+        <h1 class="subpage-h1">Desktop Setup.</h1>
+        <p class="subpage-lead">
+          Everything required to install and verify BlurryVision on Windows 10/11 and macOS—no manual FFmpeg, Visual C++, Python, or Node.js installs needed.
+        </p>
+      </div>
+
+      <article class="editorial-card" id="windows">
+        <span class="mono" style="color:var(--ice)">01 · WINDOWS 10 / 11 (64-BIT X64)</span>
+        <h2 style="margin-top:8px">Requirements &amp; zero-dependency install</h2>
+        <ul>
+          <li><strong>Supported OS:</strong> Windows 10 or Windows 11 (64-bit x64). Windows 11 ARM64 laptops also run the x64 build under built-in Windows Prism emulation.</li>
+          <li><strong>No external dependencies required:</strong> Starting in <code>v0.4.0-beta.7</code>, a standalone FFmpeg binary is bundled directly inside BlurryVision for MKV/AVI playback, AC3/EAC3/DTS surround audio downmix, and live Speech / Audio Sync. No Visual C++ Redistributable, Node.js, or WinGet installs are required.</li>
+          <li><strong>Setup installer (recommended):</strong> Run <code>BlurryVision-*-win-x64-Setup.exe</code>. It installs per-user into <code>%LOCALAPPDATA%\Programs\BlurryVision</code> with no administrator elevation required and preserves saved sources, favorites, and resume points on upgrade.</li>
+          <li><strong>Portable build:</strong> Run <code>BlurryVision-*-win-x64-Portable.exe</code> directly without installing.</li>
+          <li><strong>Optional external players:</strong> VLC and mpv are completely optional. BlurryVision detects them automatically if installed and hides buttons for missing players.</li>
+        </ul>
+      </article>
+
+      <article class="editorial-card" id="windows-security">
+        <span class="mono" style="color:var(--amber)">02 · WINDOWS SMARTSCREEN &amp; ANTIVIRUS (AVAST, AVG, DEFENDER)</span>
+        <h2 style="margin-top:8px">Why security prompts appear on preview builds—and how to verify</h2>
+        <p>Public Windows preview builds are currently unsigned while BlurryVision is in beta. Fresh unsigned executables commonly trigger Microsoft Defender SmartScreen ("Windows protected your PC") and behavioral antivirus checks such as Avast/AVG CyberCapture ("submitting file to Avast Labs").</p>
+        <ol>
+          <li><strong>Verify the download hash first:</strong> Compare your installer against <code>checksums.txt</code> on <a href="https://github.com/altoption/blurryvision-app/releases" style="color:var(--ice)">GitHub Releases</a> in PowerShell:
+            <pre>Get-FileHash .\BlurryVision-*-win-x64-Setup.exe -Algorithm SHA256</pre>
+          </li>
+          <li><strong>Windows SmartScreen:</strong> Click <strong>More info</strong>, then click <strong>Run anyway</strong>.</li>
+          <li><strong>Avast / AVG Antivirus:</strong> If CyberCapture prompts while scanning, wait for the scan or allow the file once the SHA-256 matches <code>checksums.txt</code>.</li>
+          <li><strong>If BlurryVision won't launch after an Avast prompt:</strong> Avast may have silently moved <code>better_sqlite3.node</code>, <code>ffmpeg.exe</code>, or <code>BlurryVision.exe</code> to Quarantine. Open <strong>Avast → Protection → Quarantine</strong>, restore BlurryVision's files, and add an exception for:
+            <pre>%LOCALAPPDATA%\Programs\BlurryVision\</pre>
+          </li>
+        </ol>
+      </article>
+
+      <article class="editorial-card" id="macos">
+        <span class="mono" style="color:#10B981">03 · MACOS (APPLE SILICON)</span>
+        <h2 style="margin-top:8px">Requirements &amp; install on Mac</h2>
+        <ul>
+          <li><strong>Supported Macs:</strong> Apple Silicon (M1, M2, M3, M4) running macOS 13 (Ventura) or newer.</li>
+          <li><strong>Zero external dependencies:</strong> Signed Developer ID application with bundled standalone FFmpeg and native Swift AirPlay 2 helper. No Homebrew packages required.</li>
+          <li><strong>Install:</strong> Open <code>BlurryVision-*-arm64.dmg</code>, drag <strong>BlurryVision</strong> into <strong>Applications</strong>, and launch.</li>
+          <li><strong>Optional external players:</strong> IINA, VLC, and mpv are auto-detected if installed.</li>
+        </ul>
+      </article>
+
+      <article class="editorial-card" id="troubleshooting">
+        <span class="mono" style="color:var(--cream-muted)">04 · TROUBLESHOOTING &amp; DIAGNOSTIC LOGS</span>
+        <h2 style="margin-top:8px">Quick verification &amp; where logs live</h2>
+        <ul>
+          <li><strong>Test locally first:</strong> Click <strong>Try Demo Sandbox</strong> on the welcome screen to verify playback, live EPG, and MKV remux without an IPTV account.</li>
+          <li><strong>Windows logs:</strong> <code>%APPDATA%\BlurryVision\logs\</code></li>
+          <li><strong>macOS logs:</strong> <code>~/Library/Application Support/BlurryVision/logs/</code></li>
+          <li><strong>Reporting a bug:</strong> Open a report in <a href="https://github.com/altoption/blurryvision-app/issues/new/choose" style="color:var(--ice)">GitHub Issues</a>. Never include IPTV server URLs, usernames, or passwords.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="subpage-footer">
+    <div class="container subpage-footer-row">
+      <span>BlurryVision · Media player only — bring your own legal playlist.</span>
+      <div class="mono">
+        <a href="./index.html">Home</a>
+        <a href="./changelog.html">Changelog</a>
+        <a href="./tv-install.html">TV Guide</a>
+        <a href="./llms.txt">llms.txt</a>
+        <a href="https://github.com/altoption/blurryvision-app/issues">Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.min.js?v=20261230a" defer></script>
+  <script src="./webmcp.min.js?v=20261230a" defer></script>
+</body>
+</html>

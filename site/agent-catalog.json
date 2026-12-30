@@ -27,6 +27,7 @@
     "llmsFull": "./llms-full.txt",
     "serverCard": "./.well-known/mcp/server-card.json",
     "changelogPage": "./changelog.html",
+    "desktopInstallGuide": "./desktop-install.html",
     "tvInstallGuide": "./tv-install.html",
     "fireTvShortUrl": "https://blurryvision.app/firetv/",
     "androidTvShortUrl": "https://blurryvision.app/androidtv/"
@@ -39,6 +40,7 @@
       "name": "macOS Desktop",
       "arch": "Apple Silicon (ARM64)",
       "assetKeys": ["macArm64"],
+      "installGuide": "https://blurryvision.app/desktop-install.html#macos",
       "credentialVault": "macOS Keychain",
       "highlights": [
         "Signed Apple Silicon app (.dmg)",
@@ -56,6 +58,7 @@
       "name": "Windows Desktop",
       "arch": "Windows 10 / 11 (x64)",
       "assetKeys": ["winX64Setup", "winX64Portable"],
+      "installGuide": "https://blurryvision.app/desktop-install.html#windows",
       "credentialVault": "Windows DPAPI",
       "highlights": [
         "Installer (.exe) and Portable (.exe) builds",

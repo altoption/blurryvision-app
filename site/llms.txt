@@ -17,6 +17,7 @@ Public preview builds expire 30 days after release while active development cont
 ## Pages & Guides
 
 - [BlurryVision Home](https://blurryvision.app/): Interactive surface overview, 5-surface hardware showcase, Demo Sandbox screenshots, and platform downloads.
+- [Windows & macOS Desktop Install & Security Guide](https://blurryvision.app/desktop-install.html): System requirements, zero-dependency bundled FFmpeg setup, SHA-256 verification, Windows SmartScreen / Avast antivirus steps, and diagnostic log locations.
 - [Fire TV, Android TV & :8090 TV Content Manager Guide](https://blurryvision.app/tv-install.html): Sideload instructions for Downloader, Android TV, the local `:8090` TV Content Manager (for organizing TV sources and categories from a browser), and Wi-Fi ADB upgrades.
 - [Changelog](https://blurryvision.app/changelog.html): Full user-facing preview changelog across Desktop and TV.
 - [Report an Issue or Request a Feature](https://github.com/altoption/blurryvision-app/issues/new/choose): Public bug tracker and feature requests.

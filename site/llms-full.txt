@@ -79,6 +79,21 @@ Measured against a synthetic 320,000-channel (`77.2 MiB`) M3U playlist on disk-b
 6. **Live Speech / Audio Sync:** Calibrate audio offset live from `-2000ms` to `+2000ms` in `50ms` increments without restarting the stream, persisted per source.
 7. **Built-In Demo Sandbox:** Complete offline demo catalog (`Live TV`, `Movies`, `Series`, EPG, player, curation) available with zero account setup.
 
+## Desktop Install & Windows Security Verification Guide
+
+Full guide: https://blurryvision.app/desktop-install.html
+
+### Windows 10 / 11 (x64)
+- Requirements: Windows 10 or Windows 11 (64-bit x64). Windows 11 ARM64 PCs can run the x64 build under built-in Prism emulation.
+- Zero external dependencies: standalone FFmpeg is bundled directly inside BlurryVision for MKV/AVI remux, surround audio downmix, and live Audio Sync. No Visual C++ Redistributable, Node.js, or manual FFmpeg installs are required.
+- Installer (`Setup.exe`) installs per-user into `%LOCALAPPDATA%\Programs\BlurryVision` without admin elevation. `Portable.exe` runs directly without installing.
+- SmartScreen & Antivirus (Avast, AVG, Defender): Windows preview builds are currently unsigned while in beta, so SmartScreen ("More info → Run anyway") and Avast CyberCapture prompts can appear. Verify the installer SHA-256 against `checksums.txt` in PowerShell (`Get-FileHash .\BlurryVision-*-win-x64-Setup.exe -Algorithm SHA256`), and check Antivirus Quarantine if BlurryVision fails to start after an AV alert.
+- Diagnostic logs: `%APPDATA%\BlurryVision\logs\`
+
+### macOS (Apple Silicon)
+- Requirements: macOS 13 (Ventura) or newer on Apple Silicon (M1–M4). Signed Developer ID app with bundled standalone FFmpeg and native Swift AirPlay 2 helper.
+- Diagnostic logs: `~/Library/Application Support/BlurryVision/logs/`
+
 ## Living Room Install Guide
 
 ### Amazon Fire TV (via Downloader)

@@ -2,7 +2,7 @@
 
 A fast, dark-glass IPTV player built for **macOS, Windows, Amazon Fire TV, and Android TV**.
 
-**[Download Preview & Release Notes](https://blurryvision.app/)** · **[Changelog](https://blurryvision.app/changelog.html)** · **[Fire TV & Android TV Install Guide](https://blurryvision.app/tv-install.html)** · **[Report a Bug](https://github.com/altoption/blurryvision-app/issues/new/choose)**
+**[Download Preview & Release Notes](https://blurryvision.app/)** · **[Changelog](https://blurryvision.app/changelog.html)** · **[Windows & macOS Install Guide](https://blurryvision.app/desktop-install.html)** · **[Fire TV & Android TV Guide](https://blurryvision.app/tv-install.html)** · **[Report a Bug](https://github.com/altoption/blurryvision-app/issues/new/choose)**
 
 ---
 
