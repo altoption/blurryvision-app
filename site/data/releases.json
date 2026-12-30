@@ -8,7 +8,7 @@
       "expiresAt": "2027-01-29T12:43:54.049Z",
       "notes": "### Fixed\n- [Desktop] [Windows] [macOS] Bundled standalone FFmpeg directly inside Windows x64 and macOS Desktop builds for zero-dependency MKV/AVI playback, surround audio downmix, and live Audio Sync; hardened Windows startup and SQLite module loading (removing the unused `elevate.exe` helper, lazy-loading Chromecast support, packaging the Windows window icon, and showing actionable recovery guidance if antivirus software blocks a file); and added automated Windows installer smoke tests to every build. (#1)",
       "assets": {
-        "macArm64": null,
+        "macArm64": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.7/BlurryVision-0.4.0-beta.7-arm64.dmg",
         "winX64Setup": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.7/BlurryVision-0.4.0-beta.7-win-x64-Setup.exe",
         "winX64Portable": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.7/BlurryVision-0.4.0-beta.7-win-x64-Portable.exe",
         "fireTvApk": "https://github.com/altoption/blurryvision-app/releases/download/v0.4.0-beta.7/BlurryVision-0.4.0-beta.7-fireTv-release.apk",
